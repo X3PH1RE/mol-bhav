@@ -1,0 +1,36 @@
+"""Exports the drawings in design/ for the app. Run again after changing design/art.py: python scripts/export-art.py"""
+import json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, 'design'))
+sys.dont_write_bytecode = True
+import art, build  # noqa: E402  (importing build also refreshes design/screens)
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+
+
+def picture(name, svg):
+    """A drawing with no words in it, used as a background image."""
+    svg = re.sub(r' (style|aria-hidden)="[^"]*"', '', svg, count=2)
+    write(os.path.join(ROOT, 'public', 'art', f'{name}.svg'), svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1) + '\n')
+
+
+picture('stage', art.skyline('#F7B51F', '#EBA30F', '#FFD567', '#FFF0B8', None, '', '#A86C05'))
+for i, name in enumerate(['morning', 'noon', 'afternoon', 'night']):
+    picture(f'sky-{name}', build.sky(i, ''))
+    picture(f'sky-{name}-plain', build.sky(i, '', False))
+picture('road', art.road(''))
+picture('charm', art.hanging(''))
+
+# These have words or prices on them, so they stay in the page, where the web fonts reach them.
+inner = lambda svg: re.sub(r'^<svg[^>]*>|</svg>$', '', svg.strip())
+for name, svg in {
+    'stalls': {'morning': build.STALLS[0], 'noon': build.STALLS[1], 'afternoon': build.STALLS[2], 'night': build.STALLS[3]},
+    'counter': {'counter': inner(art.counter_front(''))},
+    'auto': {'auto': inner(art.auto(''))},
+}.items():
+    write(os.path.join(ROOT, 'src', 'art', f'{name}.json'), json.dumps(svg, ensure_ascii=False, indent=0) + '\n')
