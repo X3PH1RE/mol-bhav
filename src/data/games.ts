@@ -1,0 +1,64 @@
+import type { HaggleState, LineId, StallId } from '@/engine/types'
+import type { Lang } from '@/voice/lang'
+
+/** Calls one of the database functions in supabase/migrations. */
+export type Rpc = <T>(name: string, args: Record<string, unknown>) => Promise<T>
+
+export type TurnResult = {
+  heard: string
+  state: HaggleState
+  line: LineId
+  phraseId?: string
+  wrongLanguage: boolean
+}
+
+type Claim =
+  | { status: 'missing' }
+  | { status: 'busy' }
+  | { status: 'limit' }
+  | { status: 'done'; result: TurnResult }
+  | { status: 'go'; state: HaggleState; learn: Lang }
+
+/** Spoken turns a day. They protect the Sarvam credits, so tapped phrases are not counted. */
+const PLAYER_LIMIT = 60
+const TOTAL_LIMIT = 1500
+
+export const gameStore = (rpc: Rpc) => ({
+  create: (user: string, game: { stall: StallId; home: Lang; learn: Lang; state: HaggleState }) =>
+    rpc<{ id: string }>('new_game', {
+      p_user: user,
+      p_stall: game.stall,
+      p_home: game.home,
+      p_learn: game.learn,
+      p_state: game.state,
+    }),
+
+  read: (user: string, gameId: string) =>
+    rpc<{ state: HaggleState; home: Lang; learn: Lang } | null>('read_game', { p_user: user, p_game: gameId }),
+
+  paidToday: (user: string, stall: StallId) => rpc<number | null>('paid_today', { p_user: user, p_stall: stall }),
+
+  startTurn: (user: string, gameId: string, turnKey: string, spoken: boolean) =>
+    rpc<Claim>('start_turn', {
+      p_user: user,
+      p_game: gameId,
+      p_key: turnKey,
+      p_spoken: spoken,
+      p_player_limit: PLAYER_LIMIT,
+      p_total_limit: TOTAL_LIMIT,
+    }),
+
+  finishTurn: (gameId: string, turnKey: string, result: TurnResult, helped: boolean) =>
+    rpc<boolean>('finish_turn', {
+      p_game: gameId,
+      p_key: turnKey,
+      p_state: result.state,
+      p_result: result,
+      p_phrase: result.phraseId ?? null,
+      p_helped: helped,
+    }),
+
+  cancelTurn: (gameId: string, turnKey: string) => rpc<true | null>('cancel_turn', { p_game: gameId, p_key: turnKey }),
+})
+
+export type GameStore = ReturnType<typeof gameStore>

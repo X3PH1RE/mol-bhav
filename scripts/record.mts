@@ -13,7 +13,7 @@ import { homePack, learnPack } from '../src/content'
 import type { Lang } from '../src/voice/lang'
 import { auntyClip, phraseClip, sellerRecordings } from '../src/voice/recordings'
 import { createSarvam, type TtsModel } from '../src/voice/sarvam'
-import { VOICES } from '../src/voice/voices'
+import { auntyVoice, sellerVoice } from '../src/voice/voices'
 
 type Job = { clip: string; text: string; lang: Lang; voice: string; whisper?: boolean }
 
@@ -29,14 +29,19 @@ const jobs: Job[] = [
     clip,
     text,
     lang: kn.lang,
-    voice: clip.includes('/morning/') ? VOICES.kn.morning : VOICES.kn.noon,
+    voice: sellerVoice('kn', clip.includes('/morning/') ? 'morning' : 'noon'),
   })),
-  ...kn.phrases.map((p) => ({ clip: phraseClip('kn', p.id), text: p.text, lang: kn.lang, voice: VOICES.kn.phrases })),
+  ...kn.phrases.map((p) => ({
+    clip: phraseClip('kn', p.id),
+    text: p.text,
+    lang: kn.lang,
+    voice: sellerVoice('kn', 'phrases'),
+  })),
   ...Object.entries(hi.aunty).map(([line, text]) => ({
     clip: auntyClip('hi', line),
     text,
     lang: hi.lang,
-    voice: VOICES.hi.aunty,
+    voice: auntyVoice('hi'),
     whisper: true,
   })),
 ]
