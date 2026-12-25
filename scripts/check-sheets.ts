@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs'
 import { homePack, pack, soundGuide } from '../src/content'
-import { LINE_IDS } from '../src/engine/types'
+import { LAST_KILO_LINES, LINE_IDS } from '../src/engine/types'
 import { LANGS, type Lang } from '../src/voice/lang'
 import { englishName } from '../src/voice/names'
 
@@ -50,6 +50,13 @@ function sheet(lang: Lang) {
     ),
     table('Manju, a man who sells tomatoes and is in a hurry to get home before the rain', lines('morning')),
     table('Lakshmi, a woman who sells bananas that will not last until tomorrow', lines('noon')),
+    table(
+      'Closing time: one kilo of tomatoes left, and another customer, a woman, wants it too',
+      LAST_KILO_LINES.map((id) => [
+        `${id === 'rival_bids' ? 'Customer' : 'Manju'}: ${it.lastKilo[id]}`,
+        meaning.lastKilo[id],
+      ]),
+    ),
     table('Lakshmi, when Manju has told her you overpaid', [[it.gossip, meaning.gossip]]),
     table(
       'Aunty, whispering advice in your ear',

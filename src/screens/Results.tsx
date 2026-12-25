@@ -19,16 +19,20 @@ const VERDICTS: Record<ReturnType<typeof verdict>, string> = {
   empty: 'Nothing in your bag yet. Manju anna has fresh tomatoes.',
 }
 
-function Purchase({ label, bought, color }: { label: string; bought: NonNullable<Day['noon']>; color: string }) {
+type PurchaseProps = { label: string; bought: NonNullable<Day['noon']>; color: string; usual?: boolean }
+
+function Purchase({ label, bought, color, usual }: PurchaseProps) {
   return (
     <div className={styles.purchase}>
       <p>
         <span>{label}</span> <b>₹{bought.paid}</b>
       </p>
       <div className={styles.bar} aria-hidden="true">
-        <div style={{ width: `${(100 * bought.paid) / bought.asked}%`, background: color }} />
+        <div style={{ width: `${Math.min(100, (100 * bought.paid) / bought.asked)}%`, background: color }} />
       </div>
-      <small>Asked ₹{bought.asked}</small>
+      <small>
+        {usual ? 'Usual price' : 'Asked'} ₹{bought.asked}
+      </small>
     </div>
   )
 }
@@ -101,6 +105,9 @@ export function Results({ pair }: { pair: Pair }) {
                 bought={day.noon}
                 color="var(--tomato)"
               />
+            )}
+            {day.evening && (
+              <Purchase label="The last kilo, ahead of a rival" bought={day.evening} color="var(--leaf)" usual />
             )}
             {gossiped && (
               <p className={styles.note}>

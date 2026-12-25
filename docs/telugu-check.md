@@ -60,6 +60,16 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 | తెలుగులో మాట్లాడండి! | Say it in our language! |  |
 | అవునా? ఒక అరటిపండు తిని చూడండి! | Is that so? Taste a banana and see! |  |
 
+## Closing time: one kilo of tomatoes left, and another customer, a woman, wants it too
+
+| Telugu | English meaning | Better way to say it |
+| --- | --- | --- |
+| Manju: ఆఖరి కిలో! ఈవిడ {price} ఇస్తారట | The last kilo! She's giving {price} |  |
+| Customer: నేను {price} ఇస్తాను! | I'll give {price}! |  |
+| Manju: రోజూ వస్తారు, మీరు మన వాళ్ళే! | You come every day, you're one of us! |  |
+| Manju: సరే, ఇది మీకే! | All right, it's yours! |  |
+| Manju: క్షమించండి, ఈవిడకి ఇచ్చేశాను! | Sorry, she got it! |  |
+
 ## Lakshmi, when Manju has told her you overpaid
 
 | Telugu | English meaning | Better way to say it |

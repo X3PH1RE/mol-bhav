@@ -2,17 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { TurnError } from '@/app/api/turn/turn'
-import { homePack, learnPack, sellerLine, soundGuide, withPrice } from '@/content'
-import { coach, POCKET } from '@/content/coach'
+import { homePack, learnPack, soundGuide, spokenLine, type Line } from '@/content'
+import { coach, POCKETS } from '@/content/coach'
 import { openStall, resumeGame, sendTurn, type OpenGame, type Speech } from '@/data/api'
 import type { Pair } from '@/data/languages'
-import type { HaggleState, LineId, StallId } from '@/engine/types'
+import type { GameState, PlaceId } from '@/engine/types'
 import { play, stopAudio, unlockAudio } from '@/voice/player'
 import { startRecording, type Recording } from '@/voice/recorder'
-import { auntyClip, phraseClip, sellerClip } from '@/voice/recordings'
+import { auntyClip, lineClip, phraseClip } from '@/voice/recordings'
 
 type Phase = 'opening' | 'closed' | 'idle' | 'starting' | 'listening' | 'thinking' | 'replying'
-type Line = LineId | 'gossip'
 
 const LONGEST_TURN_MS = 8000
 /** Long enough to read the seller's line, even with the sound off. */
@@ -30,10 +29,10 @@ const NOTICES: Record<TurnError | 'no_mic', string> = {
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
-type View = { state: HaggleState; line: Line; reply?: string }
+type View = { state: GameState; line: Line; reply?: string }
 
 /** Everything that happens at a stall: opening it, talking, and hearing the answer. */
-export function useStall(stall: StallId, pair: Pair, resumeId?: string, code?: string) {
+export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: string) {
   const learn = learnPack(pair.learn)
   const home = homePack(pair.home)
 
@@ -41,7 +40,7 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string, code?: s
   const [view, setView] = useState<View>()
   const [advice, setAdvice] = useState<ReturnType<typeof coach>>()
   const [said, setSaid] = useState(false)
-  const [talker, setTalker] = useState<'seller' | 'aunty'>()
+  const [talker, setTalker] = useState<'seller' | 'rival' | 'aunty'>()
   const [notice, setNotice] = useState<string>()
   const [canSpeak, setCanSpeak] = useState(true)
   const [heard, setHeard] = useState<string>()
@@ -64,16 +63,16 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string, code?: s
       const current = () => scene.current === mine
       setView(next)
       setPhase('replying')
-      setTalker('seller')
+      setTalker(next.line === 'rival_bids' ? 'rival' : 'seller')
       await Promise.all([play(clip), wait(READING_MS)])
       if (!current()) return
 
-      if (!coached) {
+      if (next.state.stall === 'evening' || !coached) {
         setPhase('idle')
         setTalker(undefined)
         return
       }
-      const whisper = coach(next.state, next.line === 'gossip' ? undefined : next.line)
+      const whisper = coach(next.state, next.line)
       setAdvice(whisper)
       setSaid(false)
       setPhase('idle')
@@ -95,8 +94,8 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string, code?: s
         const address = new URLSearchParams({ ...(code && { c: code }), game: game.gameId })
         window.history.replaceState(null, '', `?${address}`)
         const line = game.line ?? 'open'
-        setAdvice(coached ? coach(game.state) : undefined)
-        await talk({ state: game.state, line }, sellerClip(learn, stall, line, game.state.price))
+        setAdvice(coached && game.state.stall !== 'evening' ? coach(game.state) : undefined)
+        await talk({ state: game.state, line }, lineClip(learn, game.state, line))
       } catch {
         setPhase('closed')
       }
@@ -135,7 +134,7 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string, code?: s
     setSaid(result.phraseId !== undefined && result.phraseId === advice?.phraseId)
     const clip = result.reply
       ? `data:audio/mpeg;base64,${result.reply.audio}`
-      : sellerClip(learn, stall, result.line, result.state.price)
+      : lineClip(learn, result.state, result.line)
     await talk({ state: result.state, line: result.line, reply: result.reply?.text }, clip)
   }
 
@@ -191,16 +190,9 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string, code?: s
     return { id, text: phrase.text, sound: soundGuide(phrase, pair.home), meaning: home.meanings[id] }
   }
   const speech = view && {
-    learn:
-      view.reply ??
-      (view.line === 'gossip'
-        ? withPrice(learn, learn.gossip, view.state.price)
-        : sellerLine(learn, stall, view.line, view.state.price)),
-    home: view.reply
-      ? undefined
-      : view.line === 'gossip'
-        ? withPrice(home, home.gossip, view.state.price)
-        : sellerLine(home, stall, view.line, view.state.price),
+    learn: view.reply ?? spokenLine(learn, view.state, view.line),
+    home: view.reply ? undefined : spokenLine(home, view.state, view.line),
+    from: view.line === 'rival_bids' ? 'rival' : 'seller',
   }
 
   return {
@@ -214,7 +206,7 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string, code?: s
     notice,
     heard,
     canSpeak,
-    pocket: pocketOpen || !canSpeak ? POCKET.map(withMeaning) : undefined,
+    pocket: stall !== 'morning' && (pocketOpen || !canSpeak) ? POCKETS[stall].map(withMeaning) : undefined,
     openPocket: () => {
       setPocketOpen(true)
       setPeeked(true)

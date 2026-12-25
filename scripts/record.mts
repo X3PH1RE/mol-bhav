@@ -14,7 +14,7 @@ import { homePack, learnPack } from '../src/content'
 import { isLang, LANGS, type Lang } from '../src/voice/lang'
 import { auntyClip, phraseClip, sellerRecordings } from '../src/voice/recordings'
 import { createSarvam, type TtsModel } from '../src/voice/sarvam'
-import { auntyVoice, sellerVoice } from '../src/voice/voices'
+import { auntyVoice, clipVoice, sellerVoice } from '../src/voice/voices'
 
 type Job = { clip: string; text: string; lang: Lang; voice: string; whisper?: boolean }
 
@@ -34,7 +34,7 @@ const jobs = langs.flatMap((lang): Job[] => {
       clip,
       text,
       lang,
-      voice: sellerVoice(lang, clip.includes('/morning/') ? 'morning' : 'noon'),
+      voice: clipVoice(lang, clip),
     })),
     ...pack.phrases.map((p) => ({
       clip: phraseClip(lang, p.id),

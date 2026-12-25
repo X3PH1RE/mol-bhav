@@ -60,6 +60,16 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 | বাংলায় কথা বলুন! | Say it in our language! |  |
 | তাই নাকি? একটা কলা খেয়ে দেখুন! | Is that so? Taste a banana and see! |  |
 
+## Closing time: one kilo of tomatoes left, and another customer, a woman, wants it too
+
+| Bangla | English meaning | Better way to say it |
+| --- | --- | --- |
+| Manju: শেষ কিলো! এই দিদি {price} দিচ্ছেন | The last kilo! She's giving {price} |  |
+| Customer: আমি {price} দেব! | I'll give {price}! |  |
+| Manju: রোজ আসেন, আপনি তো আমাদেরই লোক! | You come every day, you're one of us! |  |
+| Manju: ঠিক আছে, এটা আপনারই! | All right, it's yours! |  |
+| Manju: মাফ করবেন, ওঁকে দিয়ে দিলাম! | Sorry, she got it! |  |
+
 ## Lakshmi, when Manju has told her you overpaid
 
 | Bangla | English meaning | Better way to say it |

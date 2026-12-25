@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Aunty } from '@/art/Aunty'
 import { homePack, learnPack } from '@/content'
-import { NEW_PHRASE, POCKET } from '@/content/coach'
+import { NEW_PHRASE, POCKETS } from '@/content/coach'
 import type { Pair } from '@/data/languages'
 import { play, stopAudio, unlockAudio } from '@/voice/player'
 import { auntyClip, phraseClip } from '@/voice/recordings'
@@ -67,7 +67,7 @@ export function Battery({ pair }: { pair: Pair }) {
           </p>
         </div>
         <ul className={styles.phrases}>
-          {POCKET.map((id) => {
+          {POCKETS.noon.map((id) => {
             const phrase = learn.phrases.find((p) => p.id === id)!
             return (
               <li key={id}>

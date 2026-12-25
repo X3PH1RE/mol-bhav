@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: 'Haggling | Mol Bhav' }
 
 export default async function Page({ params, searchParams }: PageProps<'/stall/[id]'>) {
   const { id } = await params
-  if (id !== 'morning' && id !== 'noon') notFound()
+  if (id !== 'morning' && id !== 'noon' && id !== 'evening') notFound()
   const { game, c } = await searchParams
   const found = c ? await findChallenge(c) : null
   const challenge = found?.stall === id ? found : undefined

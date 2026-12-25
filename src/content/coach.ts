@@ -1,4 +1,5 @@
-import type { HaggleState, LineId } from '@/engine/types'
+import type { HaggleState } from '@/engine/types'
+import type { Line } from '.'
 
 /** A price aunty is happy with. Below this she says to stop pushing. */
 const GOOD_PRICE = 55
@@ -14,7 +15,7 @@ function bestMove(s: HaggleState): Advice {
 }
 
 /** What aunty whispers at the first stall, and the phrase she suggests. */
-export function coach(s: HaggleState, lastLine?: LineId): Advice {
+export function coach(s: HaggleState, lastLine?: Line): Advice {
   const advice = bestMove(s)
   return lastLine === 'nudge' || lastLine === 'again' ? { ...advice, aunty: lastLine } : advice
 }
@@ -23,4 +24,8 @@ export function coach(s: HaggleState, lastLine?: LineId): Advice {
 export const LEARNED = ['ate', 'less', 'ok_give']
 /** One phrase aunty never got to explain. It is the one that brings Lakshmi akka's secret out. */
 export const NEW_PHRASE = 'fresh'
-export const POCKET = [...LEARNED, NEW_PHRASE]
+export const POCKETS = {
+  noon: [...LEARNED, NEW_PHRASE],
+  /** Manju anna would rather sell to someone who comes back. */
+  evening: ['regular', 'ate', 'ok_give'],
+}

@@ -60,6 +60,16 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 | தமிழ்ல பேசுங்க! | Say it in our language! |  |
 | அப்படியா? வாழைப்பழம் சாப்பிட்டுப் பாருங்க! | Is that so? Taste a banana and see! |  |
 
+## Closing time: one kilo of tomatoes left, and another customer, a woman, wants it too
+
+| Tamil | English meaning | Better way to say it |
+| --- | --- | --- |
+| Manju: கடைசி கிலோ! இவங்க {price} தர்றாங்க | The last kilo! She's giving {price} |  |
+| Customer: நான் {price} தர்றேன்! | I'll give {price}! |  |
+| Manju: தினமும் வர்றீங்க, நீங்க நம்ம ஆளு! | You come every day, you're one of us! |  |
+| Manju: சரி, இது உங்களுக்குத்தான்! | All right, it's yours! |  |
+| Manju: மன்னிச்சுக்கோங்க, இவங்களுக்குத்தான்! | Sorry, she got it! |  |
+
 ## Lakshmi, when Manju has told her you overpaid
 
 | Tamil | English meaning | Better way to say it |

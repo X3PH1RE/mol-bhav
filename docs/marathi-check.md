@@ -60,6 +60,16 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 | मराठीत बोला! | Say it in our language! |  |
 | हो का? एक केळं खाऊन बघा! | Is that so? Taste a banana and see! |  |
 
+## Closing time: one kilo of tomatoes left, and another customer, a woman, wants it too
+
+| Marathi | English meaning | Better way to say it |
+| --- | --- | --- |
+| Manju: शेवटचा किलो! या ताई {price} देतायत | The last kilo! She's giving {price} |  |
+| Customer: मी {price} देते! | I'll give {price}! |  |
+| Manju: रोज येता, तुम्ही तर आपलेच! | You come every day, you're one of us! |  |
+| Manju: ठीक आहे, हा तुमचाच! | All right, it's yours! |  |
+| Manju: माफ करा, यांना दिला! | Sorry, she got it! |  |
+
 ## Lakshmi, when Manju has told her you overpaid
 
 | Marathi | English meaning | Better way to say it |

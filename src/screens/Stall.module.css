@@ -19,6 +19,17 @@
   --edge: #3b7fae;
 }
 
+.screen[data-stall='evening'] {
+  --sky: #3b1e54;
+  --glow: #6a4585;
+  --town: url('/art/stage-night.svg');
+  --awning: url('/art/awning-yellow.svg');
+}
+
+.screen[data-stall='evening'] .leave {
+  --edge: #241036;
+}
+
 /* Everything in the scene is sized in --u, one pixel of the drawing, so it shrinks together. */
 .stage {
   position: relative;
@@ -98,6 +109,13 @@
   transform: translateX(-50%);
 }
 
+/* She stands on the player's side of the counter. */
+.rival {
+  bottom: 0;
+  left: max(8px, 50% - 430 * var(--u));
+  width: calc(250 * var(--u));
+}
+
 .awning {
   inset: 0 0 auto;
   height: calc(92 * var(--u));
@@ -133,6 +151,16 @@
   border-top-color: #fff;
   border-bottom: 0;
   transform: translateX(-50%);
+}
+
+.bubble[data-from='rival'] {
+  bottom: calc(410 * var(--u));
+  left: max(12px, 50% - 400 * var(--u));
+  transform: none;
+}
+
+.bubble[data-from='rival']::after {
+  left: min(50%, calc(90 * var(--u)));
 }
 
 .bubble p:first-child {
@@ -511,6 +539,11 @@ p.quiet {
     width: calc(310 * var(--u));
   }
 
+  .rival {
+    left: max(2px, 50% - 268 * var(--u));
+    width: calc(166 * var(--u));
+  }
+
   .awning {
     height: calc(74 * var(--u));
   }
@@ -523,6 +556,17 @@ p.quiet {
     bottom: calc(376 * var(--u));
     max-width: calc(100% - 24px);
     padding: 8px 16px 6px;
+  }
+
+  /* There is no room above her head here, so she speaks from the usual place. */
+  .bubble[data-from='rival'] {
+    bottom: calc(376 * var(--u));
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .bubble[data-from='rival']::after {
+    left: 18%;
   }
 
   .bubble p:first-child {
@@ -669,6 +713,16 @@ p.quiet {
 
 /* On a short phone the bubble reaches the awning, so it keeps clear of the close button. */
 @media (max-width: 899px) and (max-height: 740px) {
+  .bubble[data-from] p:first-child {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  .bubble[data-from] p + p {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
   .bubble {
     max-width: calc(100% - 128px);
   }

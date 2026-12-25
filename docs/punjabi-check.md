@@ -60,6 +60,16 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 | ਪੰਜਾਬੀ ਵਿੱਚ ਬੋਲੋ! | Say it in our language! |  |
 | ਅੱਛਾ? ਕੇਲਾ ਖਾ ਕੇ ਦੇਖੋ! | Is that so? Taste a banana and see! |  |
 
+## Closing time: one kilo of tomatoes left, and another customer, a woman, wants it too
+
+| Punjabi | English meaning | Better way to say it |
+| --- | --- | --- |
+| Manju: ਆਖ਼ਰੀ ਕਿੱਲੋ! ਇਹ ਭੈਣ ਜੀ {price} ਦੇ ਰਹੇ ਨੇ | The last kilo! She's giving {price} |  |
+| Customer: ਮੈਂ {price} ਦਿਆਂਗੀ! | I'll give {price}! |  |
+| Manju: ਤੁਸੀਂ ਤਾਂ ਰੋਜ਼ ਆਉਂਦੇ ਹੋ, ਆਪਣੇ ਹੀ ਹੋ! | You come every day, you're one of us! |  |
+| Manju: ਠੀਕ ਹੈ, ਇਹ ਤੁਹਾਡਾ! | All right, it's yours! |  |
+| Manju: ਮਾਫ਼ ਕਰਨਾ, ਇਹਨਾਂ ਨੂੰ ਦੇ ਦਿੱਤਾ! | Sorry, she got it! |  |
+
 ## Lakshmi, when Manju has told her you overpaid
 
 | Punjabi | English meaning | Better way to say it |

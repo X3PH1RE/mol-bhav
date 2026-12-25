@@ -60,6 +60,16 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 | Speak in English! | हमारी भाषा में कहिए! |  |
 | Is that so? Taste a banana and see! | अच्छा? केला खाकर देखिए! |  |
 
+## Closing time: one kilo of tomatoes left, and another customer, a woman, wants it too
+
+| English | Hindi meaning | Better way to say it |
+| --- | --- | --- |
+| Manju: The last kilo! She's giving {price} | आख़िरी किलो! ये दीदी {price} दे रही हैं |  |
+| Customer: I'll give {price}! | मैं {price} दूँगी! |  |
+| Manju: You come every day, you're one of us! | आप तो रोज़ आते हैं, अपने ही हैं! |  |
+| Manju: All right, it's yours! | ठीक है, ये आपका हुआ! |  |
+| Manju: Sorry, she got it! | माफ़ कीजिए, इनको दे दिया! |  |
+
 ## Lakshmi, when Manju has told her you overpaid
 
 | English | Hindi meaning | Better way to say it |

@@ -81,6 +81,10 @@ describe('totals', () => {
       solo: 35,
     })
   })
+  test('count the last kilo from its own usual price', () => {
+    const deals = [{ day: '2026-12-25', stall: 'evening', paid: 55 } as const]
+    expect(totals(khata({ deals })).saved).toBe(5)
+  })
   test('a sticker keeps its best price after a worse replay', () => {
     const deals = [{ day: '2026-12-25', stall: 'morning', paid: 80 } as const]
     expect(totals(khata({ deals, best: { morning: 55, solo: null } }))).toEqual({

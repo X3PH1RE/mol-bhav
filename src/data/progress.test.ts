@@ -1,9 +1,9 @@
 import { beforeAll, beforeEach, describe, expect, test } from 'vitest'
-import { POCKET } from '@/content/coach'
+import { POCKETS } from '@/content/coach'
 import { learnPack } from '@/content'
 import { openGame } from '@/app/api/game/game'
-import { applyMove } from '@/engine/haggle'
-import type { Move, StallId } from '@/engine/types'
+import { play } from '@/engine/game'
+import type { Move, PlaceId } from '@/engine/types'
 import { gameStore, type GameStore } from './games'
 import { saved, verdict, type Day } from './progress'
 import { testDb } from './testDb'
@@ -20,11 +20,11 @@ beforeEach(async () => {
   user = await database.addUser()
 })
 
-async function round(stall: StallId, moves: Move[], helped = false) {
+async function round(stall: PlaceId, moves: Move[], helped = false) {
   const game = await openGame(store, user, { stall, home: 'hi', learn: 'kn' })
   let state = game.state
   for (const move of moves) {
-    const next = applyMove(state, move)
+    const next = play(state, move)
     state = next.state
     const key = crypto.randomUUID()
     await store.startTurn(user, game.gameId, key, false)
@@ -39,7 +39,8 @@ const NOON: Move[] = [{ kind: 'probe' }, less, less, less, { kind: 'accept' }]
 const day = () => store.readDay(user, 'kn')
 
 describe('a day at the market', () => {
-  test('starts empty', async () => expect(await day()).toEqual({ morning: null, noon: null, stickers: [] }))
+  test('starts empty', async () =>
+    expect(await day()).toEqual({ morning: null, noon: null, evening: null, stickers: [] }))
 
   test('55 and 45 from 80 each is 60 saved, with both stickers', async () => {
     await round('morning', MORNING, true)
@@ -48,6 +49,7 @@ describe('a day at the market', () => {
     expect(today).toEqual({
       morning: { asked: 80, paid: 55, helped: true },
       noon: { asked: 80, paid: 45, helped: false },
+      evening: null,
       stickers: ['first_bargain', 'solo'],
     })
     expect(saved(today)).toBe(60)
@@ -61,7 +63,7 @@ describe('a day at the market', () => {
     const state = await round('morning', Array<Move>(7).fill({ kind: 'offtopic' }))
     expect(state.status).toBe('left')
     const today = await day()
-    expect(today).toEqual({ morning: null, noon: null, stickers: [] })
+    expect(today).toEqual({ morning: null, noon: null, evening: null, stickers: [] })
     expect(saved(today)).toBe(0)
   })
   test('paying the asking price gives no sticker', async () => {
@@ -75,7 +77,18 @@ describe('a day at the market', () => {
   test("yesterday's shopping is not in today's bag, but the sticker stays", async () => {
     await round('morning', MORNING)
     await database.db.query(`update games set created_at = now() - interval '1 day' where user_id = $1`, [user])
-    expect(await day()).toEqual({ morning: null, noon: null, stickers: ['first_bargain'] })
+    expect(await day()).toEqual({ morning: null, noon: null, evening: null, stickers: ['first_bargain'] })
+  })
+  test('the last kilo counts, and winning it earns its sticker even above the usual price', async () => {
+    const warmth: Move = { kind: 'warmth' }
+    expect((await round('evening', Array<Move>(4).fill({ kind: 'offtopic' }))).status).toBe('left')
+    expect(await day()).toMatchObject({ evening: null, stickers: [] })
+    await round('evening', [{ kind: 'offer', amount: 65 }], true)
+    expect(await day()).toMatchObject({ evening: { asked: 60, paid: 65, helped: true }, stickers: ['rival'] })
+    expect(saved(await day())).toBe(0)
+    await round('evening', [warmth, warmth, { kind: 'accept' }])
+    expect(await day()).toMatchObject({ evening: { asked: 60, paid: 55 }, stickers: ['rival'] })
+    expect(saved(await day())).toBe(5)
   })
   test('another player and another language are kept apart', async () => {
     await round('morning', MORNING)
@@ -86,7 +99,7 @@ describe('a day at the market', () => {
 
 describe('what the results say', () => {
   const bought = (paid: number, asked = 80, helped = false) => ({ asked, paid, helped })
-  const bag = (morning: Day['morning'], noon: Day['noon']): Day => ({ morning, noon, stickers: [] })
+  const bag = (morning: Day['morning'], noon: Day['noon']): Day => ({ morning, noon, evening: null, stickers: [] })
 
   test('being overcharged after gossip does not count as saving more', () =>
     expect(saved(bag(bought(75), bought(80, 90)))).toBe(5))
@@ -100,8 +113,13 @@ describe('what the results say', () => {
 })
 
 test('the phrases in the pocket are enough to get the bananas for 45', async () => {
-  const phrases = POCKET.map((id) => learnPack('kn').phrases.find((p) => p.id === id)!)
+  const phrases = POCKETS.noon.map((id) => learnPack('kn').phrases.find((p) => p.id === id)!)
   const kinds = new Set(phrases.map((p) => p.kind))
   for (const move of NOON) expect(kinds).toContain(move.kind)
   expect((await round('noon', NOON)).paid).toBe(45)
+})
+
+test('the pocket at closing time is enough to win as a regular', async () => {
+  const moves = POCKETS.evening.map((id) => learnPack('kn').phrases.find((p) => p.id === id)!)
+  expect((await round('evening', moves)).paid).toBe(55)
 })

@@ -1,8 +1,8 @@
 import { learnPack } from '@/content'
 import type { LearnPack } from '@/content/types'
 import type { GameStore, TurnResult } from '@/data/games'
-import { applyMove } from '@/engine/haggle'
-import type { HaggleState, StallId } from '@/engine/types'
+import { play } from '@/engine/game'
+import type { GameState, StallId } from '@/engine/types'
 import { judge } from '@/voice/judge'
 import type { Sarvam } from '@/voice/sarvam'
 import { sellerVoice } from '@/voice/voices'
@@ -76,7 +76,7 @@ export async function playTurn({ store, sarvam }: Deps, user: string, input: Tur
   let heard: string
   let verdict: Awaited<ReturnType<typeof judge>>
   if (clip) {
-    const listen = async (before: HaggleState) => {
+    const listen = async (before: GameState) => {
       const words = await sarvam.transcribe(clip, pack.lang, keyterms(pack))
       return { words, verdict: words.trim() ? await judge(words, pack, before, sarvam.askJson) : null }
     }
@@ -98,7 +98,7 @@ export async function playTurn({ store, sarvam }: Deps, user: string, input: Tur
     verdict = { move: { kind: phrase.kind, amount: phrase.amount }, phraseId: phrase.id, wrongLanguage: false }
   }
 
-  const next = applyMove(state, verdict.move)
+  const next = play(state, verdict.move)
   const result: TurnResult = {
     heard,
     state: next.state,
@@ -109,7 +109,7 @@ export async function playTurn({ store, sarvam }: Deps, user: string, input: Tur
   // Tapping a phrase instead of saying it always counts as help.
   if (!(await store.finishTurn(gameId, turnKey, result, input.helped || !clip))) return refuse(503, 'slow')
 
-  if (result.line !== 'small_talk' || !verdict.reply) return { status: 200, body: result }
+  if (result.line !== 'small_talk' || !verdict.reply || state.stall === 'evening') return { status: 200, body: result }
   const reply = await speakReply(sarvam, verdict.reply, pack, state.stall)
   return { status: 200, body: reply ? { ...result, reply } : result }
 }

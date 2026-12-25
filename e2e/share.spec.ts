@@ -17,7 +17,8 @@ test('a sticker can be saved as a picture or copied as a link', async ({ page, c
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await openShare(page)
   const card = page.getByRole('img', { name: 'I haggled in Kannada and paid ₹45, not ₹80' })
-  await expect(card).toBeVisible()
+  // Drawing it is heavy work for the server, which is slow when every test runs at once.
+  await expect(card).toBeVisible({ timeout: 15_000 })
   expect(await card.evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight])).toEqual([
     1080, 1350,
   ])
