@@ -6,6 +6,7 @@ import { StickerOnTomato } from '@/art/Sticker'
 import { fetchDay, type Today } from '@/data/api'
 import type { Pair } from '@/data/languages'
 import { saved, verdict, type Day } from '@/data/progress'
+import { openingAsk } from '@/engine/gossip'
 import { STALLS } from '@/engine/stalls'
 import styles from './Results.module.css'
 import { SaveForm } from './SaveForm'
@@ -51,12 +52,18 @@ export function Results({ pair }: { pair: Pair }) {
   const outcome = day && verdict(day)
   const halfway = outcome === 'half_day' && !day?.noon
   const saving = day?.guest && outcome !== 'empty'
-  const gossiped = day?.noon && day.noon.asked > STALLS.noon.ask
+  const gossiped =
+    day?.noon && day.noon.asked > STALLS.noon.ask && openingAsk(STALLS.noon, day.morning?.paid) > STALLS.noon.ask
 
   return (
     <main className={styles.screen}>
       <div className={styles.stage}>
         {day && <StickerOnTomato saved={total} lang={pair.learn} className={styles.prize} />}
+        {total > 0 && (
+          <Link href="/share" className={`button ${styles.show}`}>
+            Show off my sticker
+          </Link>
+        )}
       </div>
       <section className={styles.panel}>
         {failed && (
@@ -81,7 +88,11 @@ export function Results({ pair }: { pair: Pair }) {
               <h1>
                 {outcome === 'empty' ? 'Your bag is empty' : total > 0 ? `You saved ₹${total}` : 'You paid full price'}
               </h1>
-              <p>{VERDICTS[outcome]}</p>
+              <p>
+                {outcome === 'half_day' && day.noon
+                  ? 'Manju anna has tomatoes too, and aunty whispers every line at his stall.'
+                  : VERDICTS[outcome]}
+              </p>
             </div>
             {day.morning && <Purchase label="Tomatoes, with aunty" bought={day.morning} color="var(--blue)" />}
             {day.noon && (

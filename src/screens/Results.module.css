@@ -21,6 +21,14 @@
   overflow: visible;
 }
 
+.show {
+  --face: var(--blue);
+  --edge: var(--blue-deep);
+  position: absolute;
+  bottom: 36px;
+  color: #fff;
+}
+
 .panel {
   flex: 1 1 440px;
   min-width: 0;
@@ -133,6 +141,13 @@
 
   .prize {
     width: min(290px, 76vw, 36dvh);
+  }
+
+  .show {
+    position: static;
+    min-height: 50px;
+    margin-top: 10px;
+    font-size: 18px;
   }
 
   .panel {
