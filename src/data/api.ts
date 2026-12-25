@@ -2,10 +2,14 @@ import type { TurnBody, TurnError } from '@/app/api/turn/turn'
 import type { HaggleState, LineId, StallId } from '@/engine/types'
 import type { Lang } from '@/voice/lang'
 import { ensurePlayer, recheckPlayer } from './browser'
+import { GUEST_COOKIE } from './guest'
+import type { Khata } from './khata'
 import type { Pair } from './languages'
 import type { Day } from './progress'
 
 export type OpenGame = { gameId: string; state: HaggleState; line?: LineId | 'gossip' }
+export type Today = Day & { guest: boolean }
+export type OpenKhata = Khata & { guest: boolean; name: string | null }
 export type Speech = { clip: Blob; clipMs: number } | { phraseId: string }
 
 const PATIENCE_MS = 20_000
@@ -34,10 +38,32 @@ export async function resumeGame(gameId: string): Promise<OpenGame | null> {
   return response.json()
 }
 
-export async function fetchDay(learn: Lang): Promise<Day> {
+export async function fetchDay(learn: Lang): Promise<Today> {
   const response = await call(`/api/day?learn=${learn}`)
   if (!response.ok) throw new Error(`Could not read the day: ${response.status}`)
   return response.json()
+}
+
+export async function fetchKhata(learn: Lang): Promise<OpenKhata> {
+  const response = await call(`/api/khata?learn=${learn}`)
+  if (!response.ok) throw new Error(`Could not read the khata: ${response.status}`)
+  return response.json()
+}
+
+/**
+ * Brings over what the player earned as a guest before signing in to an account they already had.
+ * False if it is still waiting and should be tried again.
+ */
+export async function collectGuest(): Promise<boolean> {
+  if (!document.cookie.split('; ').some((cookie) => cookie.startsWith(`${GUEST_COOKIE}=`))) return true
+  const response = await call('/api/merge', { method: 'POST' }).catch(() => null)
+  // 403 means they never finished signing in, so they are still that guest and nothing is missing.
+  return response !== null && (response.ok || response.status === 403)
+}
+
+export async function deleteKhata() {
+  const response = await call('/api/khata', { method: 'DELETE' })
+  if (!response.ok) throw new Error(`Could not delete the khata: ${response.status}`)
 }
 
 export async function sendTurn(

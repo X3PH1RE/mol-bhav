@@ -1,10 +1,17 @@
+import type { StickerId } from '@/data/progress'
 import type { Lang } from '@/voice/lang'
 import { NAMES } from '@/voice/names'
 
 type Props = { saved: number; lang: Lang }
 
+const FACES: Record<StickerId, { light: string; dark: string }> = {
+  first_bargain: { light: '#2467E8', dark: '#1749AE' },
+  solo: { light: '#1E7A48', dark: '#0E5C37' },
+}
+
 /** The sticker itself, drawn around 0,0 so it can be placed on anything. */
-export function Sticker({ saved, lang }: Props) {
+export function Sticker({ saved, lang, kind = 'first_bargain' }: Props & { kind?: StickerId }) {
+  const { light, dark } = FACES[kind]
   return (
     <g>
       <path
@@ -19,20 +26,26 @@ export function Sticker({ saved, lang }: Props) {
         stroke="#CDBFDC"
         strokeWidth="1.5"
       />
-      <circle r="84" fill="#2467E8" />
-      <path d="M59-59A84 84 0 0 1 -59 59A96 96 0 0 0 59-59Z" fill="#1749AE" />
+      <circle r="84" fill={light} />
+      <path d="M59-59A84 84 0 0 1 -59 59A96 96 0 0 0 59-59Z" fill={dark} />
       <circle r="75" fill="none" stroke="#FFC22E" strokeWidth="3" strokeDasharray="2 7" strokeLinecap="round" />
       <text y="-36" textAnchor="middle" fontSize="19" fontWeight="800" fill="#FFFFFF">
         Mol Bhav
       </text>
       <text y="22" textAnchor="middle" fontSize={saved < 100 ? 54 : 44} fontWeight="800" fill="#FFC22E">
-        ₹{saved}
+        {saved > 0 ? `₹${saved}` : 'Solo'}
       </text>
       <path d="M-96 34L-78 32V62L-96 64L-88 49ZM96 34L78 32V62L96 64L88 49Z" fill="#A81F12" />
       <path d="M-82 30Q0 44 82 30V58Q0 72-82 58Z" fill="#D9311F" />
       <path d="M-78 34Q0 48 78 34" stroke="#FF9A85" strokeWidth="2" fill="none" />
       <text y="57" textAnchor="middle" fontSize="19" fontWeight="700" fill="#FFFFFF">
-        saved in <tspan lang={lang}>{NAMES[lang].name}</tspan>
+        {kind === 'solo' ? (
+          'no aunty'
+        ) : (
+          <>
+            saved in <tspan lang={lang}>{NAMES[lang].name}</tspan>
+          </>
+        )}
       </text>
       <path d="M-62-46Q-50-64-28-70" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" opacity=".55" fill="none" />
     </g>

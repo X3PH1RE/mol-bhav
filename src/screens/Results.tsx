@@ -3,11 +3,12 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { StickerOnTomato } from '@/art/Sticker'
-import { fetchDay } from '@/data/api'
+import { fetchDay, type Today } from '@/data/api'
 import type { Pair } from '@/data/languages'
 import { saved, verdict, type Day } from '@/data/progress'
 import { STALLS } from '@/engine/stalls'
 import styles from './Results.module.css'
+import { SaveForm } from './SaveForm'
 
 const VERDICTS: Record<ReturnType<typeof verdict>, string> = {
   solo_better: 'Your better price came without aunty.',
@@ -32,7 +33,7 @@ function Purchase({ label, bought, color }: { label: string; bought: NonNullable
 }
 
 export function Results({ pair }: { pair: Pair }) {
-  const [day, setDay] = useState<Day>()
+  const [day, setDay] = useState<Today>()
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
 
@@ -48,6 +49,8 @@ export function Results({ pair }: { pair: Pair }) {
 
   const total = day ? saved(day) : 0
   const outcome = day && verdict(day)
+  const halfway = outcome === 'half_day' && !day?.noon
+  const saving = day?.guest && outcome !== 'empty'
   const gossiped = day?.noon && day.noon.asked > STALLS.noon.ask
 
   return (
@@ -95,16 +98,35 @@ export function Results({ pair }: { pair: Pair }) {
               </p>
             )}
             <div className={styles.actions}>
-              {outcome === 'half_day' && !day.noon ? (
+              {halfway && (
                 <Link href="/battery" className="button red">
                   Next stall
                 </Link>
-              ) : (
-                <Link href="/market" className="button red">
-                  {outcome === 'empty' ? 'To the market' : 'Keep playing'}
+              )}
+              {saving && (
+                <Link href="/signup" className={`button ${halfway ? 'plain' : 'red'} ${styles.phoneOnly}`}>
+                  Save my progress
+                </Link>
+              )}
+              {!halfway && (
+                <Link href="/market" className={`button ${saving ? 'plain' : 'red'}`}>
+                  {outcome === 'empty' ? 'To the market' : saving ? 'Keep playing as a guest' : 'Keep playing'}
                 </Link>
               )}
             </div>
+            {saving && (
+              <div className={styles.save}>
+                <h2>Save your progress in a khata</h2>
+                <p>
+                  {day.stickers.length === 0
+                    ? 'The phrases you practised come with you.'
+                    : total > 0
+                      ? `Your sticker, phrases and ₹${total} come with you.`
+                      : 'Your sticker and phrases come with you.'}
+                </p>
+                <SaveForm />
+              </div>
+            )}
           </>
         )}
       </section>

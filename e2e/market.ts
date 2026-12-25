@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import type { Khata } from '../src/data/khata'
 import type { Day } from '../src/data/progress'
 import { openingAsk } from '../src/engine/gossip'
 import { applyMove, startHaggle } from '../src/engine/haggle'
@@ -7,8 +8,18 @@ import type { Move, StallId } from '../src/engine/types'
 
 const GAME = '11111111-1111-4111-8111-111111111111'
 const b64 = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url')
-const user = { id: '22222222-2222-4222-8222-222222222222', aud: 'authenticated', is_anonymous: true }
-const token = [b64({ alg: 'HS256', typ: 'JWT' }), b64({ sub: user.id, exp: 4102444800 }), 'x'].join('.')
+const PLAYER = '22222222-2222-4222-8222-222222222222'
+const session = (guest: boolean) => ({
+  access_token: [b64({ alg: 'HS256', typ: 'JWT' }), b64({ sub: PLAYER, guest, exp: 4102444800 }), 'x'].join('.'),
+  refresh_token: 'r',
+  token_type: 'bearer',
+  expires_in: 3600,
+  user: { id: PLAYER, aud: 'authenticated', is_anonymous: guest },
+})
+
+/** The one code that works, and the one email address that already has a khata. */
+export const CODE = '123456'
+export const OLD_FRIEND = 'old@example.com'
 
 type Said = Move & { phraseId?: string }
 
@@ -16,16 +27,62 @@ type Said = Move & { phraseId?: string }
 export async function openMarket(page: Page, says: Said[] = []) {
   let state = startHaggle(STALLS.morning)
   const day: Day = { morning: null, noon: null, stickers: [] }
+  const khata: Khata = {
+    today: '2026-12-27',
+    days: ['2026-12-27'],
+    deals: [],
+    best: { morning: null, solo: null },
+    phrases: [],
+    stickers: [],
+  }
+  const account = { guest: true, name: null as string | null, merges: [] as string[], mergeFailures: 0, deleted: false }
   let helped = false
   const requests: { spoken: boolean; helped: boolean; phraseId?: string; turnKey?: string }[] = []
   const failures: { status: number; error: string }[] = []
 
-  await page.route('http://supabase.test/**', (route) =>
-    route.fulfill({
-      headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' },
-      json: { access_token: token, refresh_token: 'r', token_type: 'bearer', expires_in: 3600, user },
-    }),
-  )
+  await page.route('http://supabase.test/**', (route) => {
+    const request = route.request()
+    const path = new URL(request.url()).pathname.replace('/auth/v1', '')
+    const reply = (status: number, json: object) =>
+      route.fulfill({
+        status,
+        headers: {
+          'access-control-allow-origin': '*',
+          'access-control-allow-methods': '*',
+          'access-control-allow-headers': request.headers()['access-control-request-headers'] ?? '*',
+        },
+        json,
+      })
+    if (request.method() === 'OPTIONS') return reply(200, {})
+    if (path === '/user/identities/authorize') {
+      return reply(200, { url: `http://google.test/?back=${new URL(request.url()).searchParams.get('redirect_to')}` })
+    }
+    if (path === '/user' && request.method() === 'PUT' && request.postDataJSON().email === OLD_FRIEND) {
+      return reply(422, { error_code: 'email_exists', msg: 'taken' })
+    }
+    if (path === '/user') return reply(200, session(account.guest).user)
+    if (path === '/otp' || path === '/logout') return reply(200, {})
+    if (path === '/verify') {
+      const { token, email, type } = request.postDataJSON()
+      const right = token === CODE && type === (email === OLD_FRIEND ? 'email' : 'email_change')
+      if (!right) return reply(403, { error_code: 'otp_expired', msg: 'expired' })
+      account.guest = false
+    }
+    return reply(200, session(account.guest))
+  })
+  await page.route('**/api/khata**', (route) => {
+    if (route.request().method() === 'DELETE') {
+      account.deleted = true
+      return route.fulfill({ status: 204 })
+    }
+    return route.fulfill({ json: { ...khata, guest: account.guest, name: account.name } })
+  })
+  await page.route('**/api/merge', async (route) => {
+    const cookie = (await route.request().allHeaders()).cookie ?? ''
+    account.merges.push(cookie.match(/(?:^|; )guest=([^;]+)/)?.[1] ?? '')
+    if (account.mergeFailures-- > 0) return route.fulfill({ status: 500, json: {} })
+    return route.fulfill({ headers: { 'set-cookie': 'guest=; path=/; max-age=0' }, json: { outcome: 'merged' } })
+  })
   await page.route('**/api/game**', (route) => {
     if (route.request().method() === 'POST') {
       const stall = STALLS[route.request().postDataJSON().stall as StallId]
@@ -35,7 +92,7 @@ export async function openMarket(page: Page, says: Said[] = []) {
     }
     return route.fulfill({ json: { gameId: GAME, state, home: 'hi', learn: 'kn' } })
   })
-  await page.route('**/api/day**', (route) => route.fulfill({ json: day }))
+  await page.route('**/api/day**', (route) => route.fulfill({ json: { ...day, guest: account.guest } }))
   await page.route('**/api/turn', async (route) => {
     const body = route.request().postDataBuffer()?.toString('latin1') ?? ''
     const field = (name: string) => body.match(new RegExp(`name="${name}"\\r\\n\\r\\n([^\\r]*)`))?.[1]
@@ -55,5 +112,5 @@ export async function openMarket(page: Page, says: Said[] = []) {
       json: { heard: '...', state, line: next.line, phraseId: move.phraseId, wrongLanguage: false },
     })
   })
-  return { requests, failures, day }
+  return { requests, failures, day, khata, account }
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { Aunty } from '@/art/Aunty'
@@ -60,6 +61,9 @@ export function Languages() {
         <button type="button" className={`button yellow ${styles.next}`} onClick={() => setStep(2)}>
           Next
         </button>
+        <Link href="/khata" className={styles.khata}>
+          Open my khata
+        </Link>
       </section>
       <section className={styles.learn}>
         <div className={styles.greeting}>

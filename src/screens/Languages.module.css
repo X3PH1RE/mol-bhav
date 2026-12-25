@@ -16,6 +16,7 @@
 }
 
 .home {
+  position: relative;
   background: var(--blue);
   color: #fff;
   --tile-edge: var(--blue-deep);
@@ -92,6 +93,16 @@
 .tile:disabled {
   --face: color-mix(in srgb, #fff 55%, transparent);
   box-shadow: none;
+}
+
+.khata {
+  position: absolute;
+  top: 16px;
+  right: clamp(20px, 4vw, 56px);
+  padding: 8px 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
 }
 
 .next,

@@ -2,15 +2,14 @@
 
 import Link from 'next/link'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { fetchDay } from '@/data/api'
-import type { Day } from '@/data/progress'
+import { fetchDay, type Today as TodayInfo } from '@/data/api'
 import type { Lang } from '@/voice/lang'
 
-const Today = createContext<Day | undefined>(undefined)
+const Today = createContext<TodayInfo | undefined>(undefined)
 
 /** Fetches the player's day once for the whole market. Until it arrives, or if it fails, only the first stall is open. */
 export function MarketDay({ learn, children }: { learn: Lang; children: ReactNode }) {
-  const [day, setDay] = useState<Day>()
+  const [day, setDay] = useState<TodayInfo>()
   useEffect(() => {
     let current = true
     fetchDay(learn)
@@ -48,4 +47,10 @@ export function StallAction({ id }: { id: 'morning' | 'noon' }) {
 export function BagLink() {
   const day = useContext(Today)
   return day?.morning || day?.noon ? <Link href="/results">Today&apos;s bag</Link> : null
+}
+
+export function KhataLink() {
+  const day = useContext(Today)
+  if (!day) return null
+  return day.guest ? <Link href="/signup">Save my progress</Link> : <Link href="/khata">My khata</Link>
 }

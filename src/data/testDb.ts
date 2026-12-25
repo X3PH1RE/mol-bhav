@@ -6,7 +6,7 @@ import type { Rpc } from './games'
 const SUPABASE = `
   create role anon; create role authenticated; create role service_role bypassrls;
   create schema auth;
-  create table auth.users (id uuid primary key);
+  create table auth.users (id uuid primary key, is_anonymous boolean not null default true);
   create function auth.uid() returns uuid language sql stable
     as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   grant usage on schema auth, public to anon, authenticated, service_role;
@@ -36,8 +36,11 @@ export async function testDb() {
     })
   }
 
-  const addUser = async () => {
-    const { rows } = await db.query<{ id: string }>('insert into auth.users values (gen_random_uuid()) returning id')
+  const addUser = async (anonymous = true) => {
+    const { rows } = await db.query<{ id: string }>(
+      'insert into auth.users values (gen_random_uuid(), $1) returning id',
+      [anonymous],
+    )
     return rows[0].id
   }
 

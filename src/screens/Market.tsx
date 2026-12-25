@@ -4,7 +4,7 @@ import stalls from '@/art/stalls.json'
 import type { Pair } from '@/data/languages'
 import { NAMES } from '@/voice/names'
 import styles from './Market.module.css'
-import { BagLink, MarketDay, StallAction, StallStatus } from './MarketDay'
+import { BagLink, KhataLink, MarketDay, StallAction, StallStatus } from './MarketDay'
 
 const STOPS = [
   { id: 'morning', time: 'Morning', name: 'Tomatoes from Manju anna', about: 'Aunty whispers every line' },
@@ -38,7 +38,8 @@ export function Market({ pair }: { pair: Pair }) {
           <h1>Mol Bhav</h1>
           <nav>
             <BagLink />
-            <Link href="/">
+            <KhataLink />
+            <Link href="/" className={styles.languages}>
               Learning <span lang={pair.learn}>{NAMES[pair.learn].name}</span> from{' '}
               <span lang={pair.home}>{NAMES[pair.home].name}</span>
             </Link>
