@@ -21,6 +21,13 @@
   line-height: 1;
 }
 
+.header nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 24px;
+}
+
 .header a {
   padding: 10px 0;
   font-size: 18px;

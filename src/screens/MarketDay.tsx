@@ -1,0 +1,51 @@
+'use client'
+
+import Link from 'next/link'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { fetchDay } from '@/data/api'
+import type { Day } from '@/data/progress'
+import type { Lang } from '@/voice/lang'
+
+const Today = createContext<Day | undefined>(undefined)
+
+/** Fetches the player's day once for the whole market. Until it arrives, or if it fails, only the first stall is open. */
+export function MarketDay({ learn, children }: { learn: Lang; children: ReactNode }) {
+  const [day, setDay] = useState<Day>()
+  useEffect(() => {
+    let current = true
+    fetchDay(learn)
+      .then((today) => current && setDay(today))
+      .catch(() => {})
+    return () => {
+      current = false
+    }
+  }, [learn])
+  return <Today value={day}>{children}</Today>
+}
+
+export function StallStatus({ id, about }: { id: 'morning' | 'noon'; about: string }) {
+  const bought = useContext(Today)?.[id]
+  return <p>{bought ? `You paid ₹${bought.paid} of ₹${bought.asked}` : about}</p>
+}
+
+export function StallAction({ id }: { id: 'morning' | 'noon' }) {
+  const day = useContext(Today)
+  if (id === 'morning') {
+    return (
+      <Link className={`button ${day?.morning ? 'plain' : 'red'}`} href="/stall/morning">
+        {day?.morning ? 'Haggle again' : 'Start haggling'}
+      </Link>
+    )
+  }
+  if (!day?.morning && !day?.noon) return <p>Opens at noon</p>
+  return (
+    <Link className={`button ${day.noon ? 'plain' : 'red'}`} href="/battery">
+      {day.noon ? 'Haggle again' : 'Haggle alone'}
+    </Link>
+  )
+}
+
+export function BagLink() {
+  const day = useContext(Today)
+  return day?.morning || day?.noon ? <Link href="/results">Today&apos;s bag</Link> : null
+}

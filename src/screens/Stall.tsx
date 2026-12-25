@@ -2,36 +2,49 @@
 
 import Link from 'next/link'
 import { Aunty } from '@/art/Aunty'
+import { Lakshmi } from '@/art/Lakshmi'
 import { Scale } from '@/art/Scale'
 import { Seller } from '@/art/Seller'
-import { soundGuide } from '@/content'
 import type { Pair } from '@/data/languages'
+import type { StallId } from '@/engine/types'
+import { EmptyBattery, Mic, Speaker } from './icons'
 import styles from './Stall.module.css'
 import { useStall } from './useStall'
 
-const FAIR = 55
+type Scene = {
+  title: string
+  seller: typeof Seller
+  goods: 'tomatoes' | 'bananas'
+  /** The price at which the scale is level. */
+  fair: number
+  thinking: string
+  secret: string
+  lost: string
+  next: { href: string; label: string }
+}
 
-const Mic = () => (
-  <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6">
-    <rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#fff" />
-    <path d="M5 11 a7 7 0 0 0 14 0 M12 18 v3.5" strokeLinecap="round" />
-  </svg>
-)
-
-const Speaker = () => (
-  <svg
-    aria-hidden="true"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.6"
-  >
-    <path d="M4 9.500H8L13 5V19L8 14.500H4Z" fill="currentColor" strokeLinejoin="round" />
-    <path d="M16.500 9Q18.500 12 16.500 15M19.500 6.500Q23 12 19.500 17.500" strokeLinecap="round" />
-  </svg>
-)
+const SCENES: Record<StallId, Scene> = {
+  morning: {
+    title: 'Tomatoes from Manju anna',
+    seller: Seller,
+    goods: 'tomatoes',
+    fair: 55,
+    thinking: 'Manju anna is thinking',
+    secret: 'Secret found: he wants to beat the rain',
+    lost: 'He packed up before the rain. Ask about his day first, then about the price.',
+    next: { href: '/battery', label: 'Next stall' },
+  },
+  noon: {
+    title: 'Bananas from Lakshmi akka',
+    seller: Lakshmi,
+    goods: 'bananas',
+    fair: 45,
+    thinking: 'Lakshmi akka is thinking',
+    secret: "Secret found: they won't last until tomorrow",
+    lost: 'She sold them to someone else. Ask about the bananas first, then about the price.',
+    next: { href: '/results', label: 'See how you did' },
+  },
+}
 
 const Waves = () => (
   <span aria-hidden="true" className={styles.waves}>
@@ -56,10 +69,14 @@ function Battery({ percent }: { percent: number }) {
   )
 }
 
-export function Stall({ pair, resumeId }: { pair: Pair; resumeId?: string }) {
-  const s = useStall('morning', pair, resumeId)
+type Props = { stall: StallId; pair: Pair; resumeId?: string }
+
+export function Stall({ stall, pair, resumeId }: Props) {
+  const s = useStall(stall, pair, resumeId)
+  const scene = SCENES[stall]
   const { state, phrase } = s
   const over = state?.status === 'deal' || state?.status === 'left'
+  const solo = stall === 'noon'
   const busy = s.phase !== 'idle' && s.phase !== 'listening'
 
   if (s.phase === 'closed') {
@@ -76,22 +93,36 @@ export function Stall({ pair, resumeId }: { pair: Pair; resumeId?: string }) {
   }
 
   return (
-    <main className={styles.screen}>
-      <h1 className={styles.hidden}>Tomatoes from Manju anna</h1>
+    <main className={styles.screen} data-stall={stall}>
+      <h1 className={styles.hidden}>{scene.title}</h1>
       <div className={styles.stage}>
         <div className={styles.scene}>
           <div className={styles.glow} />
           <div className={styles.town} />
-          <svg aria-hidden="true" viewBox="0 0 220 170" className={styles.cloud} data-here={state?.secretFound}>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 220 170"
+            className={styles.cloud}
+            data-here={!solo && state?.secretFound}
+          >
             <g className={styles.rain} stroke="#2467e8" strokeWidth="5" strokeLinecap="round">
               <path d="M40 90v16M80 100v16M120 88v16M160 100v16M60 130v16M100 136v16M140 128v16" />
             </g>
             <path d="M34 84A26 26 0 0 1 36 34A40 40 0 0 1 112 22A34 34 0 0 1 172 40A24 24 0 0 1 184 84Z" fill="#fff" />
             <path d="M34 84A26 26 0 0 1 14 62Q100 76 206 62A24 24 0 0 1 184 84Z" fill="#dce6fb" />
           </svg>
-          <Seller className={styles.seller} mood={state?.mood} talking={s.talker === 'seller'} />
+          <scene.seller className={styles.seller} mood={state?.mood} talking={s.talker === 'seller'} />
           <div className={styles.counter} />
-          {state && <Scale className={styles.scale} price={state.price} ask={state.ask} fair={FAIR} />}
+          {state && (
+            <Scale
+              className={styles.scale}
+              price={state.price}
+              ask={state.ask}
+              fair={scene.fair}
+              goods={scene.goods}
+              spotted={state.secretFound}
+            />
+          )}
           <div className={styles.awning} />
           <div className={styles.charm} />
           {s.speech && (
@@ -102,7 +133,7 @@ export function Stall({ pair, resumeId }: { pair: Pair; resumeId?: string }) {
           )}
           {state?.secretFound && !over && (
             <p className={`pop ${styles.clue}`}>
-              <span>Secret found: he wants to beat the rain</span>
+              <span>{scene.secret}</span>
             </p>
           )}
         </div>
@@ -114,30 +145,40 @@ export function Stall({ pair, resumeId }: { pair: Pair; resumeId?: string }) {
       </div>
 
       <section className={styles.panel}>
-        <div className={styles.call}>
-          <h2>Sunita aunty is on the call</h2>
-          <Battery percent={Math.max(2, 9 - 3 * (state?.turns ?? 0))} />
-          <Aunty className={styles.aunty} talking={s.talker === 'aunty'} />
-          <p lang={pair.home} className={styles.whisper}>
-            {s.whisper}
-          </p>
-        </div>
+        {solo ? (
+          <div className={styles.alone}>
+            <EmptyBattery className={styles.dead} />
+            <h2>Aunty&apos;s phone is off</h2>
+            <p>You&apos;re on your own now.</p>
+          </div>
+        ) : (
+          <div className={styles.call}>
+            <h2>Sunita aunty is on the call</h2>
+            <Battery percent={Math.max(2, 9 - 3 * (state?.turns ?? 0))} />
+            <Aunty className={styles.aunty} talking={s.talker === 'aunty'} />
+            <p lang={pair.home} className={styles.whisper}>
+              {s.whisper}
+            </p>
+          </div>
+        )}
 
         {over ? (
           <div className={`pop ${styles.end}`}>
             <h2>{state.status === 'deal' ? `You paid ₹${state.paid}` : 'No deal this time'}</h2>
-            <p>
-              {state.status === 'deal'
-                ? `He asked for ₹${state.ask}.`
-                : 'He packed up before the rain. Ask about his day first, then about the price.'}
-            </p>
+            <p>{state.status === 'deal' ? `The asking price was ₹${state.ask}.` : scene.lost}</p>
             <div className={styles.actions}>
               <button type="button" className="button plain" onClick={s.playAgain}>
                 Again
               </button>
-              <Link href="/market" className="button red">
-                To the market
-              </Link>
+              {state.status === 'deal' ? (
+                <Link href={scene.next.href} className="button red">
+                  {scene.next.label}
+                </Link>
+              ) : (
+                <Link href="/market" className="button red">
+                  To the market
+                </Link>
+              )}
             </div>
           </div>
         ) : (
@@ -147,16 +188,41 @@ export function Stall({ pair, resumeId }: { pair: Pair; resumeId?: string }) {
                 <div>
                   <p lang={pair.learn}>{phrase.text}</p>
                   <p lang={pair.home}>
-                    <b>{soundGuide(phrase, pair.learn, pair.home)}</b> ({s.meaning})
+                    <b>{phrase.sound}</b> ({phrase.meaning})
                   </p>
                 </div>
-                <button type="button" aria-label="Hear it" className={`button ${styles.hear}`} onClick={s.hearPhrase}>
+                <button
+                  type="button"
+                  aria-label="Hear it"
+                  className={`button ${styles.hear}`}
+                  onClick={() => s.hearPhrase(phrase.id)}
+                >
                   <Speaker />
                 </button>
               </div>
             )}
+            {solo && !s.pocket && <p className={styles.prompt}>What will you say to her?</p>}
+            {solo && s.pocket && (
+              <ul className={styles.pocket}>
+                {s.pocket.map((p) => (
+                  <li key={p.id}>
+                    <button type="button" onClick={() => s.sayForMe(p.id)} aria-disabled={busy}>
+                      <b lang={pair.learn}>{p.text}</b>
+                      <span lang={pair.home}>
+                        {p.sound} ({p.meaning})
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
             <p role="status" className={styles.notice}>
-              {s.notice}
+              {s.notice ??
+                (s.heard && (
+                  <>
+                    You said: <span lang={pair.learn}>{s.heard}</span>
+                  </>
+                ))}
             </p>
             {s.canSpeak ? (
               <>
@@ -167,7 +233,7 @@ export function Stall({ pair, resumeId }: { pair: Pair; resumeId?: string }) {
                       Listening
                     </>
                   ) : s.phase === 'thinking' ? (
-                    'Manju anna is thinking'
+                    scene.thinking
                   ) : (
                     <>
                       <Mic />
@@ -175,14 +241,29 @@ export function Stall({ pair, resumeId }: { pair: Pair; resumeId?: string }) {
                     </>
                   )}
                 </button>
-                <button type="button" className={styles.quiet} onClick={s.sayForMe} aria-disabled={busy}>
-                  Can&apos;t talk now? Say it for me
-                </button>
+                {solo && s.pocket && <p className={styles.quiet}>Say one out loud, or tap it and I&apos;ll say it.</p>}
+                {solo && !s.pocket && (
+                  <button type="button" className={styles.quiet} onClick={s.openPocket}>
+                    Stuck? Look in your pocket
+                  </button>
+                )}
+                {phrase && (
+                  <button
+                    type="button"
+                    className={styles.quiet}
+                    onClick={() => s.sayForMe(phrase.id)}
+                    aria-disabled={busy}
+                  >
+                    Can&apos;t talk now? Say it for me
+                  </button>
+                )}
               </>
             ) : (
-              <button type="button" className="button red" onClick={s.sayForMe} aria-disabled={busy}>
-                {s.phase === 'thinking' ? 'Manju anna is thinking' : 'Say it for me'}
-              </button>
+              phrase && (
+                <button type="button" className="button red" onClick={() => s.sayForMe(phrase.id)} aria-disabled={busy}>
+                  {s.phase === 'thinking' ? scene.thinking : 'Say it for me'}
+                </button>
+              )
             )}
           </div>
         )}

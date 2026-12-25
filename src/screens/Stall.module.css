@@ -2,6 +2,17 @@
   display: flex;
   height: 100dvh;
   min-height: 700px;
+  --sky: var(--marigold);
+  --glow: #ffd567;
+  --town: url('/art/stage.svg');
+  --awning: url('/art/awning.svg');
+}
+
+.screen[data-stall='noon'] {
+  --sky: #8fd0f7;
+  --glow: #b5e0fa;
+  --town: url('/art/stage-noon.svg');
+  --awning: url('/art/awning-red.svg');
 }
 
 /* Everything in the scene is sized in --u, one pixel of the drawing, so it shrinks together. */
@@ -10,7 +21,7 @@
   flex: 999 1 560px;
   min-width: 0;
   overflow: hidden;
-  background: var(--marigold);
+  background: var(--sky);
   container-type: size;
 }
 
@@ -30,14 +41,14 @@
   width: calc(660 * var(--u));
   height: calc(660 * var(--u));
   border-radius: 50%;
-  background: #ffd567;
+  background: var(--glow);
   transform: translateX(-50%);
 }
 
 .town {
   inset: auto 0 calc(130 * var(--u));
   height: calc(560 * var(--u));
-  background: url('/art/stage.svg') center bottom / 100% 100% no-repeat;
+  background: var(--town) center bottom / 100% 100% no-repeat;
 }
 
 .cloud {
@@ -86,7 +97,7 @@
 .awning {
   inset: 0 0 auto;
   height: calc(92 * var(--u));
-  background: url('/art/awning.svg') left top / auto 100% repeat-x;
+  background: var(--awning) left top / auto 100% repeat-x;
 }
 
 .charm {
@@ -224,6 +235,68 @@
   transform: translateX(-50%);
 }
 
+/* Aunty's side of the screen, once her battery has died */
+.alone {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.alone h2 {
+  margin-top: 18px;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.alone p {
+  color: var(--ink-soft);
+  font-size: 19px;
+}
+
+.dead {
+  width: 120px;
+}
+
+.prompt {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.pocket {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pocket button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 7px 14px 5px;
+  border: 2px solid var(--lilac);
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pocket b {
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.pocket span {
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
 .turn,
 .end {
   display: flex;
@@ -284,8 +357,15 @@
   background: none;
   font-size: 17px;
   font-weight: 600;
-  text-decoration: underline;
   cursor: pointer;
+}
+
+button.quiet {
+  text-decoration: underline;
+}
+
+p.quiet {
+  cursor: default;
 }
 
 .waves {
@@ -513,6 +593,49 @@
     border-right: 13px solid var(--blue-pale);
     border-left: 0;
     transform: translateY(-50%);
+  }
+
+  .alone {
+    flex: none;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    text-align: left;
+  }
+
+  .alone h2 {
+    margin: 0;
+    font-size: 19px;
+  }
+
+  .alone p {
+    grid-column: 2;
+    font-size: 16px;
+  }
+
+  .dead {
+    grid-row: span 2;
+    width: 56px;
+  }
+
+  .prompt {
+    font-size: 26px;
+  }
+
+  .pocket {
+    gap: 5px;
+  }
+
+  .pocket button {
+    padding: 4px 12px 3px;
+  }
+
+  .pocket b {
+    font-size: 18px;
+  }
+
+  .pocket span {
+    font-size: 14px;
   }
 
   .phrase p:first-child {

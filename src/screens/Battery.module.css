@@ -1,0 +1,205 @@
+.screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(40px, 8vw, 120px);
+  min-height: 100dvh;
+  padding: 40px 32px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.phone {
+  --w: 300px;
+  flex: none;
+  width: var(--w);
+  height: calc(var(--w) * 1.62);
+  padding: calc(var(--w) * 0.055);
+  border-radius: calc(var(--w) * 0.155);
+  background: #6a4590;
+  transform: rotate(-4deg);
+}
+
+.glass {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--w) * 0.11);
+  background: #000;
+}
+
+.call {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--blue);
+}
+
+/* The picture collapses to a line, like an old television. */
+.call[data-dead='true'] {
+  opacity: 0;
+  transform: scale(1.1, 0.01);
+  transition:
+    transform 0.28s ease-in,
+    opacity 0.12s 0.24s;
+}
+
+.call p {
+  padding: 0 14px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.aunty {
+  width: 70%;
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  margin: auto;
+}
+
+.words {
+  width: min(520px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  min-height: 150px;
+}
+
+.title h1 {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.title p {
+  margin-top: 10px;
+  color: #e3d8ee;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.phrases {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.phrases button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.phrases button:disabled {
+  opacity: 0.45;
+}
+
+.phrases b {
+  color: var(--marigold);
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.phrases span {
+  margin-left: auto;
+  text-align: right;
+}
+
+.phrases mark {
+  padding: 2px 8px 0;
+  border-radius: 6px;
+  background: var(--tomato);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.phrases svg {
+  flex: none;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.actions > a {
+  flex: 2;
+}
+
+.replay {
+  --face: var(--plum);
+  --edge: #000;
+  flex: 1;
+  color: #fff;
+}
+
+.screen :focus-visible {
+  outline-color: var(--marigold);
+}
+
+@media (max-width: 799px) {
+  .screen {
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 28px 22px max(24px, env(safe-area-inset-bottom));
+  }
+
+  .phone {
+    --w: min(210px, 25dvh);
+  }
+
+  .call p {
+    font-size: 15px;
+  }
+
+  .words {
+    gap: 14px;
+  }
+
+  .title {
+    min-height: 124px;
+  }
+
+  .title h1 {
+    font-size: 34px;
+  }
+
+  .title p {
+    margin-top: 6px;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .phrases button {
+    padding: 5px 0;
+    font-size: 16px;
+  }
+
+  .phrases b {
+    font-size: 18px;
+  }
+}

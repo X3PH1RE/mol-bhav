@@ -56,7 +56,10 @@ export function Lakshmi({ mood = 'warm', talking = false, className }: Props) {
       <g className="sway">
         <ellipse cx="111" cy="182" rx="12" ry="18" fill="#b8713f" />
         <ellipse cx="249" cy="182" rx="12" ry="18" fill="#9a5733" />
-        <path d="M114 150C114 108 146 88 180 88C214 88 246 108 246 150V186C246 236 214 268 180 268C146 268 114 236 114 186Z" fill="#c68048" />
+        <path
+          d="M114 150C114 108 146 88 180 88C214 88 246 108 246 150V186C246 236 214 268 180 268C146 268 114 236 114 186Z"
+          fill="#c68048"
+        />
         <path d="M206 94C232 104 246 124 246 150V186C246 236 214 268 180 268C214 248 230 170 206 94Z" fill="#ab6838" />
         <ellipse cx="136" cy="208" rx="13" ry="8" fill="#d9704a" opacity=".45" />
         <ellipse cx="224" cy="208" rx="13" ry="8" fill="#c25a3a" opacity=".45" />
