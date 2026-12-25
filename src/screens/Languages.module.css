@@ -1,0 +1,169 @@
+.screen {
+  position: relative;
+  display: flex;
+  min-height: 100dvh;
+}
+
+.home,
+.learn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  padding: 40px clamp(20px, 4vw, 56px) 130px;
+}
+
+.home {
+  background: var(--blue);
+  color: #fff;
+  --tile-edge: var(--blue-deep);
+}
+
+.learn {
+  background: var(--marigold);
+  --tile-edge: var(--marigold-deep);
+}
+
+.home h1,
+.learn h2 {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.face {
+  flex: none;
+  width: 180px;
+  height: 180px;
+}
+
+.seller {
+  overflow: hidden;
+  border-radius: 50%;
+  background: #ffd567;
+}
+
+.hello {
+  padding: 10px 20px 7px;
+  border-radius: 20px 20px 20px 4px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px 10px;
+}
+
+.tile {
+  --edge: var(--tile-edge);
+  flex-direction: column;
+  gap: 0;
+  min-height: 64px;
+  padding: 4px 4px 2px;
+  border-radius: 14px;
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.tile small {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tile[aria-pressed='true'] {
+  --face: var(--ink);
+  --edge: #000;
+  color: #fff;
+}
+
+.tile:disabled {
+  --face: color-mix(in srgb, #fff 55%, transparent);
+  box-shadow: none;
+}
+
+.next,
+.back {
+  display: none;
+}
+
+.enter {
+  position: absolute;
+  inset: auto 0 36px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.enter button {
+  min-width: 280px;
+  pointer-events: auto;
+}
+
+/* On a phone the two questions take turns. */
+@media (max-width: 799px) {
+  .screen[data-step='1'] .learn,
+  .screen[data-step='2'] .home {
+    display: none;
+  }
+
+  .home,
+  .learn {
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 20px max(30px, env(safe-area-inset-bottom));
+  }
+
+  .home h1,
+  .learn h2 {
+    font-size: 36px;
+  }
+
+  .face {
+    width: min(150px, 38vw);
+    height: min(150px, 38vw);
+  }
+
+  .hello {
+    font-size: 24px;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tile {
+    font-size: 21px;
+  }
+
+  .next {
+    display: flex;
+  }
+
+  .enter {
+    position: static;
+    gap: 12px;
+  }
+
+  .enter button {
+    min-width: 0;
+    flex: 2;
+  }
+
+  .enter .back {
+    display: flex;
+    flex: 1;
+  }
+}

@@ -1,8 +1,5 @@
-export default function Home() {
-  return (
-    <main>
-      <h1>Mol Bhav</h1>
-      <p>The market opens soon.</p>
-    </main>
-  )
+import { Languages } from '@/screens/Languages'
+
+export default function Page() {
+  return <Languages />
 }

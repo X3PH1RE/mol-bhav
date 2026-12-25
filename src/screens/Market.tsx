@@ -1,0 +1,74 @@
+import Link from 'next/link'
+import auto from '@/art/auto.json'
+import stalls from '@/art/stalls.json'
+import type { Pair } from '@/data/languages'
+import { NAMES } from '@/voice/names'
+import styles from './Market.module.css'
+
+const STOPS = [
+  { id: 'morning', time: 'Morning', name: 'Tomatoes from Manju anna', about: 'Aunty whispers every line', opens: '' },
+  {
+    id: 'noon',
+    time: 'Noon',
+    name: 'Bananas from Lakshmi akka',
+    about: "Aunty's phone battery is low",
+    opens: 'Opens at noon',
+  },
+  {
+    id: 'afternoon',
+    time: 'Afternoon',
+    name: 'Mind the stall',
+    about: 'Customers haggle with you',
+    opens: 'Opens in the afternoon',
+  },
+  {
+    id: 'night',
+    time: 'Closing time',
+    name: 'The last kilo',
+    about: 'A rival wants it too',
+    opens: 'Opens at closing time',
+  },
+] as const
+
+/** Our own artwork, exported from design/. */
+const Drawing = ({ svg, ...rest }: { svg: string; viewBox: string; className: string }) => (
+  <svg aria-hidden="true" {...rest} dangerouslySetInnerHTML={{ __html: svg }} />
+)
+
+export function Market({ pair }: { pair: Pair }) {
+  return (
+    <div className={styles.screen}>
+      <header className={styles.header}>
+        <h1>Mol Bhav</h1>
+        <Link href="/">
+          Learning <span lang={pair.learn}>{NAMES[pair.learn].name}</span> from{' '}
+          <span lang={pair.home}>{NAMES[pair.home].name}</span>
+        </Link>
+      </header>
+      <main className={styles.day}>
+        {STOPS.map((stop) => (
+          <section key={stop.id} className={`${styles.stop} ${styles[stop.id]}`}>
+            <div className={styles.words}>
+              <p className={styles.time}>{stop.time}</p>
+              <h2>{stop.name}</h2>
+              <p>{stop.about}</p>
+            </div>
+            <div className={styles.action}>
+              {stop.opens ? (
+                <p>{stop.opens}</p>
+              ) : (
+                <Link className="button red" href={`/stall/${stop.id}`}>
+                  Start haggling
+                </Link>
+              )}
+            </div>
+            <Drawing svg={stalls[stop.id]} viewBox="0 -8 320 316" className={styles.stall} />
+          </section>
+        ))}
+      </main>
+      <div className={styles.road} aria-hidden="true">
+        <Drawing svg={auto.auto} viewBox="8 12 224 168" className={styles.auto} />
+      </div>
+    </div>
+  )
+}
