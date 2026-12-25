@@ -79,7 +79,52 @@
     }
   ],
   "offer": "Give it for {price}",
+  "selling": [
+    {
+      "id": "cooking",
+      "text": "What are you cooking today?",
+      "kind": "warmth",
+      "variants": ["what's cooking today", "what are you making today", "what are you cooking"],
+      "sound": {
+        "devanagari": "वॉट् आर् यू कुकिङ्ग् टुडे?",
+        "latin": "what are you cooking today?"
+      }
+    },
+    {
+      "id": "very_fresh",
+      "text": "They're very fresh",
+      "kind": "praise",
+      "variants": ["they are very fresh", "these are very fresh", "it's very fresh"],
+      "sound": {
+        "devanagari": "दे आर् वॆरी फ्रॆश्",
+        "latin": "they're very fresh"
+      }
+    },
+    {
+      "id": "not_less",
+      "text": "I can't go that low",
+      "kind": "hold",
+      "variants": ["i can't go lower", "no i can't do that", "that's too low"],
+      "sound": {
+        "devanagari": "आइ कान्ट् गो दैट् लो",
+        "latin": "I can't go that low"
+      }
+    },
+    {
+      "id": "take_it",
+      "text": "Okay, take it",
+      "kind": "accept",
+      "variants": ["okay", "ok", "all right take it", "take it"],
+      "sound": {
+        "devanagari": "ओके, टेक् इट्",
+        "latin": "okay, take it"
+      }
+    }
+  ],
+  "sellOffer": "Give me {price}",
   "numbers": {
+    "30": "thirty",
+    "35": "thirty-five",
     "40": "forty",
     "45": "forty-five",
     "50": "fifty",
@@ -130,6 +175,16 @@
     "warmed": "You come every day, you're one of us!",
     "yours": "All right, it's yours!",
     "theirs": "Sorry, she got it!"
+  },
+  "sell": {
+    "open": "Tomatoes? I'll give {price}",
+    "secret": "I have guests tonight!",
+    "raise": "All right, I'll give {price}",
+    "refuse": "No, {price} and no more!",
+    "sold": "Okay, give me a kilo!",
+    "leave": "Never mind, I'll look elsewhere",
+    "again": "What did you say? Say it again",
+    "nudge": "Speak in English!"
   },
   "aunty": {
     "ask_food": "Don't talk about money yet. First ask if he has eaten.",

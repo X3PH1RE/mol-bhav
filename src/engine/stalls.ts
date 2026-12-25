@@ -1,5 +1,5 @@
 import { startRival } from './rival'
-import type { PlaceId, Stall, StallId } from './types'
+import type { BuyPlace, Stall, StallId } from './types'
 
 export const STALLS: Record<StallId, Stall> = {
   // Manju anna wants to get home before the rain.
@@ -9,4 +9,4 @@ export const STALLS: Record<StallId, Stall> = {
 }
 
 /** Savings are counted from here. */
-export const usualPrice = (place: PlaceId) => (place === 'evening' ? startRival().ask : STALLS[place].ask)
+export const usualPrice = (place: BuyPlace) => (place === 'evening' ? startRival().ask : STALLS[place].ask)

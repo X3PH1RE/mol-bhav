@@ -1,4 +1,4 @@
-import type { LastKiloLine, LineId, MoveKind, StallId } from '@/engine/types'
+import type { LastKiloLine, LineId, MoveKind, SellLineId, StallId } from '@/engine/types'
 import type { Lang } from '@/voice/lang'
 
 export type Phrase = {
@@ -23,10 +23,17 @@ type Spoken = {
   seller: Record<StallId, Record<LineId, string>>
   /** The rival says `rival_bids`. Manju says the rest. */
   lastKilo: Record<LastKiloLine, string>
+  /** What the customer says while the player minds the stall. */
+  sell: Record<SellLineId, string>
 }
 
 /** What the player is learning. */
-export type LearnPack = Spoken & { phrases: Phrase[] }
+export type LearnPack = Spoken & {
+  /** Said when buying. */
+  phrases: Phrase[]
+  /** Said when selling. */
+  selling: Phrase[]
+}
 
 /** The language the player already knows. `seller` holds the meanings of the seller's lines. */
 export type HomePack = Spoken & { meanings: Record<string, string>; aunty: Record<string, string> }
@@ -41,4 +48,4 @@ export type Pack = LearnPack & {
 }
 
 /** How a pack is stored. Offers are built from the template, unless the language changes its numbers to fit. */
-export type PackFile = Pack & { offer?: string }
+export type PackFile = Pack & { offer?: string; sellOffer: string }

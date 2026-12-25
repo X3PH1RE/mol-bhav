@@ -2,7 +2,18 @@
 export type StallId = 'morning' | 'noon'
 
 /** What the player did, whatever words they used. */
-export type MoveKind = 'warmth' | 'probe' | 'counter' | 'offer' | 'accept' | 'rude' | 'offtopic' | 'unclear'
+export type MoveKind =
+  | 'warmth'
+  | 'probe'
+  | 'counter'
+  | 'offer'
+  | 'accept'
+  | 'rude'
+  | 'offtopic'
+  | 'unclear'
+  /** Only when selling. */
+  | 'praise'
+  | 'hold'
 export type Move = { kind: MoveKind; amount?: number }
 
 export type Mood = 'firm' | 'warm' | 'laugh' | 'annoyed'
@@ -65,7 +76,31 @@ export const LAST_KILO_LINES = ['open', 'rival_bids', 'warmed', 'yours', 'theirs
 export type LastKiloLine = (typeof LAST_KILO_LINES)[number]
 export type RivalLineId = LastKiloLine | 'again'
 
+/** The afternoon, when the player sells and a customer haggles with them. */
+export type SellState = {
+  stall: 'afternoon'
+  /** What the player last asked for. */
+  ask: number
+  /** What the customer offers. */
+  price: number
+  /** The most she will pay. */
+  limit: number
+  secretFound: boolean
+  praised: boolean
+  /** Times in a row the player has refused to come down. */
+  holds: number
+  turns: number
+  mood: Mood
+  status: 'open' | 'deal' | 'left'
+  /** What she paid the player. */
+  paid?: number
+}
+/** Everything the customer says. */
+export const SELL_LINES = ['open', 'secret', 'raise', 'refuse', 'sold', 'leave', 'again', 'nudge'] as const
+export type SellLineId = (typeof SELL_LINES)[number]
+
 /** Every stall where the player buys. */
-export type PlaceId = StallId | 'evening'
-export type GameState = HaggleState | RivalState
-export type SpokenLine = LineId | LastKiloLine
+export type BuyPlace = StallId | 'evening'
+export type PlaceId = BuyPlace | 'afternoon'
+export type GameState = HaggleState | RivalState | SellState
+export type SpokenLine = LineId | LastKiloLine | SellLineId

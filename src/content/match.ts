@@ -27,7 +27,7 @@ function editDistance(a: string, b: string) {
 const costsMoney = (phrase: Phrase) => phrase.kind === 'offer' || phrase.kind === 'accept'
 
 /** Recognises a phrase without calling the model. Null means the model has to decide. */
-export function matchPhrase(heard: string, pack: LearnPack): Phrase | null {
+export function matchPhrase(heard: string, pack: Pick<LearnPack, 'phrases'>): Phrase | null {
   const said = clean(heard)
   if (!said) return null
 
