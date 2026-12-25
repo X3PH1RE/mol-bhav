@@ -11,7 +11,8 @@
     "test:browser": "playwright test",
     "typecheck": "next typegen && tsc --noEmit",
     "speed": "tsx --env-file=.env.local scripts/speed.mts",
-    "record": "tsx --env-file=.env.local scripts/record.mts"
+    "record": "tsx --env-file=.env.local scripts/record.mts",
+    "sheets": "tsx scripts/check-sheets.ts"
   },
   "dependencies": {
     "@indic-transliteration/sanscript": "^2.0.1",
