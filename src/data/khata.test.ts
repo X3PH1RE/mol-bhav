@@ -1,4 +1,6 @@
 import { beforeAll, describe, expect, test } from 'vitest'
+import { startHaggle } from '@/engine/haggle'
+import { STALLS } from '@/engine/stalls'
 import { gameStore } from './games'
 import { phraseStatus, streak, totals, week, type Khata } from './khata'
 import { testDb } from './testDb'
@@ -160,5 +162,19 @@ describe('reading a khata', () => {
   test('players cannot read each other through it', async () => {
     const user = await t.addUser()
     await expect(t.asPlayer(user, `select public.read_khata('${user}', 'kn')`)).rejects.toThrow(/permission/)
+  })
+})
+
+describe('languages', () => {
+  test('come back on a new device as they were last played', async () => {
+    const t = await testDb()
+    const user = await t.addUser()
+    const games = gameStore(t.rpc)
+    expect(await games.readPair(user)).toBeNull()
+    const state = startHaggle(STALLS.morning)
+    await games.create(user, { stall: 'morning', home: 'hi', learn: 'kn', state })
+    await games.create(user, { stall: 'morning', home: 'en', learn: 'ta', state })
+    expect(await games.readPair(user)).toEqual({ home: 'en', learn: 'ta' })
+    expect(await games.readPair(await t.addUser())).toBeNull()
   })
 })

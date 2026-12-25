@@ -5,12 +5,12 @@ import { ensurePlayer, recheckPlayer } from './browser'
 import type { Challenge } from './challenge'
 import { GUEST_COOKIE } from './guest'
 import type { Khata } from './khata'
-import type { Pair } from './languages'
+import { PAIR_COOKIE, pairCookie, type Pair } from './languages'
 import type { Day } from './progress'
 
 export type OpenGame = { gameId: string; state: HaggleState; line?: LineId | 'gossip' }
 export type Today = Day & { guest: boolean }
-export type OpenKhata = Khata & { guest: boolean; name: string | null }
+export type OpenKhata = Khata & { pair: Pair; guest: boolean; name: string | null }
 export type Speech = { clip: Blob; clipMs: number } | { phraseId: string }
 
 const PATIENCE_MS = 20_000
@@ -53,10 +53,16 @@ export async function fetchDay(learn: Lang): Promise<Today> {
   return response.json()
 }
 
-export async function fetchKhata(learn: Lang): Promise<OpenKhata> {
-  const response = await call(`/api/khata?learn=${learn}`)
+const hasCookie = (name: string) => document.cookie.split('; ').some((cookie) => cookie.startsWith(`${name}=`))
+
+/** On a device where no languages have been chosen, it opens in the ones the player last used, and remembers them. */
+export async function fetchKhata(pair: Pair): Promise<OpenKhata> {
+  const chosen = hasCookie(PAIR_COOKIE)
+  const response = await call(chosen ? `/api/khata?learn=${pair.learn}` : '/api/khata')
   if (!response.ok) throw new Error(`Could not read the khata: ${response.status}`)
-  return response.json()
+  const khata: OpenKhata = { pair, ...(await response.json()) }
+  if (!chosen) document.cookie = pairCookie(khata.pair)
+  return khata
 }
 
 /**
@@ -64,7 +70,7 @@ export async function fetchKhata(learn: Lang): Promise<OpenKhata> {
  * False if it is still waiting and should be tried again.
  */
 export async function collectGuest(): Promise<boolean> {
-  if (!document.cookie.split('; ').some((cookie) => cookie.startsWith(`${GUEST_COOKIE}=`))) return true
+  if (!hasCookie(GUEST_COOKIE)) return true
   const response = await call('/api/merge', { method: 'POST' }).catch(() => null)
   // 403 means they never finished signing in, so they are still that guest and nothing is missing.
   return response !== null && (response.ok || response.status === 403)

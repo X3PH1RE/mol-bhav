@@ -7,8 +7,11 @@ export type Phrase = {
   kind: MoveKind
   variants: string[]
   amount?: number
-  /** Hand-written sound guides, used in place of script conversion. */
-  sound?: Partial<Record<Lang, string>>
+  /**
+   * How it sounds, written out by hand. The spelling of a language often hides this: Hindi drops vowels it writes,
+   * and Tamil uses one letter for both k and g. The Devanagari one is converted into every other Indian script.
+   */
+  sound?: { devanagari: string; latin: string }
 }
 
 type Spoken = {
@@ -20,8 +23,20 @@ type Spoken = {
   seller: Record<StallId, Record<LineId, string>>
 }
 
-/** What the player is learning. `checked` turns true once a native speaker has read it. */
-export type LearnPack = Spoken & { checked: boolean; phrases: Phrase[] }
+/** What the player is learning. */
+export type LearnPack = Spoken & { phrases: Phrase[] }
 
 /** The language the player already knows. `seller` holds the meanings of the seller's lines. */
 export type HomePack = Spoken & { meanings: Record<string, string>; aunty: Record<string, string> }
+
+/** Everything we have written in one language. It serves both the people learning it and the people who know it. */
+export type Pack = LearnPack & {
+  /** Turns true once a native speaker has read it. */
+  checked: boolean
+  aunty: Record<string, string>
+  /** What the seller's nudge means, whichever language the player is learning. */
+  inOurLanguage: string
+}
+
+/** How a pack is stored. Offers are built from the template, unless the language changes its numbers to fit. */
+export type PackFile = Pack & { offer?: string }

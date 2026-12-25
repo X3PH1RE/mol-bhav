@@ -79,20 +79,10 @@
   line-height: 1.2;
 }
 
-.tile small {
-  font-size: 14px;
-  font-weight: 500;
-}
-
 .tile[aria-pressed='true'] {
   --face: var(--ink);
   --edge: #000;
   color: #fff;
-}
-
-.tile:disabled {
-  --face: color-mix(in srgb, #fff 55%, transparent);
-  box-shadow: none;
 }
 
 .khata {

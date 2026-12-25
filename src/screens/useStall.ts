@@ -188,7 +188,7 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string, code?: s
 
   const withMeaning = (id: string) => {
     const phrase = learn.phrases.find((p) => p.id === id)!
-    return { id, text: phrase.text, sound: soundGuide(phrase, pair.learn, pair.home), meaning: home.meanings[id] }
+    return { id, text: phrase.text, sound: soundGuide(phrase, pair.home), meaning: home.meanings[id] }
   }
   const speech = view && {
     learn:

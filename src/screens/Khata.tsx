@@ -20,7 +20,7 @@ const SLOTS = [
   { id: 'rival', name: 'Beat the rival' },
 ] as const
 
-function Stickers({ khata, pair }: { khata: OpenKhata; pair: Pair }) {
+function Stickers({ khata }: { khata: OpenKhata }) {
   const amounts = totals(khata)
   return (
     <ul className={styles.stickers}>
@@ -32,7 +32,7 @@ function Stickers({ khata, pair }: { khata: OpenKhata; pair: Pair }) {
           <li key={id}>
             <svg viewBox="-108 -108 220 222" role="img" aria-label={label}>
               {kind ? (
-                <Sticker kind={kind} saved={amounts[kind]} lang={pair.learn} />
+                <Sticker kind={kind} saved={amounts[kind]} lang={khata.pair.learn} />
               ) : (
                 <circle r="84" fill="none" stroke="#B9A8CB" strokeWidth="4" strokeDasharray="11 9" />
               )}
@@ -45,9 +45,10 @@ function Stickers({ khata, pair }: { khata: OpenKhata; pair: Pair }) {
   )
 }
 
-function Pages({ khata, pair }: { khata: OpenKhata; pair: Pair }) {
+function Pages({ khata }: { khata: OpenKhata }) {
+  const { learn } = khata.pair
   const run = streak(khata.days, khata.today)
-  const known = learnPack(pair.learn).phrases
+  const known = learnPack(learn).phrases
   const phrases = khata.phrases.flatMap(({ id, days }) => {
     const phrase = known.find((each) => each.id === id)
     return phrase ? [{ id, text: phrase.text, status: phraseStatus(days) }] : []
@@ -82,7 +83,7 @@ function Pages({ khata, pair }: { khata: OpenKhata; pair: Pair }) {
           <ul className={styles.phrases}>
             {phrases.map(({ id, text, status }) => (
               <li key={id}>
-                <b lang={pair.learn}>{text}</b>
+                <b lang={learn}>{text}</b>
                 <span className={styles[status]}>{status === 'know' ? 'Know it' : 'Practise today'}</span>
               </li>
             ))}
@@ -91,7 +92,7 @@ function Pages({ khata, pair }: { khata: OpenKhata; pair: Pair }) {
       </section>
       <section className={styles.page}>
         <h2>Stickers</h2>
-        <Stickers khata={khata} pair={pair} />
+        <Stickers khata={khata} />
       </section>
     </div>
   )
@@ -155,7 +156,7 @@ export function Khata({ pair }: { pair: Pair }) {
     let current = true
     const open = async () => {
       const collected = await collectGuest()
-      const found = await fetchKhata(pair.learn)
+      const found = await fetchKhata(pair)
       if (!current) return
       if (found.guest) return router.replace('/signup')
       setWaiting(!collected)
@@ -165,7 +166,7 @@ export function Khata({ pair }: { pair: Pair }) {
     return () => {
       current = false
     }
-  }, [pair.learn, router, attempt])
+  }, [pair, router, attempt])
 
   const retry = () => {
     setFailed(false)
@@ -189,7 +190,7 @@ export function Khata({ pair }: { pair: Pair }) {
           <header className={styles.header}>
             <h1>{firstName ? `${firstName}'s khata` : 'Your khata'}</h1>
             <p>
-              Learning <span lang={pair.learn}>{NAMES[pair.learn].name}</span>
+              Learning <span lang={khata.pair.learn}>{NAMES[khata.pair.learn].name}</span>
             </p>
           </header>
           {waiting && (
@@ -200,7 +201,7 @@ export function Khata({ pair }: { pair: Pair }) {
               </button>
             </div>
           )}
-          <Pages khata={khata} pair={pair} />
+          <Pages khata={khata} />
           <footer className={styles.footer}>
             <p>Manju anna kept the good tomatoes for you today.</p>
             <Link href="/market" className="button yellow">

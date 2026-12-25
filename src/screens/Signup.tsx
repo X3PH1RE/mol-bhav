@@ -20,7 +20,7 @@ export function Signup({ pair, fromGoogle }: { pair: Pair; fromGoogle: boolean }
 
   useEffect(() => {
     let current = true
-    fetchKhata(pair.learn)
+    fetchKhata(pair)
       .then((found) => {
         if (!current) return
         if (found.guest) setKhata(found)
@@ -31,7 +31,7 @@ export function Signup({ pair, fromGoogle }: { pair: Pair; fromGoogle: boolean }
     return () => {
       current = false
     }
-  }, [pair.learn, router])
+  }, [pair, router])
 
   const earned = khata && khata !== 'unknown' && khata.phrases.length > 0 ? khata : undefined
   const amounts = earned && totals(earned)
@@ -57,7 +57,7 @@ export function Signup({ pair, fromGoogle }: { pair: Pair; fromGoogle: boolean }
               <div className={styles.earned}>
                 {earned.stickers.length > 0 && (
                   <svg viewBox="-106 -106 216 220" aria-hidden="true">
-                    <Sticker saved={amounts.first_bargain || amounts.solo} lang={pair.learn} />
+                    <Sticker saved={amounts.first_bargain || amounts.solo} lang={earned.pair.learn} />
                   </svg>
                 )}
                 <ul>
