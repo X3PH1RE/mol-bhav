@@ -3,11 +3,14 @@
 import Link from 'next/link'
 import { Aunty } from '@/art/Aunty'
 import { Lakshmi } from '@/art/Lakshmi'
+import { Rival } from '@/art/Rival'
 import { Scale } from '@/art/Scale'
 import { Seller } from '@/art/Seller'
+import { Tomato } from '@/art/Tomato'
 import type { Challenge } from '@/data/challenge'
 import type { Pair } from '@/data/languages'
-import type { StallId } from '@/engine/types'
+import { isFavourite, turnsLeft } from '@/engine/rival'
+import type { PlaceId, RivalState } from '@/engine/types'
 import { EmptyBattery, Mic, Speaker } from './icons'
 import styles from './Stall.module.css'
 import { useStall } from './useStall'
@@ -24,7 +27,7 @@ type Scene = {
   next: { href: string; label: string }
 }
 
-const SCENES: Record<StallId, Scene> = {
+const SCENES: Record<PlaceId, Scene> = {
   morning: {
     title: 'Tomatoes from Manju anna',
     seller: Seller,
@@ -45,7 +48,19 @@ const SCENES: Record<StallId, Scene> = {
     lost: 'She sold them to someone else. Ask about the bananas first, then about the price.',
     next: { href: '/results', label: 'See how you did' },
   },
+  evening: {
+    title: 'The last kilo of tomatoes',
+    seller: Seller,
+    goods: 'tomatoes',
+    fair: 55,
+    thinking: 'Manju anna is deciding',
+    secret: 'Secret found: he looks after his regulars',
+    lost: 'She took it home. Be friendly before you talk money: he looks after people who come back.',
+    next: { href: '/results', label: 'See how you did' },
+  },
 }
+
+const count = (turns: number) => `${turns} ${turns === 1 ? 'turn' : 'turns'}`
 
 const Waves = () => (
   <span aria-hidden="true" className={styles.waves}>
@@ -76,14 +91,22 @@ function against(friend: number, paid: number) {
   return `Your friend paid ₹${friend}, so they win this one.`
 }
 
-type Props = { stall: StallId; pair: Pair; resumeId?: string; challenge?: Challenge }
+/** How the last kilo was won. */
+const outbid = ({ paid, rivalBid }: RivalState) =>
+  paid === rivalBid
+    ? `She offered ₹${rivalBid} too, but he would rather sell to you.`
+    : `She stopped at ₹${rivalBid}. A kind word to Manju anna would have cost less.`
+
+type Props = { stall: PlaceId; pair: Pair; resumeId?: string; challenge?: Challenge }
 
 export function Stall({ stall, pair, resumeId, challenge }: Props) {
   const s = useStall(stall, pair, resumeId, challenge?.code)
   const scene = SCENES[stall]
   const { state, phrase } = s
   const over = state?.status === 'deal' || state?.status === 'left'
-  const solo = stall === 'noon'
+  const solo = stall !== 'morning'
+  const rival = state?.stall === 'evening' ? state : undefined
+  const secretFound = state && (state.stall === 'evening' ? isFavourite(state) : state.secretFound)
   const busy = s.phase !== 'idle' && s.phase !== 'listening'
 
   if (s.phase === 'closed') {
@@ -110,7 +133,7 @@ export function Stall({ stall, pair, resumeId, challenge }: Props) {
             aria-hidden="true"
             viewBox="0 0 220 170"
             className={styles.cloud}
-            data-here={!solo && state?.secretFound}
+            data-here={stall === 'morning' && secretFound}
           >
             <g className={styles.rain} stroke="#2467e8" strokeWidth="5" strokeLinecap="round">
               <path d="M40 90v16M80 100v16M120 88v16M160 100v16M60 130v16M100 136v16M140 128v16" />
@@ -127,18 +150,21 @@ export function Stall({ stall, pair, resumeId, challenge }: Props) {
               ask={state.ask}
               fair={scene.fair}
               goods={scene.goods}
-              spotted={state.secretFound}
+              spotted={secretFound}
             />
+          )}
+          {rival && (
+            <Rival className={styles.rival} bid={rival.rivalBid} status={rival.status} talking={s.talker === 'rival'} />
           )}
           <div className={styles.awning} />
           <div className={styles.charm} />
           {s.speech && (
-            <div className={styles.bubble} aria-live="polite">
+            <div className={styles.bubble} data-from={s.speech.from} aria-live="polite">
               <p lang={pair.learn}>{s.speech.learn}</p>
               {s.speech.home && <p lang={pair.home}>{s.speech.home}</p>}
             </div>
           )}
-          {state?.secretFound && !over && (
+          {secretFound && !over && (
             <p className={`pop ${styles.clue}`}>
               <span>{scene.secret}</span>
             </p>
@@ -152,7 +178,13 @@ export function Stall({ stall, pair, resumeId, challenge }: Props) {
       </div>
 
       <section className={styles.panel}>
-        {solo ? (
+        {rival ? (
+          <div className={styles.alone}>
+            <Tomato className={styles.dead} />
+            <h2>Someone else wants it</h2>
+            <p>{over ? 'There was only one kilo.' : `She bids after you. ${count(turnsLeft(rival))} left.`}</p>
+          </div>
+        ) : solo ? (
           <div className={styles.alone}>
             <EmptyBattery className={styles.dead} />
             <h2>Aunty&apos;s phone is off</h2>
@@ -171,13 +203,21 @@ export function Stall({ stall, pair, resumeId, challenge }: Props) {
 
         {over ? (
           <div className={`pop ${styles.end}`}>
-            <h2>{state.status === 'deal' ? `You paid ₹${state.paid}` : 'No deal this time'}</h2>
+            <h2>
+              {state.status === 'deal'
+                ? `You paid ₹${state.paid}`
+                : rival
+                  ? 'She got there first'
+                  : 'No deal this time'}
+            </h2>
             <p>
               {state.status !== 'deal'
                 ? scene.lost
-                : challenge
-                  ? against(challenge.paid, state.paid!)
-                  : `The asking price was ₹${state.ask}.`}
+                : rival
+                  ? outbid(rival)
+                  : challenge
+                    ? against(challenge.paid, state.paid!)
+                    : `The asking price was ₹${state.ask}.`}
             </p>
             <div className={styles.actions}>
               <button type="button" className="button plain" onClick={s.playAgain}>
@@ -214,7 +254,9 @@ export function Stall({ stall, pair, resumeId, challenge }: Props) {
                 </button>
               </div>
             )}
-            {solo && !s.pocket && <p className={styles.prompt}>What will you say to her?</p>}
+            {solo && !s.pocket && (
+              <p className={styles.prompt}>{rival ? 'What will you say to him?' : 'What will you say to her?'}</p>
+            )}
             {solo && s.pocket && (
               <ul className={styles.pocket}>
                 {s.pocket.map((p) => (

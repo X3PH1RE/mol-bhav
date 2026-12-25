@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { fetchDay, type Today as TodayInfo } from '@/data/api'
+import type { PlaceId } from '@/engine/types'
 import type { Lang } from '@/voice/lang'
 
 const Today = createContext<TodayInfo | undefined>(undefined)
@@ -22,17 +23,33 @@ export function MarketDay({ learn, children }: { learn: Lang; children: ReactNod
   return <Today value={day}>{children}</Today>
 }
 
-export function StallStatus({ id, about }: { id: 'morning' | 'noon'; about: string }) {
+export function StallStatus({ id, about }: { id: PlaceId; about: string }) {
   const bought = useContext(Today)?.[id]
-  return <p>{bought ? `You paid ₹${bought.paid} of ₹${bought.asked}` : about}</p>
+  return (
+    <p>
+      {bought
+        ? bought.paid > bought.asked
+          ? `You paid ₹${bought.paid}`
+          : `You paid ₹${bought.paid} of ₹${bought.asked}`
+        : about}
+    </p>
+  )
 }
 
-export function StallAction({ id }: { id: 'morning' | 'noon' }) {
+export function StallAction({ id }: { id: PlaceId }) {
   const day = useContext(Today)
   if (id === 'morning') {
     return (
       <Link className={`button ${day?.morning ? 'plain' : 'red'}`} href="/stall/morning">
         {day?.morning ? 'Haggle again' : 'Start haggling'}
+      </Link>
+    )
+  }
+  if (id === 'evening') {
+    if (!day?.noon && !day?.evening) return <p>Opens at closing time</p>
+    return (
+      <Link className={`button ${day.evening ? 'plain' : 'red'}`} href="/stall/evening">
+        {day.evening ? 'Haggle again' : 'Go for it'}
       </Link>
     )
   }
@@ -46,7 +63,7 @@ export function StallAction({ id }: { id: 'morning' | 'noon' }) {
 
 export function BagLink() {
   const day = useContext(Today)
-  return day?.morning || day?.noon ? <Link href="/results">Today&apos;s bag</Link> : null
+  return day?.morning || day?.noon || day?.evening ? <Link href="/results">Today&apos;s bag</Link> : null
 }
 
 export function KhataLink() {

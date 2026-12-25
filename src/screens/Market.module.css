@@ -106,7 +106,7 @@
   --town-plain: url('/art/sky-afternoon-plain.svg');
 }
 
-.night {
+.evening {
   --sky: #3b1e54;
   --sun: #f4eef8;
   --sun-right: 30px;

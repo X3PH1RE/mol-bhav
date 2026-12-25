@@ -19,6 +19,17 @@
   --edge: #3b7fae;
 }
 
+.screen[data-stall='evening'] {
+  --sky: #3b1e54;
+  --glow: #6a4585;
+  --town: url('/art/stage-night.svg');
+  --awning: url('/art/awning-yellow.svg');
+}
+
+.screen[data-stall='evening'] .leave {
+  --edge: #241036;
+}
+
 /* Everything in the scene is sized in --u, one pixel of the drawing, so it shrinks together. */
 .stage {
   position: relative;
@@ -98,6 +109,13 @@
   transform: translateX(-50%);
 }
 
+/* She stands on the player's side of the counter. */
+.rival {
+  bottom: 0;
+  left: max(8px, 50% - 430 * var(--u));
+  width: calc(250 * var(--u));
+}
+
 .awning {
   inset: 0 0 auto;
   height: calc(92 * var(--u));
@@ -133,6 +151,10 @@
   border-top-color: #fff;
   border-bottom: 0;
   transform: translateX(-50%);
+}
+
+.bubble[data-from='rival']::after {
+  left: 18%;
 }
 
 .bubble p:first-child {
@@ -509,6 +531,11 @@ p.quiet {
   .scale {
     bottom: calc(52 * var(--u));
     width: calc(310 * var(--u));
+  }
+
+  .rival {
+    left: max(2px, 50% - 268 * var(--u));
+    width: calc(166 * var(--u));
   }
 
   .awning {

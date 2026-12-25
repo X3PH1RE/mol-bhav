@@ -29,6 +29,8 @@ picture('charm', art.hanging(''))
 picture('awning', art.scene_awning(84).replace('width="100%"', 'width="80"').replace('<svg ', '<svg width="80" height="92" viewBox="0 0 80 92" ', 1))
 picture('awning-red', art.scene_awning(84).replace('width="100%"', 'width="80"').replace('#2467E8', '#D9311F').replace('#1749AE', '#A32013').replace('#D18F06', '#3B7FAE').replace('<svg ', '<svg width="80" height="92" viewBox="0 0 80 92" ', 1))
 picture('stage-noon', art.skyline('#76BCE8', '#5DA8DA', '#B5E0FA', '#CFEAFB', None, '', '#3B7FAE'))
+picture('stage-night', art.skyline('#4C2A6B', '#5A3580', '#FFC22E', '#F4EEF8', None, '', '#2B1540'))
+picture('awning-yellow', art.scene_awning(84).replace('width="100%"', 'width="80"').replace('#2467E8', '#FFC22E').replace('#1749AE', '#D18F06').replace('<svg ', '<svg width="80" height="92" viewBox="0 0 80 92" ', 1))
 # Images cannot use the web fonts, so the price slates fall back to a system font.
 picture('counter', art.counter_front('').replace('<svg ', '<svg font-family="system-ui, sans-serif" ', 1))
 

@@ -8,6 +8,7 @@ type Props = { saved: number; lang: Lang }
 const FACES: Record<StickerId, { light: string; dark: string }> = {
   first_bargain: { light: '#2467E8', dark: '#1749AE' },
   solo: { light: '#1E7A48', dark: '#0E5C37' },
+  rival: { light: '#6B2F8A', dark: '#4A1D63' },
 }
 
 /** A blank sticker, drawn around 0,0. The words go inside it. */
@@ -47,10 +48,12 @@ export function Sticker({ saved, lang, kind = 'first_bargain' }: Props & { kind?
         Mol Bhav
       </text>
       <text y="22" textAnchor="middle" fontSize={saved < 100 ? 54 : 44} fontWeight="800" fill="#FFC22E">
-        {saved > 0 ? `₹${saved}` : 'Solo'}
+        {kind === 'rival' ? '1 kg' : saved > 0 ? `₹${saved}` : 'Solo'}
       </text>
       <text y="57" textAnchor="middle" fontSize="19" fontWeight="700" fill="#FFFFFF">
-        {kind === 'solo' ? (
+        {kind === 'rival' ? (
+          'beat the rival'
+        ) : kind === 'solo' ? (
           'no aunty'
         ) : (
           <>

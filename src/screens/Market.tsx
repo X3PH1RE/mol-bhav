@@ -17,11 +17,10 @@ const STOPS = [
     opens: 'Opens in the afternoon',
   },
   {
-    id: 'night',
+    id: 'evening',
     time: 'Closing time',
     name: 'The last kilo',
     about: 'A rival wants it too',
-    opens: 'Opens at closing time',
   },
 ] as const
 
@@ -56,7 +55,11 @@ export function Market({ pair }: { pair: Pair }) {
               <div className={styles.action}>
                 {'opens' in stop ? <p>{stop.opens}</p> : <StallAction id={stop.id} />}
               </div>
-              <Drawing svg={stalls[stop.id]} viewBox="0 -8 320 316" className={styles.stall} />
+              <Drawing
+                svg={stalls[stop.id === 'evening' ? 'night' : stop.id]}
+                viewBox="0 -8 320 316"
+                className={styles.stall}
+              />
             </section>
           ))}
         </main>

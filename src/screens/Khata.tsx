@@ -26,13 +26,13 @@ function Stickers({ khata }: { khata: OpenKhata }) {
     <ul className={styles.stickers}>
       {SLOTS.map(({ id, name }) => {
         const kind = khata.stickers.find((earned) => earned === id)
-        const amount = kind && amounts[kind]
+        const amount = kind && kind !== 'rival' ? amounts[kind] : 0
         const label = !kind ? `${name}, not earned yet` : amount ? `${name}, ₹${amount}` : name
         return (
           <li key={id}>
             <svg viewBox="-108 -108 220 222" role="img" aria-label={label}>
               {kind ? (
-                <Sticker kind={kind} saved={amounts[kind]} lang={khata.pair.learn} />
+                <Sticker kind={kind} saved={amount} lang={khata.pair.learn} />
               ) : (
                 <circle r="84" fill="none" stroke="#B9A8CB" strokeWidth="4" strokeDasharray="11 9" />
               )}
