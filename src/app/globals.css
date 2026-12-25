@@ -1,0 +1,13 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffc22e;
+  color: #2b1540;
+}
+
+body {
+  font-family: var(--font-latin), var(--font-devanagari), var(--font-kannada), system-ui, sans-serif;
+}
