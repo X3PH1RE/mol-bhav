@@ -60,6 +60,16 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 | ଓଡ଼ିଆରେ କଥା ହୁଅନ୍ତୁ! | Say it in our language! |  |
 | ସତରେ? କଦଳୀଟିଏ ଖାଇ ଦେଖନ୍ତୁ! | Is that so? Taste a banana and see! |  |
 
+## Closing time: one kilo of tomatoes left, and another customer, a woman, wants it too
+
+| Odia | English meaning | Better way to say it |
+| --- | --- | --- |
+| Manju: ଶେଷ କିଲୋ! ଏଇ ଦିଦି {price} ଦେଉଛନ୍ତି | The last kilo! She's giving {price} |  |
+| Customer: ମୁଁ {price} ଦେବି! | I'll give {price}! |  |
+| Manju: ସବୁଦିନେ ଆସନ୍ତି, ଆପଣ ତ ଆମର ଲୋକ! | You come every day, you're one of us! |  |
+| Manju: ଠିକ ଅଛି, ଏଇଟା ଆପଣଙ୍କର! | All right, it's yours! |  |
+| Manju: କ୍ଷମା କରିବେ, ତାଙ୍କୁ ଦେଇଦେଲି! | Sorry, she got it! |  |
+
 ## Lakshmi, when Manju has told her you overpaid
 
 | Odia | English meaning | Better way to say it |

@@ -60,6 +60,16 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 | മലയാളത്തിൽ സംസാരിക്കൂ! | Say it in our language! |  |
 | ആണോ? ഒരു പഴം കഴിച്ചു നോക്കൂ! | Is that so? Taste a banana and see! |  |
 
+## Closing time: one kilo of tomatoes left, and another customer, a woman, wants it too
+
+| Malayalam | English meaning | Better way to say it |
+| --- | --- | --- |
+| Manju: അവസാനത്തെ കിലോ! ഇവർ {price} തരും | The last kilo! She's giving {price} |  |
+| Customer: ഞാൻ {price} തരാം! | I'll give {price}! |  |
+| Manju: ദിവസവും വരുന്നതല്ലേ, നമ്മുടെ സ്വന്തം ആളാ! | You come every day, you're one of us! |  |
+| Manju: ശരി, ഇത് നിങ്ങൾക്കുതന്നെ! | All right, it's yours! |  |
+| Manju: ക്ഷമിക്കണം, ഇവർക്ക് കൊടുത്തു! | Sorry, she got it! |  |
+
 ## Lakshmi, when Manju has told her you overpaid
 
 | Malayalam | English meaning | Better way to say it |

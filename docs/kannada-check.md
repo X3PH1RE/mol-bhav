@@ -60,6 +60,16 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 | ಕನ್ನಡದಲ್ಲಿ ಮಾತಾಡಿ! | Say it in our language! |  |
 | ಹೌದಾ? ಬಾಳೆಹಣ್ಣು ತಿಂದು ನೋಡಿ! | Is that so? Taste a banana and see! |  |
 
+## Closing time: one kilo of tomatoes left, and another customer, a woman, wants it too
+
+| Kannada | English meaning | Better way to say it |
+| --- | --- | --- |
+| Manju: ಕೊನೇ ಕಿಲೋ! ಇವರು {price} ಕೊಡ್ತಾರೆ | The last kilo! She's giving {price} |  |
+| Customer: ನಾನು {price} ಕೊಡ್ತೀನಿ! | I'll give {price}! |  |
+| Manju: ದಿನಾ ಬರ್ತೀರಾ, ನೀವು ನಮ್ಮೋರೇ! | You come every day, you're one of us! |  |
+| Manju: ಸರಿ, ಇದು ನಿಮಗೇ! | All right, it's yours! |  |
+| Manju: ಕ್ಷಮಿಸಿ, ಇವರಿಗೆ ಕೊಟ್ಟೆ! | Sorry, she got it! |  |
+
 ## Lakshmi, when Manju has told her you overpaid
 
 | Kannada | English meaning | Better way to say it |

@@ -60,6 +60,16 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 | ગુજરાતીમાં બોલો! | Say it in our language! |  |
 | એમ? એક કેળું ખાઈને જુઓ! | Is that so? Taste a banana and see! |  |
 
+## Closing time: one kilo of tomatoes left, and another customer, a woman, wants it too
+
+| Gujarati | English meaning | Better way to say it |
+| --- | --- | --- |
+| Manju: છેલ્લો કિલો! આ બેન {price} આપે છે | The last kilo! She's giving {price} |  |
+| Customer: હું {price} આપીશ! | I'll give {price}! |  |
+| Manju: રોજ આવો છો, તમે તો આપણા જ છો! | You come every day, you're one of us! |  |
+| Manju: સારું, આ તમારું! | All right, it's yours! |  |
+| Manju: માફ કરજો, આમને આપી દીધું! | Sorry, she got it! |  |
+
 ## Lakshmi, when Manju has told her you overpaid
 
 | Gujarati | English meaning | Better way to say it |
