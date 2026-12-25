@@ -5,16 +5,13 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { Aunty } from '@/art/Aunty'
 import { Seller } from '@/art/Seller'
-import { hasLessons, hasTranslations } from '@/content'
 import { ensurePlayer } from '@/data/browser'
-import { DEFAULT_PAIR, pairCookie } from '@/data/languages'
+import { choose, DEFAULT_PAIR, pairCookie } from '@/data/languages'
 import { LANGS, type Lang } from '@/voice/lang'
 import { NAMES } from '@/voice/names'
 import styles from './Languages.module.css'
 
-type TilesProps = { chosen: Lang; ready: (lang: Lang) => boolean; onPick: (lang: Lang) => void }
-
-function Tiles({ chosen, ready, onPick }: TilesProps) {
+function Tiles({ chosen, onPick }: { chosen: Lang; onPick: (lang: Lang) => void }) {
   return (
     <div className={styles.tiles}>
       {LANGS.map((lang) => (
@@ -23,11 +20,9 @@ function Tiles({ chosen, ready, onPick }: TilesProps) {
           type="button"
           className={`button ${styles.tile}`}
           aria-pressed={lang === chosen}
-          disabled={!ready(lang)}
           onClick={() => onPick(lang)}
         >
           <span lang={lang}>{NAMES[lang].name}</span>
-          {!ready(lang) && <small>Soon</small>}
         </button>
       ))}
     </div>
@@ -36,12 +31,12 @@ function Tiles({ chosen, ready, onPick }: TilesProps) {
 
 export function Languages() {
   const router = useRouter()
-  const [home, setHome] = useState<Lang>(DEFAULT_PAIR.home)
-  const [learn, setLearn] = useState<Lang>(DEFAULT_PAIR.learn)
+  const [pair, setPair] = useState(DEFAULT_PAIR)
+  const { home, learn } = pair
   const [step, setStep] = useState<1 | 2>(1)
 
   const enter = () => {
-    document.cookie = pairCookie({ home, learn })
+    document.cookie = pairCookie(pair)
     // The stall waits for this and handles a failure, so there is no need to hold the player here.
     ensurePlayer().catch(() => {})
     router.push('/market')
@@ -57,7 +52,7 @@ export function Languages() {
           </p>
         </div>
         <h1>I&apos;m comfortable in</h1>
-        <Tiles chosen={home} ready={(lang) => hasTranslations(lang) && lang !== learn} onPick={setHome} />
+        <Tiles chosen={home} onPick={(lang) => setPair(choose(pair, 'home', lang))} />
         <button type="button" className={`button yellow ${styles.next}`} onClick={() => setStep(2)}>
           Next
         </button>
@@ -75,7 +70,7 @@ export function Languages() {
           </p>
         </div>
         <h2>I want to haggle in</h2>
-        <Tiles chosen={learn} ready={(lang) => hasLessons(lang) && lang !== home} onPick={setLearn} />
+        <Tiles chosen={learn} onPick={(lang) => setPair(choose(pair, 'learn', lang))} />
         <div className={styles.enter}>
           <button type="button" className={`button plain ${styles.back}`} onClick={() => setStep(1)}>
             Back

@@ -2,6 +2,7 @@ import type { HaggleState, LineId, StallId } from '@/engine/types'
 import type { Lang } from '@/voice/lang'
 import type { Challenge } from './challenge'
 import type { Khata } from './khata'
+import type { Pair } from './languages'
 import type { Day } from './progress'
 
 /** Calls one of the database functions in supabase/migrations. */
@@ -44,6 +45,9 @@ export const gameStore = (rpc: Rpc) => ({
   readDay: (user: string, learn: Lang) => rpc<Day>('read_day', { p_user: user, p_learn: learn }),
 
   readKhata: (user: string, learn: Lang) => rpc<Khata>('read_khata', { p_user: user, p_learn: learn }),
+
+  /** Null if they have never played. */
+  readPair: (user: string) => rpc<Pair | null>('read_pair', { p_user: user }),
 
   createChallenge: (user: string, learn: Lang, stall: StallId, code: string) =>
     rpc<Challenge | null>('create_challenge', { p_user: user, p_learn: learn, p_stall: stall, p_code: code }),

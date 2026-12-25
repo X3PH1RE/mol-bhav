@@ -26,7 +26,9 @@ Open http://localhost:3000.
 - **Google:** create an OAuth client in the Google Cloud console with the callback address Supabase shows you, then turn on the Google provider with its id and secret.
 - **Email codes:** put `{{ .Token }}` in both the "Change email address" and "Magic link" templates. Supabase's built-in email only reaches members of your own team, so add an SMTP service for anyone else.
 
-**Sarvam:** `npm run speed` times a real turn, for about 3 credits. `npm run record` records the voices, for about 6.
+**Sarvam:** `npm run speed` times a real turn, for about 3 credits. `npm run record` records the voices of all 11 languages, for about 70. To record only some, use `npm run record -- --lang=kn,hi`, for about 12.
+
+**Languages:** any of the 11 can be learned from any other. Each one is a file in `src/content/packs`. They are drafts until a native speaker has read them: `npm run sheets` writes a sheet for each in `docs` (such as `docs/tamil-check.md`) to send to one.
 
 ## Checks
 

@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test'
 import type { Khata } from '../src/data/khata'
+import type { Pair } from '../src/data/languages'
 import type { Day } from '../src/data/progress'
 import { openingAsk } from '../src/engine/gossip'
 import { applyMove, startHaggle } from '../src/engine/haggle'
@@ -38,7 +39,15 @@ export async function openMarket(page: Page, says: Said[] = []) {
     phrases: [],
     stickers: [],
   }
-  const account = { guest: true, name: null as string | null, merges: [] as string[], mergeFailures: 0, deleted: false }
+  const account = {
+    guest: true,
+    name: null as string | null,
+    /** The languages last played, sent when the browser has not chosen any. */
+    pair: { home: 'hi', learn: 'kn' } as Pair,
+    merges: [] as string[],
+    mergeFailures: 0,
+    deleted: false,
+  }
   let helped = false
   const requests: { spoken: boolean; helped: boolean; phraseId?: string; turnKey?: string }[] = []
   const failures: { status: number; error: string }[] = []
@@ -78,7 +87,8 @@ export async function openMarket(page: Page, says: Said[] = []) {
       account.deleted = true
       return route.fulfill({ status: 204 })
     }
-    return route.fulfill({ json: { ...khata, guest: account.guest, name: account.name } })
+    const pair = new URL(route.request().url()).searchParams.has('learn') ? undefined : account.pair
+    return route.fulfill({ json: { ...khata, pair, guest: account.guest, name: account.name } })
   })
   await page.route('**/api/challenge', (route) =>
     day.morning || day.noon

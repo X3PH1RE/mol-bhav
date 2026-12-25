@@ -1,0 +1,138 @@
+{
+  "lang": "en",
+  "checked": false,
+  "phrases": [
+    {
+      "id": "ate",
+      "text": "Have you eaten?",
+      "kind": "warmth",
+      "variants": ["have you eaten yet", "did you eat", "have you had your lunch", "have you eaten anna"],
+      "sound": {
+        "devanagari": "हैव् यू ईटन्?",
+        "latin": "have you eaten?"
+      }
+    },
+    {
+      "id": "regular",
+      "text": "I come here every day",
+      "kind": "warmth",
+      "variants": ["i come every day", "i buy from you every day"],
+      "sound": {
+        "devanagari": "आइ कम् हियर् एव्री डे",
+        "latin": "I come here every day"
+      }
+    },
+    {
+      "id": "less",
+      "text": "Please make it a little less",
+      "kind": "counter",
+      "variants": [
+        "make it a little less",
+        "please reduce a little",
+        "a little less please",
+        "please reduce the price"
+      ],
+      "sound": {
+        "devanagari": "प्लीज़् मेक् इट् अ लिटल् लॆस्",
+        "latin": "please make it a little less"
+      }
+    },
+    {
+      "id": "too_much",
+      "text": "That's too much",
+      "kind": "counter",
+      "variants": ["that is too much", "it's too much", "too expensive", "that's too expensive"],
+      "sound": {
+        "devanagari": "दैट्स् टू मच्",
+        "latin": "that's too much"
+      }
+    },
+    {
+      "id": "fresh",
+      "text": "Are these fresh?",
+      "kind": "probe",
+      "variants": ["is this fresh", "are they fresh", "is it fresh"],
+      "sound": {
+        "devanagari": "आर् दीज़् फ्रॆश्?",
+        "latin": "are these fresh?"
+      }
+    },
+    {
+      "id": "tomorrow",
+      "text": "Will they last till tomorrow?",
+      "kind": "probe",
+      "variants": ["will it last till tomorrow", "will they last until tomorrow", "will these last till tomorrow"],
+      "sound": {
+        "devanagari": "विल् दे लास्ट् टिल् टुमॉरो?",
+        "latin": "will they last till tomorrow?"
+      }
+    },
+    {
+      "id": "ok_give",
+      "text": "Okay, give it to me",
+      "kind": "accept",
+      "variants": ["okay", "ok", "okay give it", "okay i'll take it", "ok give it to me"],
+      "sound": {
+        "devanagari": "ओके, गिव् इट् टू मी",
+        "latin": "okay, give it to me"
+      }
+    }
+  ],
+  "offer": "Give it for {price}",
+  "numbers": {
+    "40": "forty",
+    "45": "forty-five",
+    "50": "fifty",
+    "55": "fifty-five",
+    "60": "sixty",
+    "65": "sixty-five",
+    "70": "seventy",
+    "75": "seventy-five",
+    "80": "eighty",
+    "85": "eighty-five",
+    "90": "ninety",
+    "95": "ninety-five",
+    "100": "a hundred"
+  },
+  "gossip": "Manju anna told me everything! It's {price} a kilo!",
+  "inOurLanguage": "Say it in our language!",
+  "seller": {
+    "morning": {
+      "open": "It's {price} rupees a kilo!",
+      "secret": "No, I have to go before the rain comes",
+      "lower": "All right, all right, {price}!",
+      "refuse": "No, no, can't do it!",
+      "halfway": "Not for that much. Give me {price}",
+      "deal": "Take it!",
+      "rude": "Don't talk to me like that! Now it's {price}!",
+      "final": "Last word, {price}!",
+      "again": "What did you say? Say it once more",
+      "nudge": "Say it in English!",
+      "small_talk": "Is that so? Look at these tomatoes, they're good!"
+    },
+    "noon": {
+      "open": "Bananas, {price} a kilo!",
+      "secret": "To tell you the truth, they won't last till tomorrow",
+      "lower": "Fine, give me {price}",
+      "refuse": "Oh no, can't do it!",
+      "halfway": "So little? Give me {price}",
+      "deal": "All right, take it!",
+      "rude": "Speak with some respect! Now it's {price}!",
+      "final": "Last price, {price}!",
+      "again": "I didn't hear you. Say it once more",
+      "nudge": "Speak in English!",
+      "small_talk": "Is that so? Taste a banana and see!"
+    }
+  },
+  "aunty": {
+    "ask_food": "Don't talk about money yet. First ask if he has eaten.",
+    "ask_less": "Aha! He's in a hurry to get home. Now get the price down.",
+    "take_it": "Well done! You won't get a better price than this. Take it.",
+    "saved": "Lovely! My battery is about to go.",
+    "again": "Never mind. Take your time and say it once more.",
+    "be_nice": "Hey, speak kindly! Anger only pushes the price up.",
+    "nudge": "Not in English, in their language. Repeat after me.",
+    "battery": "Listen, the most important thing is, never ever tell them...",
+    "signup": "Get your name written down. Tomorrow we start from right here!"
+  }
+}
