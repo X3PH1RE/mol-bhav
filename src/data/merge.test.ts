@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, expect, test } from 'vitest'
-import { mergeGuest, type Accounts } from './merge'
+import { mergeGuest, mergeSessions, type Accounts, type Session } from './merge'
 import { testDb } from './testDb'
 
 let t: Awaited<ReturnType<typeof testDb>>
@@ -103,4 +103,25 @@ test('someone who has since signed up is never merged away', async () => {
 
 test('players cannot call the merge themselves', async () => {
   await expect(t.asPlayer(guest, `select public.merge_guest('${account}', '${guest}')`)).rejects.toThrow(/permission/)
+})
+
+const session = (id: string, isGuest: boolean) => ({ id, guest: isGuest, name: null })
+/** Stands in for checking a token's signature: only this one is genuine. */
+const whoIs = async (token: string) => (token === 'genuine' ? guest : null)
+const merge = (account: Session | null, token?: string) =>
+  mergeSessions({ rpc: t.rpc, accounts, whoIs }, account, token)
+
+test('merges when the player proves both sessions', async () => {
+  expect(await merge(session(account, false), 'genuine')).toBe('merged')
+  expect(await rows('select id from games where user_id = $1')).toHaveLength(2)
+})
+
+test.each([
+  ['nobody is signed in', () => null, 'genuine', 'signed_out'],
+  ['still a guest', () => session(account, true), 'genuine', 'still_guest'],
+  ['a forged guest token', () => session(account, false), 'forged', 'nothing'],
+  ['no guest token', () => session(account, false), undefined, 'nothing'],
+])('refuses with %s', async (_, who, token, outcome) => {
+  expect(await merge(who(), token)).toBe(outcome)
+  expect(await rows('select id from games where user_id = $1')).toHaveLength(1)
 })

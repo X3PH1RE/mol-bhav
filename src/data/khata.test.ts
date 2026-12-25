@@ -125,6 +125,7 @@ describe('reading a khata', () => {
   test('the last deal of the day counts, and only in this language', async () => {
     const user = await t.addUser()
     await deal(user, 'noon', 45, '2026-12-25T06:00:00Z', false)
+    await deal(user, 'noon', 40, '2026-12-25T06:30:00Z', true)
     await deal(user, 'noon', 70, '2026-12-25T07:00:00Z', true)
     await deal(user, 'noon', 41, '2026-12-25T08:00:00Z', false, 'ta')
     const khata = await gameStore(t.rpc).readKhata(user, 'kn')

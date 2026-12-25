@@ -16,3 +16,22 @@ export async function mergeGuest(rpc: Rpc, accounts: Accounts, guestId: string, 
   await rpc('merge_guest', { p_guest: guestId, p_account: accountId })
   await accounts.remove(guestId)
 }
+
+export type Session = { id: string; guest: boolean; name: string | null }
+
+type Deps = {
+  rpc: Rpc
+  accounts: Accounts
+  /** The player a session token was issued to, or null if the token is not genuine. */
+  whoIs: (token: string) => Promise<string | null>
+}
+
+/** Merges only for a player who is signed in to the account and still holds the guest's own token. */
+export async function mergeSessions({ rpc, accounts, whoIs }: Deps, account: Session | null, guestToken?: string) {
+  if (!account) return 'signed_out'
+  if (account.guest) return 'still_guest'
+  const guestId = guestToken ? await whoIs(guestToken) : null
+  if (!guestId) return 'nothing'
+  await mergeGuest(rpc, accounts, guestId, account.id)
+  return 'merged'
+}
