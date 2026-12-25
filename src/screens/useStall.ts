@@ -33,7 +33,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 type View = { state: HaggleState; line: Line; reply?: string }
 
 /** Everything that happens at a stall: opening it, talking, and hearing the answer. */
-export function useStall(stall: StallId, pair: Pair, resumeId?: string) {
+export function useStall(stall: StallId, pair: Pair, resumeId?: string, code?: string) {
   const learn = learnPack(pair.learn)
   const home = homePack(pair.home)
 
@@ -89,10 +89,11 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string) {
       setPhase('opening')
       setNotice(undefined)
       try {
-        const game: OpenGame = (resume && (await resumeGame(resume))) || (await openStall(stall, pair))
+        const game: OpenGame = (resume && (await resumeGame(resume))) || (await openStall(stall, pair, code))
         gameId.current = game.gameId
         // In the address, so that a reload comes back to this game.
-        window.history.replaceState(null, '', `?game=${game.gameId}`)
+        const address = new URLSearchParams({ ...(code && { c: code }), game: game.gameId })
+        window.history.replaceState(null, '', `?${address}`)
         const line = game.line ?? 'open'
         setAdvice(coached ? coach(game.state) : undefined)
         await talk({ state: game.state, line }, sellerClip(learn, stall, line, game.state.price))
@@ -100,7 +101,7 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string) {
         setPhase('closed')
       }
     },
-    [coached, learn, pair, stall, talk],
+    [coached, code, learn, pair, stall, talk],
   )
 
   const opened = useRef(false)

@@ -112,7 +112,17 @@ test('if the stall cannot open, the player can try again', async ({ page }) => {
   await expect(price(page, 80)).toBeVisible()
 })
 
-for (const path of ['/', '/market', '/stall/morning', '/battery', '/stall/noon', '/results', '/signup']) {
+for (const path of [
+  '/',
+  '/market',
+  '/stall/morning',
+  '/battery',
+  '/stall/noon',
+  '/results',
+  '/signup',
+  '/share',
+  '/c/abcdefgh',
+]) {
   test(`${path} does not scroll sideways at 360px`, async ({ page }) => {
     await openMarket(page)
     await page.goto(path)

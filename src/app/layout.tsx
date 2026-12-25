@@ -29,7 +29,12 @@ const fonts = [latin, devanagari, kannada, bangla, tamil, telugu, malayalam, guj
   .map((font) => font.variable)
   .join(' ')
 
+const site = process.env.NEXT_PUBLIC_SITE_URL
+
 export const metadata: Metadata = {
+  // Link previews need full addresses. Without this, Next.js uses the address Vercel gives the site.
+  metadataBase: site ? new URL(site) : undefined,
+  twitter: { card: 'summary_large_image' },
   title: 'Mol Bhav',
   description: 'Learn a new Indian language by haggling for vegetables, out loud.',
 }

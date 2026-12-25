@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { StickerId } from '@/data/progress'
 import type { Lang } from '@/voice/lang'
 import { NAMES } from '@/voice/names'
@@ -9,8 +10,8 @@ const FACES: Record<StickerId, { light: string; dark: string }> = {
   solo: { light: '#1E7A48', dark: '#0E5C37' },
 }
 
-/** The sticker itself, drawn around 0,0 so it can be placed on anything. */
-export function Sticker({ saved, lang, kind = 'first_bargain' }: Props & { kind?: StickerId }) {
+/** A blank sticker, drawn around 0,0. The words go inside it. */
+export function StickerFace({ kind = 'first_bargain', children }: { kind?: StickerId; children: ReactNode }) {
   const { light, dark } = FACES[kind]
   return (
     <g>
@@ -29,15 +30,25 @@ export function Sticker({ saved, lang, kind = 'first_bargain' }: Props & { kind?
       <circle r="84" fill={light} />
       <path d="M59-59A84 84 0 0 1 -59 59A96 96 0 0 0 59-59Z" fill={dark} />
       <circle r="75" fill="none" stroke="#FFC22E" strokeWidth="3" strokeDasharray="2 7" strokeLinecap="round" />
+      <path d="M-96 34L-78 32V62L-96 64L-88 49ZM96 34L78 32V62L96 64L88 49Z" fill="#A81F12" />
+      <path d="M-82 30Q0 44 82 30V58Q0 72-82 58Z" fill="#D9311F" />
+      <path d="M-78 34Q0 48 78 34" stroke="#FF9A85" strokeWidth="2" fill="none" />
+      {children}
+      <path d="M-62-46Q-50-64-28-70" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" opacity=".55" fill="none" />
+    </g>
+  )
+}
+
+/** The sticker itself, drawn around 0,0 so it can be placed on anything. */
+export function Sticker({ saved, lang, kind = 'first_bargain' }: Props & { kind?: StickerId }) {
+  return (
+    <StickerFace kind={kind}>
       <text y="-36" textAnchor="middle" fontSize="19" fontWeight="800" fill="#FFFFFF">
         Mol Bhav
       </text>
       <text y="22" textAnchor="middle" fontSize={saved < 100 ? 54 : 44} fontWeight="800" fill="#FFC22E">
         {saved > 0 ? `₹${saved}` : 'Solo'}
       </text>
-      <path d="M-96 34L-78 32V62L-96 64L-88 49ZM96 34L78 32V62L96 64L88 49Z" fill="#A81F12" />
-      <path d="M-82 30Q0 44 82 30V58Q0 72-82 58Z" fill="#D9311F" />
-      <path d="M-78 34Q0 48 78 34" stroke="#FF9A85" strokeWidth="2" fill="none" />
       <text y="57" textAnchor="middle" fontSize="19" fontWeight="700" fill="#FFFFFF">
         {kind === 'solo' ? (
           'no aunty'
@@ -47,20 +58,14 @@ export function Sticker({ saved, lang, kind = 'first_bargain' }: Props & { kind?
           </>
         )}
       </text>
-      <path d="M-62-46Q-50-64-28-70" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" opacity=".55" fill="none" />
-    </g>
+    </StickerFace>
   )
 }
 
-/** The sticker on a big ripe tomato. With nothing saved, just the tomato. */
-export function StickerOnTomato({ saved, lang, className }: Props & { className?: string }) {
+/** A big ripe tomato in a 360 by 330 box, with room for a sticker on its front. */
+export function BigTomato({ children }: { children?: ReactNode }) {
   return (
-    <svg
-      viewBox="0 0 360 330"
-      className={className}
-      role="img"
-      aria-label={saved > 0 ? `Your sticker: ${saved} rupees saved in ${NAMES[lang].name}` : 'A ripe tomato'}
-    >
+    <g>
       <ellipse cx="186" cy="308" rx="130" ry="13" fill="#2B1540" opacity=".3" />
       <g transform="translate(180 176) rotate(0) scale(7.1)">
         <path d="M0-15C8-20 21-15 20 2C19 15 9 19 0 18C-9 19-19 15-20 2C-21-15-8-20 0-15Z" fill="#DE3423" />
@@ -109,13 +114,27 @@ export function StickerOnTomato({ saved, lang, className }: Props & { className?
       <circle cx="286" cy="176" r="2.4" fill="#FFB3A2" opacity=".8" />
       <circle cx="112" cy="254" r="2.4" fill="#FFB3A2" opacity=".8" />
       <circle cx="290" cy="210" r="2.4" fill="#FFB3A2" opacity=".8" />
-      {saved > 0 && (
-        <g transform="translate(184 192) rotate(-9) scale(.98)">
+      <g transform="translate(184 192) rotate(-9) scale(.98)">{children}</g>
+    </g>
+  )
+}
+
+/** The sticker on a big ripe tomato. With nothing saved, just the tomato. */
+export function StickerOnTomato({ saved, lang, className }: Props & { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 360 330"
+      className={className}
+      role="img"
+      aria-label={saved > 0 ? `Your sticker: ${saved} rupees saved in ${NAMES[lang].name}` : 'A ripe tomato'}
+    >
+      <BigTomato>
+        {saved > 0 && (
           <g className="stick">
             <Sticker saved={saved} lang={lang} />
           </g>
-        </g>
-      )}
+        )}
+      </BigTomato>
     </svg>
   )
 }

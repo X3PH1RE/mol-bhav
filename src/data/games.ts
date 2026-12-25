@@ -1,5 +1,6 @@
 import type { HaggleState, LineId, StallId } from '@/engine/types'
 import type { Lang } from '@/voice/lang'
+import type { Challenge } from './challenge'
 import type { Khata } from './khata'
 import type { Day } from './progress'
 
@@ -43,6 +44,11 @@ export const gameStore = (rpc: Rpc) => ({
   readDay: (user: string, learn: Lang) => rpc<Day>('read_day', { p_user: user, p_learn: learn }),
 
   readKhata: (user: string, learn: Lang) => rpc<Khata>('read_khata', { p_user: user, p_learn: learn }),
+
+  createChallenge: (user: string, learn: Lang, stall: StallId, code: string) =>
+    rpc<Challenge | null>('create_challenge', { p_user: user, p_learn: learn, p_stall: stall, p_code: code }),
+
+  readChallenge: (code: string) => rpc<Challenge | null>('read_challenge', { p_code: code }),
 
   startTurn: (user: string, gameId: string, turnKey: string, spoken: boolean) =>
     rpc<Claim>('start_turn', {

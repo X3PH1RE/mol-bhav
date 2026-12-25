@@ -5,6 +5,7 @@ import { Aunty } from '@/art/Aunty'
 import { Lakshmi } from '@/art/Lakshmi'
 import { Scale } from '@/art/Scale'
 import { Seller } from '@/art/Seller'
+import type { Challenge } from '@/data/challenge'
 import type { Pair } from '@/data/languages'
 import type { StallId } from '@/engine/types'
 import { EmptyBattery, Mic, Speaker } from './icons'
@@ -69,10 +70,16 @@ function Battery({ percent }: { percent: number }) {
   )
 }
 
-type Props = { stall: StallId; pair: Pair; resumeId?: string }
+function against(friend: number, paid: number) {
+  if (paid < friend) return `You beat your friend, who paid ₹${friend}.`
+  if (paid === friend) return `Your friend paid ₹${friend} too. Call it a draw.`
+  return `Your friend paid ₹${friend}, so they win this one.`
+}
 
-export function Stall({ stall, pair, resumeId }: Props) {
-  const s = useStall(stall, pair, resumeId)
+type Props = { stall: StallId; pair: Pair; resumeId?: string; challenge?: Challenge }
+
+export function Stall({ stall, pair, resumeId, challenge }: Props) {
+  const s = useStall(stall, pair, resumeId, challenge?.code)
   const scene = SCENES[stall]
   const { state, phrase } = s
   const over = state?.status === 'deal' || state?.status === 'left'
@@ -165,7 +172,13 @@ export function Stall({ stall, pair, resumeId }: Props) {
         {over ? (
           <div className={`pop ${styles.end}`}>
             <h2>{state.status === 'deal' ? `You paid ₹${state.paid}` : 'No deal this time'}</h2>
-            <p>{state.status === 'deal' ? `The asking price was ₹${state.ask}.` : scene.lost}</p>
+            <p>
+              {state.status !== 'deal'
+                ? scene.lost
+                : challenge
+                  ? against(challenge.paid, state.paid!)
+                  : `The asking price was ₹${state.ask}.`}
+            </p>
             <div className={styles.actions}>
               <button type="button" className="button plain" onClick={s.playAgain}>
                 Again

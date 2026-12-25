@@ -14,3 +14,7 @@ export const NAMES: Record<Lang, { name: string; hello: string }> = {
   pa: { name: 'ਪੰਜਾਬੀ', hello: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ!' },
   od: { name: 'ଓଡ଼ିଆ', hello: 'ନମସ୍କାର!' },
 }
+
+const inEnglish = new Intl.DisplayNames(['en'], { type: 'language' })
+/** The language's name in English. Odia's standard code is `or`. */
+export const englishName = (lang: Lang) => inEnglish.of(lang === 'od' ? 'or' : lang)!
