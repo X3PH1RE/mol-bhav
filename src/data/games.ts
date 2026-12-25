@@ -1,4 +1,4 @@
-import type { HaggleState, LineId, StallId } from '@/engine/types'
+import type { GameState, PlaceId, SpokenLine, StallId } from '@/engine/types'
 import type { Lang } from '@/voice/lang'
 import type { Challenge } from './challenge'
 import type { Khata } from './khata'
@@ -10,8 +10,8 @@ export type Rpc = <T>(name: string, args: Record<string, unknown>) => Promise<T>
 
 export type TurnResult = {
   heard: string
-  state: HaggleState
-  line: LineId
+  state: GameState
+  line: SpokenLine
   phraseId?: string
   wrongLanguage: boolean
 }
@@ -21,14 +21,14 @@ type Claim =
   | { status: 'busy' }
   | { status: 'limit' }
   | { status: 'done'; result: TurnResult }
-  | { status: 'go'; state: HaggleState; learn: Lang }
+  | { status: 'go'; state: GameState; learn: Lang }
 
 /** Spoken turns a day. They protect the Sarvam credits, so tapped phrases are not counted. */
 const PLAYER_LIMIT = 60
 const TOTAL_LIMIT = 1500
 
 export const gameStore = (rpc: Rpc) => ({
-  create: (user: string, game: { stall: StallId; home: Lang; learn: Lang; state: HaggleState }) =>
+  create: (user: string, game: { stall: PlaceId; home: Lang; learn: Lang; state: GameState }) =>
     rpc<{ id: string }>('new_game', {
       p_user: user,
       p_stall: game.stall,
@@ -38,7 +38,7 @@ export const gameStore = (rpc: Rpc) => ({
     }),
 
   read: (user: string, gameId: string) =>
-    rpc<{ state: HaggleState; home: Lang; learn: Lang } | null>('read_game', { p_user: user, p_game: gameId }),
+    rpc<{ state: GameState; home: Lang; learn: Lang } | null>('read_game', { p_user: user, p_game: gameId }),
 
   paidToday: (user: string, stall: StallId) => rpc<number | null>('paid_today', { p_user: user, p_stall: stall }),
 

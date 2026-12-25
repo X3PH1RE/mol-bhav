@@ -1,4 +1,4 @@
-import type { LineId, StallId } from '@/engine/types'
+import type { GameState, LastKiloLine, LineId, SpokenLine, StallId } from '@/engine/types'
 import type { Lang } from '@/voice/lang'
 import bn from './packs/bn.json'
 import en from './packs/en.json'
@@ -63,6 +63,17 @@ export const withPrice = (pack: Prices, text: string, price: number) =>
 
 export const sellerLine = (pack: LearnPack | HomePack, stall: StallId, line: LineId, price: number) =>
   withPrice(pack, pack.seller[stall][line], price)
+
+/** The opening line is `gossip` when the last seller has told this one that the player overpaid. */
+export type Line = SpokenLine | 'gossip'
+
+/** What is said at a stall, with the price that goes in it. At the last kilo that is the rival's bid. */
+export function spokenLine(pack: LearnPack | HomePack, state: GameState, line: Line) {
+  if (line === 'gossip') return withPrice(pack, pack.gossip, state.price)
+  if (state.stall !== 'evening') return sellerLine(pack, state.stall, line as LineId, state.price)
+  if (line in pack.lastKilo) return withPrice(pack, pack.lastKilo[line as LastKiloLine], state.rivalBid)
+  return sellerLine(pack, 'morning', line as LineId, state.price)
+}
 
 /** How to say a phrase, in letters the reader knows. Offers have none, because aunty never suggests one. */
 export const soundGuide = ({ sound }: Phrase, to: Lang) => (sound ? soundsLike(sound, to) : undefined)

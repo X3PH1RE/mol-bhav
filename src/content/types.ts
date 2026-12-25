@@ -1,4 +1,4 @@
-import type { LineId, MoveKind, StallId } from '@/engine/types'
+import type { LastKiloLine, LineId, MoveKind, StallId } from '@/engine/types'
 import type { Lang } from '@/voice/lang'
 
 export type Phrase = {
@@ -21,6 +21,8 @@ type Spoken = {
   /** Opens the stall when the player overpaid at the last one. */
   gossip: string
   seller: Record<StallId, Record<LineId, string>>
+  /** The rival says `rival_bids`. Manju says the rest. */
+  lastKilo: Record<LastKiloLine, string>
 }
 
 /** What the player is learning. */

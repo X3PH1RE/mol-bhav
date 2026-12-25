@@ -1,5 +1,5 @@
 import type { TurnBody, TurnError } from '@/app/api/turn/turn'
-import type { HaggleState, LineId, StallId } from '@/engine/types'
+import type { GameState, PlaceId, SpokenLine } from '@/engine/types'
 import type { Lang } from '@/voice/lang'
 import { ensurePlayer, recheckPlayer } from './browser'
 import type { Challenge } from './challenge'
@@ -8,7 +8,7 @@ import type { Khata } from './khata'
 import { PAIR_COOKIE, pairCookie, type Pair } from './languages'
 import type { Day } from './progress'
 
-export type OpenGame = { gameId: string; state: HaggleState; line?: LineId | 'gossip' }
+export type OpenGame = { gameId: string; state: GameState; line?: SpokenLine | 'gossip' }
 export type Today = Day & { guest: boolean }
 export type OpenKhata = Khata & { pair: Pair; guest: boolean; name: string | null }
 export type Speech = { clip: Blob; clipMs: number } | { phraseId: string }
@@ -25,7 +25,7 @@ async function call(path: string, init?: RequestInit) {
   return send()
 }
 
-export async function openStall(stall: StallId, pair: Pair, code?: string): Promise<OpenGame> {
+export async function openStall(stall: PlaceId, pair: Pair, code?: string): Promise<OpenGame> {
   const response = await call('/api/game', { method: 'POST', body: JSON.stringify({ stall, ...pair, code }) })
   if (!response.ok) throw new Error(`Could not open the stall: ${response.status}`)
   return response.json()

@@ -209,6 +209,18 @@ describe('opening a stall', () => {
     }))
 })
 
+describe('the last kilo', () => {
+  test('is played by its own rules', async () => {
+    const game = await openGame(store, user, { stall: 'evening', home: 'hi', learn: 'kn' })
+    expect(game).toMatchObject({ state: { stall: 'evening', rivalBid: 45 }, line: 'open' })
+    gameId = game.gameId
+    expect((await play(spoken())).body).toMatchObject({ line: 'warmed', state: { favour: 1, rivalBid: 50 } })
+    sarvam.transcribe.mockResolvedValue('कम कीजिए')
+    sarvam.askJson.mockResolvedValue({ wrong_language: true })
+    expect((await play(spoken())).body).toMatchObject({ line: 'nudge', state: { turns: 1 } })
+  })
+})
+
 describe('access from the browser', () => {
   test('players see only their own games', async () => {
     const stranger = await database.addUser()

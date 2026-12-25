@@ -1,5 +1,5 @@
-import { STALLS } from '@/engine/stalls'
-import type { StallId } from '@/engine/types'
+import { usualPrice } from '@/engine/stalls'
+import type { PlaceId } from '@/engine/types'
 import type { StickerId } from './progress'
 
 type PhraseDay = { day: string; helped: boolean }
@@ -10,7 +10,7 @@ export type Khata = {
   /** Every day they came to the market, in any language. */
   days: string[]
   /** The last deal of each day at each stall. */
-  deals: { day: string; stall: StallId; paid: number }[]
+  deals: { day: string; stall: PlaceId; paid: number }[]
   /** The lowest prices ever paid. `solo` is the noon stall without help. */
   best: { morning: number | null; solo: number | null }
   phrases: { id: string; days: PhraseDay[] }[]
@@ -46,10 +46,10 @@ export function week(days: string[], today: string) {
   })
 }
 
-const below = (stall: StallId, paid: number | null) => (paid === null ? 0 : Math.max(0, STALLS[stall].ask - paid))
+const below = (stall: PlaceId, paid: number | null) => (paid === null ? 0 : Math.max(0, usualPrice(stall) - paid))
 
-/** Rupees saved in all, and the amount written on each sticker. */
-export function totals({ deals, best }: Khata): { saved: number } & Record<StickerId, number> {
+/** Rupees saved in all, and the amount written on each sticker that has one. */
+export function totals({ deals, best }: Khata): { saved: number } & Record<Exclude<StickerId, 'rival'>, number> {
   const perDay = new Map<string, number>()
   for (const { day, stall, paid } of deals) perDay.set(day, (perDay.get(day) ?? 0) + below(stall, paid))
   const amounts = [...perDay.values()]

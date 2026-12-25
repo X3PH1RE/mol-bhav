@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'vitest'
 import { homePack, learnPack } from '@/content'
 import { applyMove, startHaggle } from '@/engine/haggle'
+import { startRival } from '@/engine/rival'
 import { STALLS } from '@/engine/stalls'
 import { LANGS } from './lang'
-import { auntyClip, phraseClip, sellerClip, sellerRecordings } from './recordings'
-import { auntyVoice, sellerVoice } from './voices'
+import { auntyClip, phraseClip, lineClip, sellerClip, sellerRecordings } from './recordings'
+import { auntyVoice, clipVoice, sellerVoice } from './voices'
 
 const kn = learnPack('kn')
 
@@ -37,6 +38,23 @@ describe('seller recordings', () => {
   test('cover the lines the route picks itself', () => {
     expect(recordings).toHaveProperty(['/audio/kn/morning/again.mp3'])
     expect(recordings).toHaveProperty(['/audio/kn/noon/nudge.mp3'])
+  })
+  test('cover the last kilo, with the rival in a voice of her own', () => {
+    for (const bid of [50, 55, 60]) expect(recordings).toHaveProperty([`/audio/kn/evening/rival_bids-${bid}.mp3`])
+    expect(recordings['/audio/kn/evening/open-45.mp3']).toContain('ನಲವತ್ತೈದು')
+    for (const line of ['warmed', 'yours', 'theirs']) {
+      expect(recordings).toHaveProperty([`/audio/kn/evening/${line}.mp3`])
+    }
+    const speaker = (clip: string) => clipVoice('kn', `/audio/kn/${clip}.mp3`)
+    expect(speaker('evening/warmed')).toBe(sellerVoice('kn', 'morning'))
+    expect(speaker('evening/rival_bids-50')).toBe(sellerVoice('kn', 'phrases'))
+    expect(speaker('noon/open-80')).toBe(sellerVoice('kn', 'noon'))
+  })
+  test('Manju repeats himself in the same words at closing time', () => {
+    const clip = lineClip(kn, startRival(), 'again')
+    expect(clip).toBe('/audio/kn/morning/again.mp3')
+    expect(recordings).toHaveProperty([clip])
+    expect(lineClip(kn, startRival(), 'nudge')).toBe('/audio/kn/morning/nudge.mp3')
   })
   test('never read out a digit or an unfilled price', () => {
     for (const [clip, text] of Object.entries(recordings)) expect(text, clip).not.toMatch(/[\d{}]/)
