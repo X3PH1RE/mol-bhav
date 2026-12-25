@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { LINE_IDS, type LineId } from '@/engine/types'
+import { LAST_KILO_LINES, LINE_IDS, type LineId } from '@/engine/types'
 import { LANGS, type Lang } from '@/voice/lang'
 import { homePack, learnPack, pack, sellerLine, soundGuide } from '.'
 import { matchPhrase } from './match'
@@ -47,6 +47,7 @@ describe.each(LANGS)('the %s pack', (lang) => {
       ...it.phrases.filter((p) => p.kind !== 'offer').flatMap((p) => p.variants),
       ...Object.values(it.numbers),
       ...Object.values(it.seller).flatMap((lines) => Object.values(lines)),
+      ...Object.values(it.lastKilo),
       ...Object.values(it.aunty),
       it.gossip,
       it.inOurLanguage,
@@ -64,6 +65,9 @@ describe.each(LANGS)('the %s pack', (lang) => {
       }
     }
     expect(it.gossip).toContain('{price}')
+    expect(Object.keys(it.lastKilo).toSorted()).toEqual([...LAST_KILO_LINES].toSorted())
+    const bids = LAST_KILO_LINES.filter((line) => it.lastKilo[line].includes('{price}'))
+    expect(bids).toEqual(['open', 'rival_bids'])
     expect(Object.keys(it.aunty).toSorted()).toEqual(AUNTY.toSorted())
   })
   test('has a different word for every price', () => {

@@ -124,6 +124,13 @@
       "small_talk": "Is that so? Taste a banana and see!"
     }
   },
+  "lastKilo": {
+    "open": "This is the last kilo! This lady is giving {price}",
+    "rival_bids": "I'll give {price}!",
+    "warmed": "You come every day, you're one of us!",
+    "yours": "All right, it's yours!",
+    "theirs": "Sorry, I gave it to her. Come tomorrow!"
+  },
   "aunty": {
     "ask_food": "Don't talk about money yet. First ask if he has eaten.",
     "ask_less": "Aha! He's in a hurry to get home. Now get the price down.",
