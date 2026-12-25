@@ -18,3 +18,9 @@ export function coach(s: HaggleState, lastLine?: LineId): Advice {
   const advice = bestMove(s)
   return lastLine === 'nudge' || lastLine === 'again' ? { ...advice, aunty: lastLine } : advice
 }
+
+/** The phrases from the first stall, which the player keeps when aunty's battery dies. */
+export const LEARNED = ['ate', 'less', 'ok_give']
+/** One phrase aunty never got to explain. It is the one that brings Lakshmi akka's secret out. */
+export const NEW_PHRASE = 'fresh'
+export const POCKET = [...LEARNED, NEW_PHRASE]
