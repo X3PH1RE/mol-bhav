@@ -1,7 +1,9 @@
 import type { TurnBody, TurnError } from '@/app/api/turn/turn'
 import type { HaggleState, LineId, StallId } from '@/engine/types'
+import type { Lang } from '@/voice/lang'
 import { ensurePlayer, recheckPlayer } from './browser'
 import type { Pair } from './languages'
+import type { Day } from './progress'
 
 export type OpenGame = { gameId: string; state: HaggleState; line?: LineId | 'gossip' }
 export type Speech = { clip: Blob; clipMs: number } | { phraseId: string }
@@ -29,6 +31,12 @@ export async function resumeGame(gameId: string): Promise<OpenGame | null> {
   const response = await call(`/api/game?id=${encodeURIComponent(gameId)}`)
   if (response.status === 404) return null
   if (!response.ok) throw new Error(`Could not resume the game: ${response.status}`)
+  return response.json()
+}
+
+export async function fetchDay(learn: Lang): Promise<Day> {
+  const response = await call(`/api/day?learn=${learn}`)
+  if (!response.ok) throw new Error(`Could not read the day: ${response.status}`)
   return response.json()
 }
 

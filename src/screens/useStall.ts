@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { TurnError } from '@/app/api/turn/turn'
-import { homePack, learnPack, sellerLine, withPrice } from '@/content'
-import { coach } from '@/content/coach'
+import { homePack, learnPack, sellerLine, soundGuide, withPrice } from '@/content'
+import { coach, POCKET } from '@/content/coach'
 import { openStall, resumeGame, sendTurn, type OpenGame, type Speech } from '@/data/api'
 import type { Pair } from '@/data/languages'
 import type { HaggleState, LineId, StallId } from '@/engine/types'
@@ -44,6 +44,13 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string) {
   const [talker, setTalker] = useState<'seller' | 'aunty'>()
   const [notice, setNotice] = useState<string>()
   const [canSpeak, setCanSpeak] = useState(true)
+  const [heard, setHeard] = useState<string>()
+  const [pocketOpen, setPocketOpen] = useState(false)
+  /** Looking in the pocket counts as help until the next turn is over, even if it is closed again. */
+  const [peeked, setPeeked] = useState(false)
+
+  /** Aunty is only there at the first stall. */
+  const coached = stall === 'morning'
 
   const gameId = useRef('')
   const recording = useRef<Recording>(undefined)
@@ -61,6 +68,11 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string) {
       await Promise.all([play(clip), wait(READING_MS)])
       if (!current()) return
 
+      if (!coached) {
+        setPhase('idle')
+        setTalker(undefined)
+        return
+      }
       const whisper = coach(next.state, next.line === 'gossip' ? undefined : next.line)
       setAdvice(whisper)
       setSaid(false)
@@ -69,7 +81,7 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string) {
       await play(auntyClip(pair.home, whisper.aunty))
       if (current()) setTalker(undefined)
     },
-    [pair.home],
+    [coached, pair.home],
   )
 
   const open = useCallback(
@@ -82,13 +94,13 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string) {
         // In the address, so that a reload comes back to this game.
         window.history.replaceState(null, '', `?game=${game.gameId}`)
         const line = game.line ?? 'open'
-        setAdvice(coach(game.state))
+        setAdvice(coached ? coach(game.state) : undefined)
         await talk({ state: game.state, line }, sellerClip(learn, stall, line, game.state.price))
       } catch {
         setPhase('closed')
       }
     },
-    [learn, pair, stall, talk],
+    [coached, learn, pair, stall, talk],
   )
 
   const opened = useRef(false)
@@ -109,13 +121,16 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string) {
 
   async function send(speech: Speech) {
     setPhase('thinking')
-    const result = await sendTurn(gameId.current, speech, true)
+    const result = await sendTurn(gameId.current, speech, coached || peeked)
     if ('error' in result) {
       if (result.error === 'limit') setCanSpeak(false)
       setNotice(NOTICES[result.error])
       setPhase('idle')
       return
     }
+    if ('clip' in speech) setHeard(result.heard)
+    setPocketOpen(false)
+    setPeeked(false)
     setSaid(result.phraseId !== undefined && result.phraseId === advice?.phraseId)
     const clip = result.reply
       ? `data:audio/mpeg;base64,${result.reply.audio}`
@@ -129,6 +144,7 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string) {
     stopAudio()
     setTalker(undefined)
     setNotice(undefined)
+    setHeard(undefined)
   }
 
   async function finishSpeaking() {
@@ -157,19 +173,22 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string) {
     autoStop.current = setTimeout(() => void finishSpeaking(), LONGEST_TURN_MS)
   }
 
-  function sayForMe() {
-    if (phase !== 'idle' || !advice) return
+  function sayForMe(phraseId: string) {
+    if (phase !== 'idle') return
     interrupt()
-    void send({ phraseId: advice.phraseId })
+    void send({ phraseId })
   }
 
-  function hearPhrase() {
-    if (phase !== 'idle' || !advice) return
+  function hearPhrase(phraseId: string) {
+    if (phase !== 'idle') return
     interrupt()
-    void play(phraseClip(pair.learn, advice.phraseId))
+    void play(phraseClip(pair.learn, phraseId))
   }
 
-  const phrase = learn.phrases.find((p) => p.id === advice?.phraseId)
+  const withMeaning = (id: string) => {
+    const phrase = learn.phrases.find((p) => p.id === id)!
+    return { id, text: phrase.text, sound: soundGuide(phrase, pair.learn, pair.home), meaning: home.meanings[id] }
+  }
   const speech = view && {
     learn:
       view.reply ??
@@ -187,13 +206,18 @@ export function useStall(stall: StallId, pair: Pair, resumeId?: string) {
     phase,
     state: view?.state,
     speech,
-    phrase,
-    meaning: phrase && home.meanings[phrase.id],
+    phrase: advice && withMeaning(advice.phraseId),
     whisper: advice && home.aunty[advice.aunty],
     said,
     talker,
     notice,
+    heard,
     canSpeak,
+    pocket: pocketOpen || !canSpeak ? POCKET.map(withMeaning) : undefined,
+    openPocket: () => {
+      setPocketOpen(true)
+      setPeeked(true)
+    },
     tapMic,
     sayForMe,
     hearPhrase,

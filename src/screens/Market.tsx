@@ -4,16 +4,11 @@ import stalls from '@/art/stalls.json'
 import type { Pair } from '@/data/languages'
 import { NAMES } from '@/voice/names'
 import styles from './Market.module.css'
+import { BagLink, MarketDay, StallAction, StallStatus } from './MarketDay'
 
 const STOPS = [
-  { id: 'morning', time: 'Morning', name: 'Tomatoes from Manju anna', about: 'Aunty whispers every line', opens: '' },
-  {
-    id: 'noon',
-    time: 'Noon',
-    name: 'Bananas from Lakshmi akka',
-    about: "Aunty's phone battery is low",
-    opens: 'Opens at noon',
-  },
+  { id: 'morning', time: 'Morning', name: 'Tomatoes from Manju anna', about: 'Aunty whispers every line' },
+  { id: 'noon', time: 'Noon', name: 'Bananas from Lakshmi akka', about: "Aunty's phone battery is low" },
   {
     id: 'afternoon',
     time: 'Afternoon',
@@ -37,38 +32,37 @@ const Drawing = ({ svg, ...rest }: { svg: string; viewBox: string; className: st
 
 export function Market({ pair }: { pair: Pair }) {
   return (
-    <div className={styles.screen}>
-      <header className={styles.header}>
-        <h1>Mol Bhav</h1>
-        <Link href="/">
-          Learning <span lang={pair.learn}>{NAMES[pair.learn].name}</span> from{' '}
-          <span lang={pair.home}>{NAMES[pair.home].name}</span>
-        </Link>
-      </header>
-      <main className={styles.day}>
-        {STOPS.map((stop) => (
-          <section key={stop.id} className={`${styles.stop} ${styles[stop.id]}`}>
-            <div className={styles.words}>
-              <p className={styles.time}>{stop.time}</p>
-              <h2>{stop.name}</h2>
-              <p>{stop.about}</p>
-            </div>
-            <div className={styles.action}>
-              {stop.opens ? (
-                <p>{stop.opens}</p>
-              ) : (
-                <Link className="button red" href={`/stall/${stop.id}`}>
-                  Start haggling
-                </Link>
-              )}
-            </div>
-            <Drawing svg={stalls[stop.id]} viewBox="0 -8 320 316" className={styles.stall} />
-          </section>
-        ))}
-      </main>
-      <div className={styles.road} aria-hidden="true">
-        <Drawing svg={auto.auto} viewBox="8 12 224 168" className={styles.auto} />
+    <MarketDay learn={pair.learn}>
+      <div className={styles.screen}>
+        <header className={styles.header}>
+          <h1>Mol Bhav</h1>
+          <nav>
+            <BagLink />
+            <Link href="/">
+              Learning <span lang={pair.learn}>{NAMES[pair.learn].name}</span> from{' '}
+              <span lang={pair.home}>{NAMES[pair.home].name}</span>
+            </Link>
+          </nav>
+        </header>
+        <main className={styles.day}>
+          {STOPS.map((stop) => (
+            <section key={stop.id} className={`${styles.stop} ${styles[stop.id]}`}>
+              <div className={styles.words}>
+                <p className={styles.time}>{stop.time}</p>
+                <h2>{stop.name}</h2>
+                {'opens' in stop ? <p>{stop.about}</p> : <StallStatus id={stop.id} about={stop.about} />}
+              </div>
+              <div className={styles.action}>
+                {'opens' in stop ? <p>{stop.opens}</p> : <StallAction id={stop.id} />}
+              </div>
+              <Drawing svg={stalls[stop.id]} viewBox="0 -8 320 316" className={styles.stall} />
+            </section>
+          ))}
+        </main>
+        <div className={styles.road} aria-hidden="true">
+          <Drawing svg={auto.auto} viewBox="8 12 224 168" className={styles.auto} />
+        </div>
       </div>
-    </div>
+    </MarketDay>
   )
 }

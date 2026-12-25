@@ -1,5 +1,6 @@
 import type { HaggleState, LineId, StallId } from '@/engine/types'
 import type { Lang } from '@/voice/lang'
+import type { Day } from './progress'
 
 /** Calls one of the database functions in supabase/migrations. */
 export type Rpc = <T>(name: string, args: Record<string, unknown>) => Promise<T>
@@ -37,6 +38,8 @@ export const gameStore = (rpc: Rpc) => ({
     rpc<{ state: HaggleState; home: Lang; learn: Lang } | null>('read_game', { p_user: user, p_game: gameId }),
 
   paidToday: (user: string, stall: StallId) => rpc<number | null>('paid_today', { p_user: user, p_stall: stall }),
+
+  readDay: (user: string, learn: Lang) => rpc<Day>('read_day', { p_user: user, p_learn: learn }),
 
   startTurn: (user: string, gameId: string, turnKey: string, spoken: boolean) =>
     rpc<Claim>('start_turn', {

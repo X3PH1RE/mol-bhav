@@ -118,6 +118,18 @@ button {
   animation: pop 0.38s cubic-bezier(0.3, 1.7, 0.5, 1);
 }
 
+/* A sticker being pressed on. */
+.stick {
+  animation: stick 0.55s 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+@keyframes stick {
+  from {
+    opacity: 0;
+    transform: scale(2.2) rotate(24deg);
+  }
+}
+
 @keyframes blink {
   0%,
   94%,

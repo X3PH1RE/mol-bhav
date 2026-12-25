@@ -18,7 +18,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-**Supabase:** run `supabase/migrations/0001_init.sql` in the SQL editor, then turn on anonymous sign-ins and manual identity linking in the Authentication settings.
+**Supabase:** run the files in `supabase/migrations` in order in the SQL editor, then turn on anonymous sign-ins and manual identity linking in the Authentication settings.
 
 **Sarvam:** `npm run speed` times a real turn, for about 3 credits. `npm run record` records the voices, for about 6.
 
