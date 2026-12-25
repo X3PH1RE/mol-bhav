@@ -2,14 +2,15 @@ import { createBrowserClient } from '@supabase/ssr'
 
 let signingIn: Promise<void> | undefined
 
+/** Supabase keeps one client per page, so this is cheap to call. */
+export const browserAuth = () =>
+  createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!).auth
+
 async function signIn() {
-  const client = createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-  )
-  const { data } = await client.auth.getSession()
+  const auth = browserAuth()
+  const { data } = await auth.getSession()
   if (data.session) return
-  const { error } = await client.auth.signInAnonymously()
+  const { error } = await auth.signInAnonymously()
   if (error) throw error
 }
 
@@ -22,8 +23,12 @@ export function ensurePlayer(): Promise<void> {
   return signingIn
 }
 
-/** Forgets the check above, for when the server says the session has gone. */
-export function recheckPlayer() {
+/** Forgets the check above, for when the session has gone. */
+export function forgetPlayer() {
   signingIn = undefined
+}
+
+export function recheckPlayer() {
+  forgetPlayer()
   return ensurePlayer()
 }
