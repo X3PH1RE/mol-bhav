@@ -15,6 +15,10 @@
   --awning: url('/art/awning-red.svg');
 }
 
+.screen[data-stall='noon'] .leave {
+  --edge: #3b7fae;
+}
+
 /* Everything in the scene is sized in --u, one pixel of the drawing, so it shrinks together. */
 .stage {
   position: relative;
@@ -667,5 +671,28 @@ p.quiet {
 @media (max-width: 899px) and (max-height: 740px) {
   .bubble {
     max-width: calc(100% - 128px);
+  }
+  /* Two by two, so the pocket and the microphone fit together. */
+  .pocket {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pocket button {
+    height: 100%;
+    padding: 4px 9px 2px;
+  }
+
+  .pocket b {
+    font-size: 16px;
+  }
+
+  .pocket span {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .panel:has(.pocket) .alone {
+    display: none;
   }
 }
