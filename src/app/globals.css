@@ -1,13 +1,166 @@
+:root {
+  --ink: #2b1540;
+  --ink-soft: #6b5780;
+  --plum: #4a2a6b;
+  --blue: #2467e8;
+  --blue-deep: #1746a8;
+  --blue-pale: #e4edff;
+  --marigold: #ffc22e;
+  --marigold-deep: #c98b00;
+  --tomato: #d9311f;
+  --tomato-deep: #a32013;
+  --lilac: #cdbfdc;
+  --leaf: #14794a;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: #ffc22e;
-  color: #2b1540;
+  background: #fff;
+  color: var(--ink);
+  font-family:
+    var(--font-latin), var(--font-devanagari), var(--font-kannada), var(--font-bangla), var(--font-tamil),
+    var(--font-telugu), var(--font-malayalam), var(--font-gujarati), var(--font-gurmukhi), var(--font-odia), system-ui,
+    sans-serif;
 }
 
-body {
-  font-family: var(--font-latin), var(--font-devanagari), var(--font-kannada), system-ui, sans-serif;
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--ink);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 4px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* A chunky button that sinks when pressed. */
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 6px 22px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--face, #fff);
+  box-shadow: 0 5px 0 var(--edge, var(--lilac));
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: none;
+}
+
+.button:disabled {
+  cursor: default;
+}
+
+.red {
+  --face: var(--tomato);
+  --edge: var(--tomato-deep);
+  color: #fff;
+}
+
+.yellow {
+  --face: var(--marigold);
+  --edge: var(--marigold-deep);
+}
+
+.plain {
+  box-shadow:
+    0 5px 0 var(--lilac),
+    inset 0 0 0 2px var(--lilac);
+}
+
+/* Small signs of life in the characters. */
+.blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.6s infinite;
+}
+
+.talk {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: talk 0.26s ease-in-out infinite alternate;
+}
+
+.sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway 3.4s ease-in-out infinite alternate;
+}
+
+.pop {
+  animation: pop 0.38s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes talk {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1.25);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.1deg);
+  }
+  to {
+    transform: rotate(1.1deg);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.86);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -1,0 +1,270 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: #6a5580;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 28px;
+  padding: 16px 28px 12px;
+  background: #fff;
+}
+
+.header h1 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.header a {
+  padding: 10px 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.day {
+  flex: 1;
+  display: flex;
+}
+
+.stop {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 20px 0;
+  background: var(--sky);
+}
+
+/* The sun crosses the four skies, and the town sits behind the stalls. */
+.stop::before,
+.stop::after {
+  content: '';
+  position: absolute;
+}
+
+.stop::before {
+  top: var(--sun-top);
+  right: var(--sun-right);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 11px color-mix(in srgb, var(--sun) 40%, transparent);
+}
+
+.stop::after {
+  inset: auto 0 0;
+  height: 270px;
+  background: var(--town) center bottom / 100% 100% no-repeat;
+}
+
+.stop > * {
+  position: relative;
+  z-index: 1;
+}
+
+.morning {
+  --sky: #ffdd85;
+  --sun: #fff;
+  --sun-right: 34px;
+  --sun-top: 182px;
+  --town: url('/art/sky-morning.svg');
+  --town-plain: url('/art/sky-morning-plain.svg');
+}
+
+.noon {
+  --sky: #8fd0f7;
+  --sun: #fff3cf;
+  --sun-right: 128px;
+  --sun-top: 172px;
+  --town: url('/art/sky-noon.svg');
+  --town-plain: url('/art/sky-noon-plain.svg');
+}
+
+.afternoon {
+  --sky: #f79a6b;
+  --sun: #ffd95e;
+  --sun-right: 200px;
+  --sun-top: 200px;
+  --town: url('/art/sky-afternoon.svg');
+  --town-plain: url('/art/sky-afternoon-plain.svg');
+}
+
+.night {
+  --sky: #3b1e54;
+  --sun: #f4eef8;
+  --sun-right: 30px;
+  --sun-top: 176px;
+  --town: url('/art/sky-night.svg');
+  --town-plain: url('/art/sky-night-plain.svg');
+  color: #fff;
+}
+
+.words h2 {
+  min-height: 65px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.words p {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.words .time {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.action {
+  margin: auto 0 18px;
+}
+
+.action p {
+  display: grid;
+  place-items: center;
+  min-height: 60px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.stall {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.road {
+  position: relative;
+  height: 110px;
+  background: url('/art/road.svg') left bottom / 100% 100% no-repeat;
+}
+
+.auto {
+  position: absolute;
+  bottom: 6px;
+  left: 22px;
+  width: 168px;
+  animation: drive 5s cubic-bezier(0.3, 0.1, 0.3, 1);
+}
+
+@keyframes drive {
+  from {
+    transform: translateX(-900px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* On a phone the day runs from top to bottom. */
+@media (max-width: 899px) {
+  .header {
+    padding: 14px 18px 10px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .header a {
+    font-size: 16px;
+    text-align: right;
+  }
+
+  .day {
+    flex-direction: column;
+  }
+
+  .stop {
+    flex: 1 0 auto;
+    min-height: 172px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(45%, 176px);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 12px;
+    padding: 0 16px;
+  }
+
+  .stop:nth-child(even) {
+    grid-template-columns: min(45%, 176px) minmax(0, 1fr);
+  }
+
+  .stop::before {
+    display: none;
+  }
+
+  .stop::after {
+    height: 100%;
+    background-image: var(--town-plain);
+    opacity: 0.5;
+  }
+
+  .words {
+    grid-area: 2 / 1;
+  }
+
+  .action {
+    grid-area: 3 / 1;
+    margin: 12px 0 5px;
+  }
+
+  .action p {
+    display: none;
+  }
+
+  .stall {
+    grid-area: 1 / 2 / -1 / 3;
+    align-self: end;
+  }
+
+  .stop:nth-child(even) .words {
+    grid-column: 2;
+  }
+
+  .stop:nth-child(even) .action {
+    grid-column: 2;
+  }
+
+  .stop:nth-child(even) .stall {
+    grid-column: 1;
+  }
+
+  .words h2 {
+    min-height: 0;
+    font-size: 23px;
+  }
+
+  .words p {
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .words .time {
+    font-size: 15px;
+  }
+
+  .action a {
+    min-height: 54px;
+    padding: 6px 10px;
+    font-size: 18px;
+  }
+
+  .road {
+    display: none;
+  }
+}

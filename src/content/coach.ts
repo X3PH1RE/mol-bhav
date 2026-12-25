@@ -1,0 +1,20 @@
+import type { HaggleState, LineId } from '@/engine/types'
+
+/** A price aunty is happy with. Below this she says to stop pushing. */
+const GOOD_PRICE = 55
+
+type Advice = { aunty: string; phraseId: string }
+
+function bestMove(s: HaggleState): Advice {
+  if (s.status === 'deal') return { aunty: 'saved', phraseId: 'ok_give' }
+  if (s.status === 'final') return { aunty: 'take_it', phraseId: 'ok_give' }
+  if (!s.secretFound) return { aunty: s.mood === 'annoyed' ? 'be_nice' : 'ask_food', phraseId: 'ate' }
+  if (s.price > GOOD_PRICE) return { aunty: 'ask_less', phraseId: 'less' }
+  return { aunty: 'take_it', phraseId: 'ok_give' }
+}
+
+/** What aunty whispers at the first stall, and the phrase she suggests. */
+export function coach(s: HaggleState, lastLine?: LineId): Advice {
+  const advice = bestMove(s)
+  return lastLine === 'nudge' || lastLine === 'again' ? { ...advice, aunty: lastLine } : advice
+}

@@ -1,0 +1,61 @@
+import type { TurnBody, TurnError } from '@/app/api/turn/turn'
+import type { HaggleState, LineId, StallId } from '@/engine/types'
+import { ensurePlayer, recheckPlayer } from './browser'
+import type { Pair } from './languages'
+
+export type OpenGame = { gameId: string; state: HaggleState; line?: LineId | 'gossip' }
+export type Speech = { clip: Blob; clipMs: number } | { phraseId: string }
+
+const PATIENCE_MS = 20_000
+
+/** Signs the player in first, and once more if the server says their session has gone. */
+async function call(path: string, init?: RequestInit) {
+  const send = () => fetch(path, { ...init, signal: AbortSignal.timeout(PATIENCE_MS) })
+  await ensurePlayer()
+  const response = await send()
+  if (response.status !== 401) return response
+  await recheckPlayer()
+  return send()
+}
+
+export async function openStall(stall: StallId, pair: Pair): Promise<OpenGame> {
+  const response = await call('/api/game', { method: 'POST', body: JSON.stringify({ stall, ...pair }) })
+  if (!response.ok) throw new Error(`Could not open the stall: ${response.status}`)
+  return response.json()
+}
+
+/** Null if the game is not this player's, or no longer exists. */
+export async function resumeGame(gameId: string): Promise<OpenGame | null> {
+  const response = await call(`/api/game?id=${encodeURIComponent(gameId)}`)
+  if (response.status === 404) return null
+  if (!response.ok) throw new Error(`Could not resume the game: ${response.status}`)
+  return response.json()
+}
+
+export async function sendTurn(
+  gameId: string,
+  speech: Speech,
+  helped: boolean,
+): Promise<TurnBody | { error: TurnError }> {
+  const form = new FormData()
+  form.set('gameId', gameId)
+  form.set('turnKey', crypto.randomUUID())
+  form.set('helped', String(helped))
+  if ('clip' in speech) {
+    form.set('clip', speech.clip, 'clip')
+    form.set('clipMs', String(Math.round(speech.clipMs)))
+  } else {
+    form.set('phraseId', speech.phraseId)
+  }
+
+  const send = async () => {
+    const response = await call('/api/turn', { method: 'POST', body: form })
+    return response.status >= 500 && response.status !== 503 ? ({ error: 'slow' } as const) : response.json()
+  }
+  try {
+    // The reply may be what got lost, so the second try carries the same key and cannot count twice.
+    return await send().catch(send)
+  } catch {
+    return { error: 'slow' }
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aunty's battery dies</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&amp;family=Anek+Devanagari:wght@400..800&amp;family=Anek+Kannada:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2B1540}a:hover{color:#2467E8}
+button{font:inherit}
+.b{transition:transform .08s,box-shadow .08s}
+.b:active{transform:translateY(5px);box-shadow:0 0 0 #0000!important}
+:focus-visible{outline:4px solid #2467E8;outline-offset:3px}
+.bl{transform-box:fill-box;transform-origin:center;animation:bl 4.6s infinite}
+.tk{transform-box:fill-box;transform-origin:50% 0;animation:tk .26s ease-in-out infinite alternate}
+.sw{transform-box:fill-box;transform-origin:50% 100%;animation:sw 3.4s ease-in-out infinite alternate}
+.wv{animation:wv .5s ease-in-out infinite alternate}
+.rn{animation:rn .7s linear infinite}
+.pop{animation:pop .38s cubic-bezier(.3,1.7,.5,1)}
+.drive{animation:drive 5s cubic-bezier(.3,.1,.3,1)}
+.print{animation:print 1.5s steps(14)}
+@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes tk{from{transform:scaleY(.45)}to{transform:scaleY(1.25)}}
+@keyframes sw{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+@keyframes wv{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes rn{from{transform:translateY(-40px)}to{transform:translateY(0)}}
+@keyframes pop{from{transform:scale(.86)}to{transform:scale(1)}}
+@keyframes drive{from{transform:translateX(-900px)}to{transform:translateX(0)}}
+@keyframes print{from{transform:translateY(-105%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; padding: 40px 22px 30px; font-family: 'Anek Latin','Anek Devanagari','Anek Kannada','Anek Bangla','Anek Tamil','Anek Telugu','Anek Malayalam','Anek Gujarati','Anek Gurmukhi','Anek Odia',system-ui,sans-serif; background: #2B1540; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between">
+<div style="position: relative; align-self: center; width: 220px; height: 356px; box-sizing: border-box; border-radius: 34px; background: #6A4590; padding: 12px; transform: rotate(-4deg)">
+<div style="position: relative; height: 100%; border-radius: 24px; overflow: hidden; background: #000000">
+<div style="position: absolute; inset: 0; background: #2467E8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; transform: scale({{sx}}, {{sy}}); opacity: {{op}}; transition: transform .28s ease-in, opacity .12s .24s"><svg viewBox="0 0 200 200" style="display: block; width: 160px; height: 160px" role="img" aria-label="Sunita aunty">
+<clipPath id="ac"><circle cx="100" cy="100" r="100"/></clipPath>
+<g clip-path="url(#ac)"><rect width="200" height="200" fill="#5B8DF2"/>
+<g class="sw">
+<circle cx="148" cy="60" r="28" fill="#2B1540"/>
+<path d="M126 40 Q150 22 172 46" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 13" fill="none"/>
+<path d="M18 200 C22 168 60 160 100 160 C140 160 178 168 182 200Z" fill="#1E9A58"/>
+<path d="M44 200 C58 172 92 162 132 162 L160 170 C120 172 90 184 78 200Z" fill="#FFC22E"/>
+<path d="M84 140 H116 V166 Q100 178 84 166Z" fill="#B06C40"/>
+<path d="M50 96 C48 50 74 32 100 32 C128 32 152 50 150 96 C150 132 128 158 100 158 C72 158 50 132 50 96Z" fill="#D08D5C"/>
+<path d="M130 44 C146 58 151 76 150 96 C150 132 128 158 100 158 C126 146 138 100 130 44Z" fill="#BB7848"/>
+<path d="M46 104 C38 50 66 22 102 22 C140 22 162 52 154 104 C148 74 128 56 100 50 C72 56 52 74 46 104Z" fill="#2B1540"/>
+<circle cx="100" cy="68" r="6" fill="#D9311F"/>
+<g class="bl"><circle cx="78" cy="98" r="6.5" fill="#2B1540"/><circle cx="122" cy="98" r="6.5" fill="#2B1540"/></g>
+<circle cx="78" cy="98" r="19" fill="#FFFFFF" fill-opacity=".22" stroke="#2B1540" stroke-width="4"/><circle cx="122" cy="98" r="19" fill="#FFFFFF" fill-opacity=".22" stroke="#2B1540" stroke-width="4"/><path d="M97 97 H103" stroke="#2B1540" stroke-width="4"/>
+<path d="M96 108 Q94 122 104 121" stroke="#9A5733" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M84 138 Q100 154 116 138 Q100 146 84 138Z" fill="#8E1B2B" class="tk"/>
+<circle cx="49" cy="124" r="7" fill="#FFC22E"/><circle cx="151" cy="124" r="7" fill="#FFC22E"/>
+</g></g></svg><p lang="hi" style="margin: 0; padding: 0 14px; text-align: center; font-size: 19px; line-height: 1.35; font-weight: 600">सुनो, सबसे ज़रूरी बात, कभी भी उनको ये मत...</p></div>
+<sc-if value="{{dead}}" hint-placeholder-val="{{false}}"><div class="pop" style="position: absolute; inset: 0; display: grid; place-items: center"><svg role="img" aria-label="Battery empty" width="96" height="52" viewBox="0 0 96 52"><rect x="3" y="3" width="78" height="46" rx="10" fill="none" stroke="#FFFFFF" stroke-width="6"/><rect x="85" y="16" width="8" height="20" rx="3" fill="#FFFFFF"/><rect x="12" y="12" width="9" height="28" rx="2" fill="#EF4130"/></svg></div></sc-if>
+</div></div>
+<div style="min-height: 116px"><h1 style="margin: 0; font-size: 36px; font-weight: 800; line-height: 1.05">{{title}}</h1><p style="margin: 8px 0 0; font-size: 18px; line-height: 1.4; color: #E3D8EE">{{sub}}</p></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 20px">
+<li style="display: flex; justify-content: space-between; gap: 12px"><b lang="kn" style="color: #FFC22E">ಊಟ ಆಯ್ತಾ?</b><span lang="hi">खाना खाया?</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px"><b lang="kn" style="color: #FFC22E">ಸ್ವಲ್ಪ ಕಮ್ಮಿ ಮಾಡಿ</b><span lang="hi">थोड़ा कम कीजिए</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px"><b lang="kn" style="color: #FFC22E">ಸರಿ, ಕೊಡಿ</b><span lang="hi">ठीक है, दीजिए</span></li>
+</ul>
+<div style="display: flex; gap: 12px"><button type="button" class="b" onClick="{{replay}}" style="display: flex; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 6px 22px; border: 0; border-radius: 18px; font-size: 20px; font-weight: 700; text-decoration: none; cursor: pointer; flex: 1; background: #4A2A6B; color: #FFFFFF; box-shadow: 0 5px 0 #000000">Replay</button><a class="b" href="PhoneReceipt.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; min-height: 60px; padding: 6px 22px; border: 0; border-radius: 18px; font-size: 20px; font-weight: 700; text-decoration: none; cursor: pointer; background: #FFC22E; color: #2B1540; box-shadow: 0 5px 0 #C98B00; flex: 2">Haggle alone</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { dead: false };
+  componentDidMount() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ dead: true });
+    else this.run();
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+  run() { clearTimeout(this.t); this.setState({ dead: false }); this.t = setTimeout(() => this.setState({ dead: true }), 3200); }
+  renderVals() {
+    const d = this.state.dead;
+    return { dead: d, sx: d ? 1.1 : 1, sy: d ? 0.01 : 1, op: d ? 0 : 1,
+      title: d ? "Aunty's battery died" : 'Aunty has 1% left',
+      sub: d ? 'Lakshmi akka is waiting, and nobody is whispering now. You have three phrases.' : 'She is about to tell you the most important thing.',
+      replay: () => this.run() };
+  }
+}
+</script>
+</body>
+</html>
