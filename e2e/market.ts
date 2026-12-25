@@ -17,6 +17,9 @@ const session = (guest: boolean) => ({
   user: { id: PLAYER, aud: 'authenticated', is_anonymous: guest },
 })
 
+/** The one challenge that exists. supabase.mjs gives the same one to our server. */
+export const CHALLENGE = { code: 'abcdefgh', stall: 'noon', lang: 'kn', ask: 90, paid: 45 }
+
 /** The one code that works, and the one email address that already has a khata. */
 export const CODE = '123456'
 export const OLD_FRIEND = 'old@example.com'
@@ -40,7 +43,7 @@ export async function openMarket(page: Page, says: Said[] = []) {
   const requests: { spoken: boolean; helped: boolean; phraseId?: string; turnKey?: string }[] = []
   const failures: { status: number; error: string }[] = []
 
-  await page.route('http://supabase.test/**', (route) => {
+  await page.route('http://localhost:3201/**', (route) => {
     const request = route.request()
     const path = new URL(request.url()).pathname.replace('/auth/v1', '')
     const reply = (status: number, json: object) =>
@@ -77,6 +80,11 @@ export async function openMarket(page: Page, says: Said[] = []) {
     }
     return route.fulfill({ json: { ...khata, guest: account.guest, name: account.name } })
   })
+  await page.route('**/api/challenge', (route) =>
+    day.morning || day.noon
+      ? route.fulfill({ json: CHALLENGE })
+      : route.fulfill({ status: 404, json: { error: 'nothing_saved' } }),
+  )
   await page.route('**/api/merge', async (route) => {
     const cookie = (await route.request().allHeaders()).cookie ?? ''
     account.merges.push(cookie.match(/(?:^|; )guest=([^;]+)/)?.[1] ?? '')
@@ -85,8 +93,10 @@ export async function openMarket(page: Page, says: Said[] = []) {
   })
   await page.route('**/api/game**', (route) => {
     if (route.request().method() === 'POST') {
-      const stall = STALLS[route.request().postDataJSON().stall as StallId]
-      state = startHaggle(stall, openingAsk(stall, stall.id === 'noon' ? day.morning?.paid : 0))
+      const { stall: id, code } = route.request().postDataJSON()
+      const stall = STALLS[id as StallId]
+      const paidBefore = stall.id === 'noon' ? day.morning?.paid : 0
+      state = startHaggle(stall, code === CHALLENGE.code ? CHALLENGE.ask : openingAsk(stall, paidBefore))
       helped = false
       return route.fulfill({ json: { gameId: GAME, state, line: state.ask > stall.ask ? 'gossip' : 'open' } })
     }
