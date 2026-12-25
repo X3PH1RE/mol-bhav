@@ -48,7 +48,8 @@ function Stickers({ khata }: { khata: OpenKhata }) {
 function Pages({ khata }: { khata: OpenKhata }) {
   const { learn } = khata.pair
   const run = streak(khata.days, khata.today)
-  const known = learnPack(learn).phrases
+  const pack = learnPack(learn)
+  const known = [...pack.phrases, ...pack.selling]
   const phrases = khata.phrases.flatMap(({ id, days }) => {
     const phrase = known.find((each) => each.id === id)
     return phrase ? [{ id, text: phrase.text, status: phraseStatus(days) }] : []

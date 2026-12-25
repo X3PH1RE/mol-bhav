@@ -19,6 +19,17 @@
   --edge: #3b7fae;
 }
 
+.screen[data-stall='afternoon'] {
+  --sky: #f79a6b;
+  --glow: #ffb98f;
+  --town: url('/art/stage-afternoon.svg');
+  --awning: url('/art/awning-green.svg');
+}
+
+.screen[data-stall='afternoon'] .leave {
+  --edge: #a8481f;
+}
+
 .screen[data-stall='evening'] {
   --sky: #3b1e54;
   --glow: #6a4585;
@@ -107,6 +118,11 @@
   width: calc(480 * var(--u));
   overflow: visible;
   transform: translateX(-50%);
+}
+
+/* The customer is drawn taller than the sellers, so she stands lower to keep clear of her speech bubble. */
+.screen[data-stall='afternoon'] .seller {
+  bottom: calc(70 * var(--u));
 }
 
 /* She stands on the player's side of the counter. */
@@ -526,6 +542,10 @@ p.quiet {
   .seller {
     bottom: calc(71 * var(--u));
     width: calc(240 * var(--u));
+  }
+
+  .screen[data-stall='afternoon'] .seller {
+    bottom: calc(18 * var(--u));
   }
 
   .counter {

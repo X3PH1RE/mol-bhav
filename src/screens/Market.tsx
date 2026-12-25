@@ -9,19 +9,8 @@ import { BagLink, KhataLink, MarketDay, StallAction, StallStatus } from './Marke
 const STOPS = [
   { id: 'morning', time: 'Morning', name: 'Tomatoes from Manju anna', about: 'Aunty whispers every line' },
   { id: 'noon', time: 'Noon', name: 'Bananas from Lakshmi akka', about: "Aunty's phone battery is low" },
-  {
-    id: 'afternoon',
-    time: 'Afternoon',
-    name: 'Mind the stall',
-    about: 'Customers haggle with you',
-    opens: 'Opens in the afternoon',
-  },
-  {
-    id: 'evening',
-    time: 'Closing time',
-    name: 'The last kilo',
-    about: 'A rival wants it too',
-  },
+  { id: 'afternoon', time: 'Afternoon', name: 'Mind the stall', about: 'A customer haggles with you' },
+  { id: 'evening', time: 'Closing time', name: 'The last kilo', about: 'A rival wants it too' },
 ] as const
 
 /** Our own artwork, exported from design/. */
@@ -50,10 +39,10 @@ export function Market({ pair }: { pair: Pair }) {
               <div className={styles.words}>
                 <p className={styles.time}>{stop.time}</p>
                 <h2>{stop.name}</h2>
-                {'opens' in stop ? <p>{stop.about}</p> : <StallStatus id={stop.id} about={stop.about} />}
+                <StallStatus id={stop.id} about={stop.about} />
               </div>
               <div className={styles.action}>
-                {'opens' in stop ? <p>{stop.opens}</p> : <StallAction id={stop.id} />}
+                <StallAction id={stop.id} />
               </div>
               <Drawing
                 svg={stalls[stop.id === 'evening' ? 'night' : stop.id]}

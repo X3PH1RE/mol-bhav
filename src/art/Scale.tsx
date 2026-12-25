@@ -67,7 +67,7 @@ const Bananas = ({ spotted }: { spotted?: boolean }) => (
 
 /** The price side sinks when the price is heavy, and the beam is level once it is fair. */
 export function Scale({ price, ask, fair, goods = 'tomatoes', spotted, className }: Props) {
-  const tilt = Math.max(-2, Math.min(STEEPEST, (9 * (price - fair)) / (ask - fair)))
+  const tilt = Math.max(-STEEPEST, Math.min(STEEPEST, (9 * (price - fair)) / (ask - fair)))
   const drop = Math.round(BEAM * Math.sin((tilt * Math.PI) / 180))
   return (
     <svg

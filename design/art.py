@@ -197,23 +197,23 @@ def stall_afternoon():
     g = shadow(14, 292, c='#8E7AA5')
     g += '<path d="M22 60H298V300H22Z" fill="#3E9C93"/><path d="M22 214H298V300H22Z" fill="#24706B"/><path d="M286 60H298V300H286Z" fill="#1B5753"/>'
     g += '<path d="M30 96l9 5l-4 9l-9-3ZM30 180l7 4l-3 8l-5-2Z" fill="#7CC4BB"/><path d="M27 232l8 5l-3 9M290 120l-6 7l5 6" stroke="#1B5753" stroke-width="2" fill="none"/>'
-    # rolling shutter: drum, ribs, rails, one bent slat, rust, hand-painted advert
-    g += '<path d="M46 76H242V298H46Z" fill="#5C4A73"/>'
-    for i in range(18):
-        y = 90 + i * 11.4
-        g += f'<path d="M52 {n(y)}H236V{n(y+10)}H52Z" fill="#B9A8CB"/><path d="M52 {n(y)}H236V{n(y+2.4)}H52Z" fill="#E3D8EE"/><path d="M52 {n(y+7.6)}H236V{n(y+10)}H52Z" fill="#8570A0"/>'
-    g += '<g opacity=".88"><path d="M72 128H216V212H72Z" fill="#FFC22E"/><path d="M77 133H211V207H77Z" fill="none" stroke="#D9311F" stroke-width="3"/></g>'
-    g += f'<text lang="kn" x="144" y="166" text-anchor="middle" font-size="27" font-weight="800" fill="#D9311F">ಬಿಸಿ ಚಹಾ</text>' + chai(120, 202, .95) + chai(144, 202, .95) + chai(168, 202, .95)
-    g += ''.join(f'<path d="M72 {n(98.6+i*11.4)}H216" stroke="#5C4A73" stroke-width="1.600" opacity=".55"/>' for i in range(3, 10))
-    g += '<path d="M60 262q5 10 2 22M224 104q4 9 1 18M206 270q3 8 0 14" stroke="#A35A2A" stroke-width="3" stroke-linecap="round" opacity=".55" fill="none"/>'
+    # the shutter is up and nobody is behind the counter, only a note on the back wall
+    g += '<path d="M46 76H242V298H46Z" fill="#4A2A12"/>' + ''.join(plank(46, 100 + i * 24, 196, 22, '#8F4E26', '#6B3515', '#A5623A', i) for i in range(5))
+    g += '<path d="M46 76H242V128Q144 146 46 128Z" fill="#2B1540" opacity=".45"/>'
+    for i in range(3):
+        y = 88 + i * 9
+        g += f'<path d="M50 {y}H238V{y+8}H50Z" fill="#B9A8CB"/><path d="M50 {y}H238V{y+2}H50Z" fill="#E3D8EE"/><path d="M50 {y+6}H238V{y+8}H50Z" fill="#8570A0"/>'
+    g += f'<path d="M112 126l64 -4l4 56l-64 4Z" fill="#FFF3CF"/><path d="M168 179l12-1l-1-13Z" fill="#D8B77A"/><circle cx="145" cy="129" r="4" fill="#D9311F"/><path d="M122 142l46-3M123 152l40-2.500M124 162l44-3M124 171l26-1.600" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>'
+    g += plank(52, 156, 48, 6) + ''.join(f'<path d="M{56+k*14} {156-h}h11v{h}h-11Z" fill="{c}"/><path d="M{56+k*14} {156-h*.6:.1f}h11v{h*.3:.1f}h-11Z" fill="#FFF3CF"/>' for k, (h, c) in enumerate([(22, '#D9311F'), (17, '#FFC22E'), (20, '#2467E8')]))
+    g += crate(52, 206, 88, 32, 'tom', 2, 13, 5) + chai(166, 238, 1.15) + crate(188, 210, 52, 28, 'lem', 2, 10, 3)
+    g += plank(40, 238, 208, 9, '#B5763B') + crate(48, 266, 94, 34, 'oni', 2, 14, 9) + crate(146, 266, 94, 34, 'tom', 2, 14, 13)
+    g += slate(110, 196, '₹60', -4, .95)
     g += '<path d="M42 72H246V90H42Z" fill="#8570A0"/><path d="M42 72H246V77H42Z" fill="#E3D8EE"/><path d="M42 85H246V90H42Z" fill="#5C4A73"/>'
-    g += f'<path d="M128 284h32v6h-32Z" fill="#5C4A73"/><path d="M138 284v-6a6 6 0 0 1 12 0v6" stroke="{INK}" stroke-width="3" fill="none"/><path d="M134 283h20v14h-20Z" fill="#E8A317"/><path d="M147 283h7v14h-7Z" fill="#B97A08"/><circle cx="143" cy="289" r="2" fill="{INK}"/>'
     # electricity meter and wires, peeling poster
     g += f'<path d="M254 60V112M262 60V112" stroke="{INK}" stroke-width="2"/><path d="M247 112h26v30h-26Z" fill="#E3D8EE"/><path d="M266 112h7v30h-7Z" fill="#B9A8CB"/><path d="M251 117h14v9h-14Z" fill="{INK}"/><circle cx="258" cy="134" r="3" fill="#D9311F"/>'
     g += f'<path d="M250 156l30 3l-2 40l-9-4l-20 2Z" fill="#FFF3CF"/><path d="M269 195l9 4l1-13Z" fill="#D8B77A"/><circle cx="264" cy="172" r="7" fill="#D9311F"/><path d="M255 186h18M256 190h12" stroke="{INK}" stroke-width="2"/>'
-    # stool with a sleeping cat, and tea left on the step
+    # stool with a sleeping cat
     g += '<path d="M252 266L247 300M282 266L287 300M250 284H285" stroke="#7E4A20" stroke-width="5" stroke-linecap="round"/>' + plank(244, 258, 48, 9, '#B5763B') + cat(270, 258, .56)
-    g += chai(226, 298, .9)
     return g + cloth(10, 26, 300, 36, '#1E9A58', '#12693B', 9, 6) + pole(4, 20, 312)
 
 

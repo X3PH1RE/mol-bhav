@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { TurnError } from '@/app/api/turn/turn'
-import { homePack, learnPack, soundGuide, spokenLine, type Line } from '@/content'
+import { homePack, learnPack, phrasesAt, soundGuide, spokenLine, type Line } from '@/content'
 import { coach, POCKETS } from '@/content/coach'
 import { openStall, resumeGame, sendTurn, type OpenGame, type Speech } from '@/data/api'
 import type { Pair } from '@/data/languages'
-import type { GameState, PlaceId } from '@/engine/types'
+import type { GameState, HaggleState, PlaceId } from '@/engine/types'
 import { play, stopAudio, unlockAudio } from '@/voice/player'
 import { startRecording, type Recording } from '@/voice/recorder'
 import { auntyClip, lineClip, phraseClip } from '@/voice/recordings'
@@ -29,6 +29,8 @@ const NOTICES: Record<TurnError | 'no_mic', string> = {
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
+const isHaggle = (state: GameState): state is HaggleState => state.stall === 'morning' || state.stall === 'noon'
+
 type View = { state: GameState; line: Line; reply?: string }
 
 /** Everything that happens at a stall: opening it, talking, and hearing the answer. */
@@ -44,9 +46,11 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
   const [notice, setNotice] = useState<string>()
   const [canSpeak, setCanSpeak] = useState(true)
   const [heard, setHeard] = useState<string>()
-  const [pocketOpen, setPocketOpen] = useState(false)
+  /** Nobody has taught the selling phrases yet, so Manju anna's note starts open. */
+  const startsOpen = stall === 'afternoon'
+  const [pocketOpen, setPocketOpen] = useState(startsOpen)
   /** Looking in the pocket counts as help until the next turn is over, even if it is closed again. */
-  const [peeked, setPeeked] = useState(false)
+  const [peeked, setPeeked] = useState(startsOpen)
 
   /** Aunty is only there at the first stall. */
   const coached = stall === 'morning'
@@ -67,7 +71,7 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
       await Promise.all([play(clip), wait(READING_MS)])
       if (!current()) return
 
-      if (next.state.stall === 'evening' || !coached) {
+      if (!isHaggle(next.state) || !coached) {
         setPhase('idle')
         setTalker(undefined)
         return
@@ -94,7 +98,7 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
         const address = new URLSearchParams({ ...(code && { c: code }), game: game.gameId })
         window.history.replaceState(null, '', `?${address}`)
         const line = game.line ?? 'open'
-        setAdvice(coached && game.state.stall !== 'evening' ? coach(game.state) : undefined)
+        setAdvice(coached && isHaggle(game.state) ? coach(game.state) : undefined)
         await talk({ state: game.state, line }, lineClip(learn, game.state, line))
       } catch {
         setPhase('closed')
@@ -119,9 +123,10 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
     [],
   )
 
-  async function send(speech: Speech) {
+  /** `spoken` is the phrase being spoken for the player, which the answer waits for. */
+  async function send(speech: Speech, spoken?: Promise<void>) {
     setPhase('thinking')
-    const result = await sendTurn(gameId.current, speech, coached || peeked)
+    const [result] = await Promise.all([sendTurn(gameId.current, speech, coached || peeked), spoken])
     if ('error' in result) {
       if (result.error === 'limit') setCanSpeak(false)
       setNotice(NOTICES[result.error])
@@ -176,7 +181,7 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
   function sayForMe(phraseId: string) {
     if (phase !== 'idle') return
     interrupt()
-    void send({ phraseId })
+    void send({ phraseId }, play(phraseClip(pair.learn, phraseId)))
   }
 
   function hearPhrase(phraseId: string) {
@@ -186,7 +191,7 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
   }
 
   const withMeaning = (id: string) => {
-    const phrase = learn.phrases.find((p) => p.id === id)!
+    const phrase = phrasesAt(learn, stall).find((p) => p.id === id)!
     return { id, text: phrase.text, sound: soundGuide(phrase, pair.home), meaning: home.meanings[id] }
   }
   const speech = view && {
@@ -217,6 +222,8 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
     retry: () => open(gameId.current || resumeId),
     playAgain: () => {
       interrupt()
+      setPocketOpen(startsOpen)
+      setPeeked(startsOpen)
       void open()
     },
   }
