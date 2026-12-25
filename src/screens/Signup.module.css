@@ -1,0 +1,116 @@
+.screen {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--blue);
+}
+
+.greeting {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 40px;
+}
+
+.greeting p {
+  max-width: 420px;
+  padding: 20px 26px 16px;
+  border-radius: 24px 24px 24px 4px;
+  background: #fff;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.face {
+  flex: none;
+  width: min(320px, 60%);
+}
+
+.sheet {
+  flex: 0 1 560px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  padding: 44px;
+  background: #fff;
+}
+
+.sheet h1 {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.04;
+}
+
+.sheet h1 + p {
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.earned {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--blue-pale);
+}
+
+.earned svg {
+  flex: none;
+  width: 92px;
+}
+
+.earned ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.later {
+  align-self: center;
+  padding: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+@media (max-width: 799px) {
+  .screen {
+    flex-direction: column;
+  }
+
+  .greeting {
+    flex-direction: row;
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .greeting p {
+    padding: 14px 16px 11px;
+    border-radius: 20px 20px 20px 4px;
+    font-size: 19px;
+  }
+
+  .face {
+    width: min(132px, 30vw, 20dvh);
+  }
+
+  .sheet {
+    flex: none;
+    gap: 18px;
+    min-height: 60dvh;
+    padding: 28px 20px max(12px, env(safe-area-inset-bottom));
+    border-radius: 28px 28px 0 0;
+  }
+
+  .sheet h1 {
+    font-size: 34px;
+  }
+}

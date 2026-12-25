@@ -180,8 +180,23 @@
 
 /* On a phone the day runs from top to bottom. */
 @media (max-width: 899px) {
+  /* The name and languages on one line, the player's own things on the next. */
   .header {
-    padding: 14px 18px 10px;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    padding: 10px 18px 6px;
+  }
+
+  .header nav {
+    display: contents;
+  }
+
+  .header a {
+    order: 1;
+  }
+
+  .header .languages {
+    order: 0;
   }
 
   .header h1 {

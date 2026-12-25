@@ -1,0 +1,64 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form label {
+  margin: 8px 0 -4px;
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.row input {
+  flex: 1;
+  min-width: 0;
+  height: 60px;
+  padding: 4px 16px 0;
+  border: 2px solid #8570a0;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+}
+
+.row input::placeholder {
+  color: var(--ink-soft);
+}
+
+.row button {
+  flex: none;
+  padding: 6px 18px;
+}
+
+.link {
+  align-self: flex-start;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.problem {
+  color: var(--tomato-deep);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.promise {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.4;
+}

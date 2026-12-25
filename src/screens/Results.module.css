@@ -27,8 +27,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 30px;
-  padding: 44px;
+  gap: 22px;
+  padding: 32px 44px;
 }
 
 .panel h1 {
@@ -91,6 +91,32 @@
 .actions {
   display: flex;
   flex-direction: column;
+  gap: 15px;
+}
+
+.phoneOnly {
+  display: none;
+}
+
+/* The stub at the bottom of the bill. */
+.save {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 20px;
+  border-top: 3px dashed var(--lilac);
+}
+
+.save h2 {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.save h2 + p {
+  margin-bottom: 6px;
+  font-size: 17px;
+  line-height: 1.4;
 }
 
 @media (max-width: 899px) {
@@ -130,5 +156,13 @@
 
   .purchase p {
     font-size: 17px;
+  }
+
+  .phoneOnly {
+    display: flex;
+  }
+
+  .save {
+    display: none;
   }
 }
