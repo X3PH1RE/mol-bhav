@@ -3,10 +3,70 @@ import styles from './Scale.module.css'
 const STEEPEST = 11
 const BEAM = 126
 
-type Props = { price: number; ask: number; fair: number; className?: string }
+type Props = {
+  price: number
+  ask: number
+  fair: number
+  goods?: 'tomatoes' | 'bananas'
+  /** Ripe spots, which appear once Lakshmi akka admits the bananas will not last. */
+  spotted?: boolean
+  className?: string
+}
+
+const Tomatoes = () => (
+  <>
+    <g transform="translate(34 106) rotate(-12) scale(0.9)">
+      <path d="M0-15C8-20 21-15 20 2C19 15 9 19 0 18C-9 19-19 15-20 2C-21-15-8-20 0-15Z" fill="#DE3423" />
+      <path d="M13-15C19-12 21-5 20 2C19 15 9 19 0 18C-6 18.500-11 17-14 14C2 16 16 6 13-15Z" fill="#A81F12" />
+      <path d="M-14-3C-14-8-11-11-7-12" stroke="#FF9A85" strokeWidth="3.500" strokeLinecap="round" fill="none" />
+      <path d="M0-12L-10-15L-4-9L-8-2L0-7L6-1L4-9L12-13L3-13L2-20L-1-20Z" fill="#1B7F48" />
+    </g>
+    <g transform="translate(74 106) rotate(16) scale(0.9)">
+      <path d="M0-15C8-20 21-15 20 2C19 15 9 19 0 18C-9 19-19 15-20 2C-21-15-8-20 0-15Z" fill="#D02C1C" />
+      <path d="M13-15C19-12 21-5 20 2C19 15 9 19 0 18C-6 18.500-11 17-14 14C2 16 16 6 13-15Z" fill="#A81F12" />
+      <path d="M-14-3C-14-8-11-11-7-12" stroke="#FF9A85" strokeWidth="3.500" strokeLinecap="round" fill="none" />
+      <path d="M0-12L-10-15L-4-9L-8-2L0-7L6-1L4-9L12-13L3-13L2-20L-1-20Z" fill="#1B7F48" />
+    </g>
+    <g transform="translate(54 88) rotate(4) scale(0.9)">
+      <path d="M0-15C8-20 21-15 20 2C19 15 9 19 0 18C-9 19-19 15-20 2C-21-15-8-20 0-15Z" fill="#E8422F" />
+      <path d="M13-15C19-12 21-5 20 2C19 15 9 19 0 18C-6 18.500-11 17-14 14C2 16 16 6 13-15Z" fill="#A81F12" />
+      <path d="M-14-3C-14-8-11-11-7-12" stroke="#FF9A85" strokeWidth="3.500" strokeLinecap="round" fill="none" />
+      <path d="M0-12L-10-15L-4-9L-8-2L0-7L6-1L4-9L12-13L3-13L2-20L-1-20Z" fill="#1B7F48" />
+    </g>
+  </>
+)
+
+const Bananas = ({ spotted }: { spotted?: boolean }) => (
+  <g strokeLinejoin="round">
+    {[
+      { at: 'translate(0 0)', fill: '#ffcb2e' },
+      { at: 'translate(2 -14) rotate(-5 54 110)', fill: '#ffd95e' },
+      { at: 'translate(5 -28) rotate(-10 54 110)', fill: '#ffcb2e' },
+    ].map(({ at, fill }) => (
+      <g key={at} transform={at}>
+        <path
+          d="M12 97C20 122 58 136 89 111L93 101L85 100C64 113 38 108 23 91L16 90Z"
+          fill={fill}
+          stroke="#db9a0b"
+          strokeWidth="1.500"
+        />
+        <path d="M14 100C24 122 60 133 89 110C64 122 34 119 14 100Z" fill="#db9a0b" />
+        <path d="M84 100L87 91L94 93L93 102Z" fill="#7c952a" />
+        <path d="M12 97L16 90L20 92L16 100Z" fill="#5c3413" />
+        {spotted && (
+          <g className="pop" fill="#7a4418">
+            <ellipse cx="36" cy="109" rx="4" ry="2.500" />
+            <ellipse cx="52" cy="113" rx="5" ry="2.500" />
+            <ellipse cx="68" cy="110" rx="3" ry="2" />
+          </g>
+        )}
+      </g>
+    ))}
+  </g>
+)
 
 /** The price side sinks when the price is heavy, and the beam is level once it is fair. */
-export function Scale({ price, ask, fair, className }: Props) {
+export function Scale({ price, ask, fair, goods = 'tomatoes', spotted, className }: Props) {
   const tilt = Math.max(-2, Math.min(STEEPEST, (9 * (price - fair)) / (ask - fair)))
   const drop = Math.round(BEAM * Math.sin((tilt * Math.PI) / 180))
   return (
@@ -34,24 +94,7 @@ export function Scale({ price, ask, fair, className }: Props) {
           fill="none"
         />
         <circle cx="54" cy="46" r="5" fill="none" stroke="#7A4E05" strokeWidth="3" />
-        <g transform="translate(34 106) rotate(-12) scale(0.9)">
-          <path d="M0-15C8-20 21-15 20 2C19 15 9 19 0 18C-9 19-19 15-20 2C-21-15-8-20 0-15Z" fill="#DE3423" />
-          <path d="M13-15C19-12 21-5 20 2C19 15 9 19 0 18C-6 18.500-11 17-14 14C2 16 16 6 13-15Z" fill="#A81F12" />
-          <path d="M-14-3C-14-8-11-11-7-12" stroke="#FF9A85" strokeWidth="3.500" strokeLinecap="round" fill="none" />
-          <path d="M0-12L-10-15L-4-9L-8-2L0-7L6-1L4-9L12-13L3-13L2-20L-1-20Z" fill="#1B7F48" />
-        </g>
-        <g transform="translate(74 106) rotate(16) scale(0.9)">
-          <path d="M0-15C8-20 21-15 20 2C19 15 9 19 0 18C-9 19-19 15-20 2C-21-15-8-20 0-15Z" fill="#D02C1C" />
-          <path d="M13-15C19-12 21-5 20 2C19 15 9 19 0 18C-6 18.500-11 17-14 14C2 16 16 6 13-15Z" fill="#A81F12" />
-          <path d="M-14-3C-14-8-11-11-7-12" stroke="#FF9A85" strokeWidth="3.500" strokeLinecap="round" fill="none" />
-          <path d="M0-12L-10-15L-4-9L-8-2L0-7L6-1L4-9L12-13L3-13L2-20L-1-20Z" fill="#1B7F48" />
-        </g>
-        <g transform="translate(54 88) rotate(4) scale(0.9)">
-          <path d="M0-15C8-20 21-15 20 2C19 15 9 19 0 18C-9 19-19 15-20 2C-21-15-8-20 0-15Z" fill="#E8422F" />
-          <path d="M13-15C19-12 21-5 20 2C19 15 9 19 0 18C-6 18.500-11 17-14 14C2 16 16 6 13-15Z" fill="#A81F12" />
-          <path d="M-14-3C-14-8-11-11-7-12" stroke="#FF9A85" strokeWidth="3.500" strokeLinecap="round" fill="none" />
-          <path d="M0-12L-10-15L-4-9L-8-2L0-7L6-1L4-9L12-13L3-13L2-20L-1-20Z" fill="#1B7F48" />
-        </g>
+        {goods === 'tomatoes' ? <Tomatoes /> : <Bananas spotted={spotted} />}
         <path d="M4 126H104Q98 156 54 156Q10 156 4 126Z" fill="#E8A317" />
         <path d="M70 126H104Q98 156 54 156Q82 148 70 126Z" fill="#A86C05" />
         <path d="M14 134Q20 148 40 152" stroke="#FFE08A" strokeWidth="3" strokeLinecap="round" fill="none" />
