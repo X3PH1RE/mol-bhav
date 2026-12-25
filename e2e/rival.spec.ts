@@ -54,12 +54,17 @@ test('the rival answers every offer, and takes the kilo after four turns', async
 test('the pocket has what a regular would say', async ({ page }) => {
   const { requests } = await openMarket(page)
   await page.goto('/stall/evening')
-  for (const phrase of [/ನಾನು ದಿನಾ/, /ಊಟ ಆಯ್ತಾ/, /ಸರಿ, ಕೊಡಿ/]) {
-    if (requests.length === 0 || !(await page.getByRole('button', { name: phrase }).isVisible())) {
-      await page.getByRole('button', { name: 'Stuck? Look in your pocket' }).click()
-    }
+  const turns = [
+    { bid: 45, phrase: /ನಾನು ದಿನಾ/ },
+    { bid: 50, phrase: /ಊಟ ಆಯ್ತಾ/ },
+    { bid: 55, phrase: /ಸರಿ, ಕೊಡಿ/ },
+  ]
+  for (const turn of turns) {
+    // The pocket closes when the answer to the last turn arrives.
+    await expect(bid(page, turn.bid)).toBeVisible()
+    await page.getByRole('button', { name: 'Stuck? Look in your pocket' }).click()
     await expect(page.getByRole('button', { name: 'Tap and say it' })).toBeInViewport({ ratio: 1 })
-    await page.getByRole('button', { name: phrase }).click()
+    await page.getByRole('button', { name: turn.phrase }).click()
   }
   await expect(page.getByText('You paid ₹55')).toBeVisible()
   expect(requests.map((r) => r.phraseId)).toEqual(['regular', 'ate', 'ok_give'])
