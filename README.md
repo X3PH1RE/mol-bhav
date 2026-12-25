@@ -2,7 +2,7 @@
 
 Learn a new Indian language by haggling for vegetables, out loud.
 
-An aunty on the phone whispers what to say in a language you know. You say it to the seller in the language you are learning, and the price moves with how well you do. Then her battery dies, and you haggle alone.
+An aunty on the phone whispers what to say in a language you know. You say it to the seller in the language you are learning, and the price moves with how well you do. Then her battery dies, and you haggle alone. In the afternoon you change sides and mind the stall, defending your price against a customer. At closing time she is back, bidding against you for the last kilo.
 
 Built for the Sarvam year-end hackathon, 25 to 30 December 2026. Work in progress.
 
