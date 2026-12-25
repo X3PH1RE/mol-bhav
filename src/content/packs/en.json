@@ -125,11 +125,11 @@
     }
   },
   "lastKilo": {
-    "open": "This is the last kilo! This lady is giving {price}",
+    "open": "The last kilo! She's giving {price}",
     "rival_bids": "I'll give {price}!",
     "warmed": "You come every day, you're one of us!",
     "yours": "All right, it's yours!",
-    "theirs": "Sorry, I gave it to her. Come tomorrow!"
+    "theirs": "Sorry, she got it!"
   },
   "aunty": {
     "ask_food": "Don't talk about money yet. First ask if he has eaten.",

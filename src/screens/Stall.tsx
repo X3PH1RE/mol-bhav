@@ -182,7 +182,7 @@ export function Stall({ stall, pair, resumeId, challenge }: Props) {
           <div className={styles.alone}>
             <Tomato className={styles.dead} />
             <h2>Someone else wants it</h2>
-            <p>{over ? 'There was only one kilo.' : `She bids after you. ${count(turnsLeft(rival))} left.`}</p>
+            <p>{over ? 'There was only one kilo.' : `Outbid her, or win him over. ${count(turnsLeft(rival))} left.`}</p>
           </div>
         ) : solo ? (
           <div className={styles.alone}>
