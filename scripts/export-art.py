@@ -25,6 +25,8 @@ for i, name in enumerate(['morning', 'noon', 'afternoon', 'night']):
     picture(f'sky-{name}-plain', build.sky(i, '', False))
 picture('road', art.road(''))
 picture('charm', art.hanging(''))
+# One repeat of the awning's stripes, tiled across the top of the stall.
+picture('awning', art.scene_awning(84).replace('width="100%"', 'width="80"').replace('<svg ', '<svg width="80" height="92" viewBox="0 0 80 92" ', 1))
 # Images cannot use the web fonts, so the price slates fall back to a system font.
 picture('counter', art.counter_front('').replace('<svg ', '<svg font-family="system-ui, sans-serif" ', 1))
 
