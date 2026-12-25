@@ -30,3 +30,6 @@ export const sellerLine = (pack: LearnPack | HomePack, stall: StallId, line: Lin
 
 export const soundGuide = (phrase: Phrase, from: Lang, to: Lang) =>
   phrase.sound?.[to] ?? pronounce(phrase.text, from, to)
+
+export const hasLessons = (lang: unknown): lang is Lang => typeof lang === 'string' && Object.hasOwn(LEARN, lang)
+export const hasTranslations = (lang: unknown): lang is Lang => typeof lang === 'string' && Object.hasOwn(HOME, lang)
