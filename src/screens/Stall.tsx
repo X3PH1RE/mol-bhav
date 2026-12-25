@@ -136,7 +136,7 @@ export function Stall({ pair, resumeId }: { pair: Pair; resumeId?: string }) {
                 Again
               </button>
               <Link href="/market" className="button red">
-                Back to the market
+                To the market
               </Link>
             </div>
           </div>
