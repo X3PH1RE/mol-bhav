@@ -78,9 +78,9 @@ const VOICES: Record<Lang, Cast> = {
 }
 
 export const sellerVoice = (lang: Lang, role: StallId | 'phrases') => VOICES[lang][role]
-/** Manju sells at closing time too. The rival borrows the voice that teaches phrases. */
+/** Manju sells at closing time too. The afternoon's customer is his rival bidder, and has the voice that teaches phrases. */
 export function clipVoice(lang: Lang, clip: string) {
-  if (clip.includes('/rival_bids')) return sellerVoice(lang, 'phrases')
+  if (clip.includes('/rival_bids') || clip.includes('/afternoon/')) return sellerVoice(lang, 'phrases')
   return sellerVoice(lang, clip.includes('/noon/') ? 'noon' : 'morning')
 }
 export const auntyVoice = (lang: Lang) => VOICES[lang].aunty

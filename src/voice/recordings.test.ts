@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { homePack, learnPack } from '@/content'
 import { applyMove, startHaggle } from '@/engine/haggle'
 import { startRival } from '@/engine/rival'
+import { startSell } from '@/engine/sell'
 import { STALLS } from '@/engine/stalls'
 import { LANGS } from './lang'
 import { auntyClip, phraseClip, lineClip, sellerClip, sellerRecordings } from './recordings'
@@ -55,6 +56,19 @@ describe('seller recordings', () => {
     expect(clip).toBe('/audio/kn/morning/again.mp3')
     expect(recordings).toHaveProperty([clip])
     expect(lineClip(kn, startRival(), 'nudge')).toBe('/audio/kn/morning/nudge.mp3')
+  })
+  test('cover the customer in the afternoon, who comes back as the rival', () => {
+    expect(recordings['/audio/kn/afternoon/open-30.mp3']).toContain('ಮೂವತ್ತು')
+    for (const offer of [35, 40, 45, 50, 55]) {
+      expect(recordings).toHaveProperty([`/audio/kn/afternoon/raise-${offer}.mp3`])
+    }
+    for (const line of ['secret', 'sold', 'leave', 'again', 'nudge']) {
+      expect(lineClip(kn, startSell(), line as 'secret')).toBe(`/audio/kn/afternoon/${line}.mp3`)
+      expect(recordings).toHaveProperty([`/audio/kn/afternoon/${line}.mp3`])
+    }
+    expect(clipVoice('kn', '/audio/kn/afternoon/open-30.mp3')).toBe(
+      clipVoice('kn', '/audio/kn/evening/rival_bids-50.mp3'),
+    )
   })
   test('never read out a digit or an unfilled price', () => {
     for (const [clip, text] of Object.entries(recordings)) expect(text, clip).not.toMatch(/[\d{}]/)

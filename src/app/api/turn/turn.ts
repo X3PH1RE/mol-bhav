@@ -1,8 +1,8 @@
-import { learnPack } from '@/content'
+import { learnPack, phrasesAt } from '@/content'
 import type { LearnPack } from '@/content/types'
 import type { GameStore, TurnResult } from '@/data/games'
 import { play } from '@/engine/game'
-import type { GameState, StallId } from '@/engine/types'
+import type { GameState, PlaceId, StallId } from '@/engine/types'
 import { judge } from '@/voice/judge'
 import type { Sarvam } from '@/voice/sarvam'
 import { sellerVoice } from '@/voice/voices'
@@ -39,7 +39,8 @@ function within<T>(ms: number, work: Promise<T>): Promise<T> {
   return Promise.race([work, late]).finally(() => clearTimeout(timer))
 }
 
-const keyterms = (pack: LearnPack) => [...pack.phrases.map((p) => p.text), ...Object.values(pack.numbers)].slice(0, 50)
+const keyterms = (pack: LearnPack, place: PlaceId) =>
+  [...phrasesAt(pack, place).map((p) => p.text), ...Object.values(pack.numbers)].slice(0, 50)
 
 async function speakReply(sarvam: Deps['sarvam'], text: string, pack: LearnPack, stall: StallId) {
   try {
@@ -77,7 +78,7 @@ export async function playTurn({ store, sarvam }: Deps, user: string, input: Tur
   let verdict: Awaited<ReturnType<typeof judge>>
   if (clip) {
     const listen = async (before: GameState) => {
-      const words = await sarvam.transcribe(clip, pack.lang, keyterms(pack))
+      const words = await sarvam.transcribe(clip, pack.lang, keyterms(pack, before.stall))
       return { words, verdict: words.trim() ? await judge(words, pack, before, sarvam.askJson) : null }
     }
     try {
@@ -92,7 +93,7 @@ export async function playTurn({ store, sarvam }: Deps, user: string, input: Tur
       return giveUp(503, 'slow')
     }
   } else {
-    const phrase = pack.phrases.find((p) => p.id === input.phraseId)
+    const phrase = phrasesAt(pack, state.stall).find((p) => p.id === input.phraseId)
     if (!phrase) return giveUp(400, 'bad_request')
     heard = phrase.text
     verdict = { move: { kind: phrase.kind, amount: phrase.amount }, phraseId: phrase.id, wrongLanguage: false }
@@ -109,7 +110,8 @@ export async function playTurn({ store, sarvam }: Deps, user: string, input: Tur
   // Tapping a phrase instead of saying it always counts as help.
   if (!(await store.finishTurn(gameId, turnKey, result, input.helped || !clip))) return refuse(503, 'slow')
 
-  if (result.line !== 'small_talk' || !verdict.reply || state.stall === 'evening') return { status: 200, body: result }
+  const chatty = state.stall === 'morning' || state.stall === 'noon'
+  if (result.line !== 'small_talk' || !verdict.reply || !chatty) return { status: 200, body: result }
   const reply = await speakReply(sarvam, verdict.reply, pack, state.stall)
   return { status: 200, body: reply ? { ...result, reply } : result }
 }

@@ -3,6 +3,7 @@ import type { GameStore } from '@/data/games'
 import { openingAsk } from '@/engine/gossip'
 import { startHaggle } from '@/engine/haggle'
 import { startRival } from '@/engine/rival'
+import { startSell } from '@/engine/sell'
 import { STALLS } from '@/engine/stalls'
 import type { GameState, PlaceId } from '@/engine/types'
 import type { Lang } from '@/voice/lang'
@@ -13,8 +14,8 @@ type NewGame = { stall: PlaceId; home: Lang; learn: Lang }
 export async function openGame(store: GameStore, user: string, wanted: NewGame, challenge: Challenge | null = null) {
   // A friend's challenge is the same stall, in the same language, from the same price.
   const game = challenge ? { stall: challenge.stall, home: wanted.home, learn: challenge.lang } : wanted
-  if (game.stall === 'evening') {
-    const state: GameState = startRival()
+  if (game.stall === 'afternoon' || game.stall === 'evening') {
+    const state: GameState = game.stall === 'afternoon' ? startSell() : startRival()
     const { id } = await store.create(user, { ...game, state })
     return { gameId: id, state, line: 'open' as const }
   }

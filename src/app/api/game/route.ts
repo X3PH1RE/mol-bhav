@@ -14,7 +14,8 @@ export async function POST(request: NextRequest) {
   if (!player) return refuse(401, 'signed_out')
 
   const { stall, home, learn, code } = (await request.json().catch(() => null)) ?? {}
-  const known = typeof stall === 'string' && (stall === 'evening' || Object.hasOwn(STALLS, stall))
+  const known =
+    typeof stall === 'string' && (stall === 'afternoon' || stall === 'evening' || Object.hasOwn(STALLS, stall))
   if (!known || !isLang(home) || !isLang(learn) || home === learn) return refuse(400, 'bad_request')
   const challenge = isCode(code) ? await games().readChallenge(code) : null
   if (challenge?.lang === home) return refuse(400, 'bad_request')

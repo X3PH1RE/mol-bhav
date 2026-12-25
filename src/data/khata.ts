@@ -1,5 +1,6 @@
+import { profit } from '@/engine/sell'
 import { usualPrice } from '@/engine/stalls'
-import type { PlaceId } from '@/engine/types'
+import type { BuyPlace, PlaceId } from '@/engine/types'
 import type { StickerId } from './progress'
 
 type PhraseDay = { day: string; helped: boolean }
@@ -11,8 +12,8 @@ export type Khata = {
   days: string[]
   /** The last deal of each day at each stall. */
   deals: { day: string; stall: PlaceId; paid: number }[]
-  /** The lowest prices ever paid. `solo` is the noon stall without help. */
-  best: { morning: number | null; solo: number | null }
+  /** The lowest prices ever paid, and the highest ever sold for. `solo` is the noon stall without help. */
+  best: { morning: number | null; solo: number | null; afternoon: number | null }
   phrases: { id: string; days: PhraseDay[] }[]
   stickers: StickerId[]
 }
@@ -46,16 +47,19 @@ export function week(days: string[], today: string) {
   })
 }
 
-const below = (stall: PlaceId, paid: number | null) => (paid === null ? 0 : Math.max(0, usualPrice(stall) - paid))
+const below = (stall: BuyPlace, paid: number | null) => (paid === null ? 0 : Math.max(0, usualPrice(stall) - paid))
 
 /** Rupees saved in all, and the amount written on each sticker that has one. */
 export function totals({ deals, best }: Khata): { saved: number } & Record<Exclude<StickerId, 'rival'>, number> {
   const perDay = new Map<string, number>()
-  for (const { day, stall, paid } of deals) perDay.set(day, (perDay.get(day) ?? 0) + below(stall, paid))
+  for (const { day, stall, paid } of deals) {
+    if (stall !== 'afternoon') perDay.set(day, (perDay.get(day) ?? 0) + below(stall, paid))
+  }
   const amounts = [...perDay.values()]
   return {
     saved: amounts.reduce((sum, amount) => sum + amount, 0),
     first_bargain: Math.max(below('morning', best.morning), ...amounts),
     solo: below('noon', best.solo),
+    stall: Math.max(0, profit(best.afternoon ?? 0)),
   }
 }
