@@ -20,6 +20,12 @@ Open http://localhost:3000.
 
 **Supabase:** run the files in `supabase/migrations` in order in the SQL editor, then turn on anonymous sign-ins and manual identity linking in the Authentication settings.
 
+**Signing in**, in the same Supabase settings:
+
+- **Addresses:** add `http://localhost:3000/auth/callback`, and the same path on the live site, to the redirect URLs.
+- **Google:** create an OAuth client in the Google Cloud console with the callback address Supabase shows you, then turn on the Google provider with its id and secret.
+- **Email codes:** put `{{ .Token }}` in both the "Change email address" and "Magic link" templates. Supabase's built-in email only reaches members of your own team, so add an SMTP service for anyone else.
+
 **Sarvam:** `npm run speed` times a real turn, for about 3 credits. `npm run record` records the voices, for about 6.
 
 ## Checks
