@@ -51,11 +51,16 @@ test('sharing the same deal again gives the same link', async () => {
 
 test.each([
   ['nothing bought', async () => {}],
-  ['the full price paid', () => deal('morning', 80, 80)],
+  ['the full price paid', () => deal('noon', 80, 80)],
   ['a deal from another day', () => deal('morning', 80, 55, 2)],
 ])('there is nothing to share with %s', async (_, buy) => {
   await buy()
   expect(await shareBest(store, user, 'kn')).toBeNull()
+})
+
+test('the database refuses to share a deal from another day', async () => {
+  await deal('noon', 80, 45, 2)
+  expect(await store.createChallenge(user, 'kn', 'noon', 'abcdefgh')).toBeNull()
 })
 
 test('a friend starts from the same opening price', async () => {
@@ -79,6 +84,6 @@ test('the link stops working when the player deletes their khata', async () => {
   expect(await store.readChallenge(code)).toBeNull()
 })
 
-test.each(['', 'short', 'abcdefg1', 'ABCDEFGH', "abcdefg'", undefined])('%s is not a code', (code) => {
+test.each(['', 'abcdefg', 'abcdefghj', 'abcdefg1', 'ABCDEFGH', "abcdefg'", undefined])('%s is not a code', (code) => {
   expect(isCode(code)).toBe(false)
 })
