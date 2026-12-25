@@ -14,7 +14,7 @@ def write(path, text):
 
 
 def picture(name, svg):
-    """A drawing with no words in it, used as a background image."""
+    """A drawing used as a background image."""
     svg = re.sub(r' (style|aria-hidden)="[^"]*"', '', svg, count=2)
     write(os.path.join(ROOT, 'public', 'art', f'{name}.svg'), svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1) + '\n')
 
@@ -25,12 +25,13 @@ for i, name in enumerate(['morning', 'noon', 'afternoon', 'night']):
     picture(f'sky-{name}-plain', build.sky(i, '', False))
 picture('road', art.road(''))
 picture('charm', art.hanging(''))
+# Images cannot use the web fonts, so the price slates fall back to a system font.
+picture('counter', art.counter_front('').replace('<svg ', '<svg font-family="system-ui, sans-serif" ', 1))
 
-# These have words or prices on them, so they stay in the page, where the web fonts reach them.
+# These have signs on them, so they stay in the page, where the web fonts reach them.
 inner = lambda svg: re.sub(r'^<svg[^>]*>|</svg>$', '', svg.strip())
 for name, svg in {
     'stalls': {'morning': build.STALLS[0], 'noon': build.STALLS[1], 'afternoon': build.STALLS[2], 'night': build.STALLS[3]},
-    'counter': {'counter': inner(art.counter_front(''))},
     'auto': {'auto': inner(art.auto(''))},
 }.items():
     write(os.path.join(ROOT, 'src', 'art', f'{name}.json'), json.dumps(svg, ensure_ascii=False, indent=0) + '\n')
