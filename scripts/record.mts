@@ -1,6 +1,7 @@
 /**
  * Records every line that is the same in every game, so playing them is instant and free.
  * Needs SARVAM_API_KEY in .env.local. Only records what is new or changed.
+ * Records every language, or only some: --lang=kn,hi
  * Add --dry to see the count and cost without recording.
  * Add --pro once Bulbul v4 Pro is enabled, to record aunty again with her whisper.
  */
@@ -10,7 +11,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { SarvamAIError } from 'sarvamai'
 import { homePack, learnPack } from '../src/content'
-import type { Lang } from '../src/voice/lang'
+import { isLang, LANGS, type Lang } from '../src/voice/lang'
 import { auntyClip, phraseClip, sellerRecordings } from '../src/voice/recordings'
 import { createSarvam, type TtsModel } from '../src/voice/sarvam'
 import { auntyVoice, sellerVoice } from '../src/voice/voices'
@@ -22,29 +23,34 @@ const MANIFEST = 'public/audio/manifest.json'
 /** Rupees per 1,000 characters. The Pro price is not published here, so the estimate is for Flash. */
 const FLASH_PRICE = 2
 
-const kn = learnPack('kn')
-const hi = homePack('hi')
-const jobs: Job[] = [
-  ...Object.entries(sellerRecordings(kn)).map(([clip, text]) => ({
-    clip,
-    text,
-    lang: kn.lang,
-    voice: sellerVoice('kn', clip.includes('/morning/') ? 'morning' : 'noon'),
-  })),
-  ...kn.phrases.map((p) => ({
-    clip: phraseClip('kn', p.id),
-    text: p.text,
-    lang: kn.lang,
-    voice: sellerVoice('kn', 'phrases'),
-  })),
-  ...Object.entries(hi.aunty).map(([line, text]) => ({
-    clip: auntyClip('hi', line),
-    text,
-    lang: hi.lang,
-    voice: auntyVoice('hi'),
-    whisper: true,
-  })),
-]
+const only = process.argv.find((arg) => arg.startsWith('--lang='))?.slice('--lang='.length)
+const langs = only?.split(',') ?? LANGS
+if (!langs.every(isLang)) throw new Error(`--lang takes any of ${LANGS.join(', ')}`)
+
+const jobs = langs.flatMap((lang): Job[] => {
+  const pack = learnPack(lang)
+  return [
+    ...Object.entries(sellerRecordings(pack)).map(([clip, text]) => ({
+      clip,
+      text,
+      lang,
+      voice: sellerVoice(lang, clip.includes('/morning/') ? 'morning' : 'noon'),
+    })),
+    ...pack.phrases.map((p) => ({
+      clip: phraseClip(lang, p.id),
+      text: p.text,
+      lang,
+      voice: sellerVoice(lang, 'phrases'),
+    })),
+    ...Object.entries(homePack(lang).aunty).map(([line, text]) => ({
+      clip: auntyClip(lang, line),
+      text,
+      lang,
+      voice: auntyVoice(lang),
+      whisper: true,
+    })),
+  ]
+})
 
 const fingerprint = (job: Job) =>
   createHash('sha256')

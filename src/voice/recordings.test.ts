@@ -2,7 +2,9 @@ import { describe, expect, test } from 'vitest'
 import { homePack, learnPack } from '@/content'
 import { applyMove, startHaggle } from '@/engine/haggle'
 import { STALLS } from '@/engine/stalls'
+import { LANGS } from './lang'
 import { auntyClip, phraseClip, sellerClip, sellerRecordings } from './recordings'
+import { auntyVoice, sellerVoice } from './voices'
 
 const kn = learnPack('kn')
 
@@ -43,4 +45,15 @@ describe('seller recordings', () => {
     const characters = Object.values(recordings).join('').length + Object.values(homePack('hi').aunty).join('').length
     expect(characters).toBeLessThan(5000)
   })
+})
+
+test.each(LANGS)('%s is spoken by voices made for it, with a different one for each seller', (lang) => {
+  const [manju, ...others] = [
+    ...(['morning', 'noon', 'phrases'] as const).map((role) => sellerVoice(lang, role)),
+    auntyVoice(lang),
+  ]
+  expect(others).not.toContain(manju)
+  // Bulbul names its Odia voices with the standard code.
+  const voice = new RegExp(`^[a-z]+_${lang === 'od' ? 'or' : lang}_[a-z]+$`)
+  for (const each of [manju, ...others]) expect(each).toMatch(voice)
 })
