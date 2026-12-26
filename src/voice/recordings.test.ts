@@ -6,7 +6,7 @@ import { startSell } from '@/engine/sell'
 import { STALLS } from '@/engine/stalls'
 import { LANGS } from './lang'
 import { auntyClip, phraseClip, lineClip, sellerClip, sellerRecordings } from './recordings'
-import { auntyVoice, clipVoice, sellerVoice } from './voices'
+import { auntyVoice, auntyWhispers, clipVoice, sellerVoice } from './voices'
 
 const kn = learnPack('kn')
 
@@ -17,6 +17,11 @@ describe('clip paths', () => {
     expect(sellerClip(kn, 'morning', 'deal', 55)).toBe('/audio/kn/morning/deal.mp3'))
   test('aunty speaks the home language', () => expect(auntyClip('hi', 'saved')).toBe('/audio/hi/aunty/saved.mp3'))
   test('phrases can be heard', () => expect(phraseClip('kn', 'ate')).toBe('/audio/kn/phrases/ate.mp3'))
+})
+
+test('aunty talks normally in Hindi, where the whisper sounded robotic', () => {
+  expect(auntyWhispers('hi')).toBe(false)
+  expect(auntyWhispers('kn')).toBe(true)
 })
 
 describe('seller recordings', () => {

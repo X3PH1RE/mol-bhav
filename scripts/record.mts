@@ -3,7 +3,7 @@
  * Needs SARVAM_API_KEY in .env.local or .env. Only records what is new or changed.
  * Records every language, or only some: --lang=kn,hi
  * Add --dry to see the count and cost without recording.
- * Aunty whispers on Bulbul v4 Pro if it has her voice. Add --pro to try again for voices it did not have before.
+ * Aunty speaks on Bulbul v4 Pro if it has her voice, and whispers in most languages. Add --pro to try again for voices it did not have before.
  */
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
@@ -13,9 +13,9 @@ import { homePack, learnPack } from '../src/content'
 import { isLang, LANGS, type Lang } from '../src/voice/lang'
 import { auntyClip, phraseClip, sellerRecordings } from '../src/voice/recordings'
 import { createSarvam, type TtsModel } from '../src/voice/sarvam'
-import { auntyVoice, clipVoice, sellerVoice } from '../src/voice/voices'
+import { auntyVoice, auntyWhispers, clipVoice, sellerVoice } from '../src/voice/voices'
 
-type Job = { clip: string; text: string; lang: Lang; voice: string; whisper?: boolean }
+type Job = { clip: string; text: string; lang: Lang; voice: string; pro?: 'whisper' | 'talk' }
 
 const AT_ONCE = 4
 /** Sarvam allows 150 requests a minute. */
@@ -51,23 +51,23 @@ const jobs = langs.flatMap((lang): Job[] => {
       text,
       lang,
       voice: auntyVoice(lang),
-      whisper: true,
+      pro: auntyWhispers(lang) ? ('whisper' as const) : ('talk' as const),
     })),
   ]
 })
 
 const fingerprint = (job: Job) =>
   createHash('sha256')
-    .update([job.text, job.voice, job.whisper ? 'whisper' : ''].join('|'))
+    .update([job.text, job.voice, job.pro ?? ''].join('|'))
     .digest('hex')
     .slice(0, 12)
 
 const manifest: Record<string, string> = existsSync(MANIFEST) ? JSON.parse(await readFile(MANIFEST, 'utf8')) : {}
-/** Marks a clip that should have been whispered but was recorded on Flash. */
-const NO_WHISPER = '-flash'
+/** Marks a clip that should have been recorded on Pro but was recorded on Flash. */
+const ON_FLASH = '-flash'
 const upToDate = (job: Job) => {
   const recorded = manifest[job.clip]
-  const accepted = [fingerprint(job), ...(process.argv.includes('--pro') ? [] : [fingerprint(job) + NO_WHISPER])]
+  const accepted = [fingerprint(job), ...(process.argv.includes('--pro') ? [] : [fingerprint(job) + ON_FLASH])]
   return accepted.includes(recorded) && existsSync(`public${job.clip}`)
 }
 const missing = jobs.filter((job) => !upToDate(job))
@@ -91,7 +91,7 @@ if (!process.argv.includes('--dry') && missing.length > 0) {
 
   const say = async (job: Job, model: TtsModel, tries = 1): Promise<Buffer> => {
     await turn()
-    const text = model === 'bulbul:v4-pro' ? `<whisper>${job.text}</whisper>` : job.text
+    const text = model === 'bulbul:v4-pro' && job.pro === 'whisper' ? `<whisper>${job.text}</whisper>` : job.text
     try {
       const audio = Buffer.from(await new Response(await sarvam.speak(text, job.lang, job.voice, model)).arrayBuffer())
       if (audio.length === 0) throw new Error('Bulbul returned an empty clip')
@@ -104,13 +104,13 @@ if (!process.argv.includes('--dry') && missing.length > 0) {
   }
 
   const record = async (job: Job) => {
-    if (!job.whisper || notOnPro.has(job.voice)) return say(job, 'bulbul:v4-flash')
+    if (!job.pro || notOnPro.has(job.voice)) return say(job, 'bulbul:v4-flash')
     try {
       return await say(job, 'bulbul:v4-pro')
     } catch (error) {
       if (!NOT_ENABLED.includes(status(error))) throw error
       if (!notOnPro.has(job.voice))
-        console.log(`Bulbul v4 Pro does not have ${job.voice}. Using Flash, without the whisper.`)
+        console.log(`Bulbul v4 Pro does not have ${job.voice}. Using Flash, which can't whisper.`)
       notOnPro.add(job.voice)
       return say(job, 'bulbul:v4-flash')
     }
@@ -125,7 +125,7 @@ if (!process.argv.includes('--dry') && missing.length > 0) {
           const audio = await record(job)
           await mkdir(path.dirname(`public${job.clip}`), { recursive: true })
           await writeFile(`public${job.clip}`, audio)
-          manifest[job.clip] = fingerprint(job) + (job.whisper && notOnPro.has(job.voice) ? NO_WHISPER : '')
+          manifest[job.clip] = fingerprint(job) + (job.pro && notOnPro.has(job.voice) ? ON_FLASH : '')
         } catch (error) {
           failed.push(job.clip)
           console.error(
