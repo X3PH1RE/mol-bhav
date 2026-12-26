@@ -8,6 +8,7 @@ import { NEW_PHRASE, POCKETS } from '@/content/coach'
 import type { Pair } from '@/data/languages'
 import { play, stopAudio, unlockAudio } from '@/voice/player'
 import { auntyClip, phraseClip } from '@/voice/recordings'
+import { htmlLang } from '@/voice/lang'
 import styles from './Battery.module.css'
 import { EmptyBattery, Speaker } from './icons'
 
@@ -51,7 +52,7 @@ export function Battery({ pair }: { pair: Pair }) {
         <div className={styles.glass}>
           <div className={styles.call} data-dead={dead}>
             <Aunty className={styles.aunty} background="#5B8DF2" talking={!dead} />
-            <p lang={pair.home}>{home.aunty.battery}</p>
+            <p lang={htmlLang(pair.home)}>{home.aunty.battery}</p>
           </div>
           {dead && <EmptyBattery className={`pop ${styles.empty}`} />}
         </div>
@@ -72,9 +73,9 @@ export function Battery({ pair }: { pair: Pair }) {
             return (
               <li key={id}>
                 <button type="button" onClick={() => void play(phraseClip(pair.learn, id))} disabled={!dead}>
-                  <b lang={pair.learn}>{phrase.text}</b>
+                  <b lang={htmlLang(pair.learn)}>{phrase.text}</b>
                   {id === NEW_PHRASE && <mark>New</mark>}
-                  <span lang={pair.home}>{home.meanings[id]}</span>
+                  <span lang={htmlLang(pair.home)}>{home.meanings[id]}</span>
                   <Speaker />
                 </button>
               </li>
