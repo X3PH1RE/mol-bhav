@@ -3,7 +3,7 @@ import { createServerClient } from '@supabase/ssr'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 import { gameStore, type Rpc } from './games'
-import type { Accounts, Session } from './merge'
+import { tokenOwner, type Accounts, type Session } from './merge'
 
 function need(name: string, value: string | undefined) {
   if (!value) throw new Error(`${name} is missing. Add it to .env.local.`)
@@ -52,11 +52,7 @@ export function serverRpc(): Rpc {
   }
 }
 
-/** Checks the token's signature and expiry. */
-export async function whoIs(token: string) {
-  const { data } = await adminClient().auth.getClaims(token)
-  return data?.claims.sub ?? null
-}
+export const whoIs = (token: string) => tokenOwner(adminClient().auth, token)
 
 const NOT_FOUND = 404
 
