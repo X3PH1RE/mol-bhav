@@ -6,6 +6,7 @@ import type { Challenge } from '@/data/challenge'
 import { pairCookie, type Pair } from '@/data/languages'
 import { STALLS } from '@/engine/stalls'
 import { NAMES } from '@/voice/names'
+import { htmlLang } from '@/voice/lang'
 import styles from './Results.module.css'
 
 const BOUGHT = { morning: 'tomatoes from Manju anna', noon: 'bananas from Lakshmi akka' }
@@ -28,7 +29,8 @@ export function ChallengeInvite({ challenge, pair }: { challenge: Challenge | nu
             <div>
               <h1>Can you beat ₹{challenge.paid}?</h1>
               <p>
-                Your friend haggled out loud in <span lang={challenge.lang}>{NAMES[challenge.lang].name}</span> and got{' '}
+                Your friend haggled out loud in{' '}
+                <span lang={htmlLang(challenge.lang)}>{NAMES[challenge.lang].name}</span> and got{' '}
                 {BOUGHT[challenge.stall]} for ₹{challenge.paid}. Same seller, same opening price. The lower price wins.
               </p>
             </div>

@@ -11,6 +11,7 @@ import { collectGuest, deleteKhata, fetchKhata, type OpenKhata } from '@/data/ap
 import { phraseStatus, streak, totals, week } from '@/data/khata'
 import type { Pair } from '@/data/languages'
 import { NAMES } from '@/voice/names'
+import { htmlLang } from '@/voice/lang'
 import styles from './Khata.module.css'
 
 const SLOTS = [
@@ -84,7 +85,7 @@ function Pages({ khata }: { khata: OpenKhata }) {
           <ul className={styles.phrases}>
             {phrases.map(({ id, text, status }) => (
               <li key={id}>
-                <b lang={learn}>{text}</b>
+                <b lang={htmlLang(learn)}>{text}</b>
                 <span className={styles[status]}>{status === 'know' ? 'Know it' : 'Practise today'}</span>
               </li>
             ))}
@@ -191,7 +192,7 @@ export function Khata({ pair }: { pair: Pair }) {
           <header className={styles.header}>
             <h1>{firstName ? `${firstName}'s khata` : 'Your khata'}</h1>
             <p>
-              Learning <span lang={khata.pair.learn}>{NAMES[khata.pair.learn].name}</span>
+              Learning <span lang={htmlLang(khata.pair.learn)}>{NAMES[khata.pair.learn].name}</span>
             </p>
           </header>
           {waiting && (

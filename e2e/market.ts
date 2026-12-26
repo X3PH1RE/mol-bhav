@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import type { Khata } from '../src/data/khata'
-import type { Pair } from '../src/data/languages'
+import { DEFAULT_PAIR, type Pair } from '../src/data/languages'
 import type { Day } from '../src/data/progress'
 import { openingAsk } from '../src/engine/gossip'
 import { play } from '../src/engine/game'
@@ -33,6 +33,8 @@ type Said = Move & { phraseId?: string }
 /** Stands in for Supabase and our two routes. The haggling itself is the real engine. */
 export async function openMarket(page: Page, says: Said[] = []) {
   let state: GameState = startHaggle(STALLS.morning)
+  let line = 'open'
+  let learn = 'kn'
   const day: Day = { morning: null, noon: null, afternoon: null, evening: null, stickers: [] }
   const khata: Khata = {
     today: '2026-12-27',
@@ -90,7 +92,9 @@ export async function openMarket(page: Page, says: Said[] = []) {
       account.deleted = true
       return route.fulfill({ status: 204 })
     }
-    const pair = new URL(route.request().url()).searchParams.has('learn') ? undefined : account.pair
+    // A new guest has never played, so our server falls back to its usual pair.
+    const played = account.guest ? DEFAULT_PAIR : account.pair
+    const pair = new URL(route.request().url()).searchParams.has('learn') ? undefined : played
     return route.fulfill({ json: { ...khata, pair, guest: account.guest, name: account.name } })
   })
   await page.route('**/api/challenge', (route) =>
@@ -106,7 +110,9 @@ export async function openMarket(page: Page, says: Said[] = []) {
   })
   await page.route('**/api/game**', (route) => {
     if (route.request().method() === 'POST') {
-      const { stall: id, code } = route.request().postDataJSON()
+      const { stall: id, code, learn: chosen } = route.request().postDataJSON()
+      learn = chosen
+      line = 'open'
       const place = id as PlaceId
       helped = false
       if (place === 'afternoon' || place === 'evening') {
@@ -118,7 +124,7 @@ export async function openMarket(page: Page, says: Said[] = []) {
       state = startHaggle(stall, code === CHALLENGE.code ? CHALLENGE.ask : openingAsk(stall, paidBefore))
       return route.fulfill({ json: { gameId: GAME, state, line: state.ask > stall.ask ? 'gossip' : 'open' } })
     }
-    return route.fulfill({ json: { gameId: GAME, state, home: 'hi', learn: 'kn' } })
+    return route.fulfill({ json: { gameId: GAME, state, line, home: 'hi', learn } })
   })
   await page.route('**/api/day**', (route) => route.fulfill({ json: { ...day, guest: account.guest } }))
   await page.route('**/api/turn', async (route) => {
@@ -144,6 +150,7 @@ export async function openMarket(page: Page, says: Said[] = []) {
     const move: Said = phraseId ? { kind: kinds[phraseId as keyof typeof kinds], phraseId } : says.shift()!
     const next = play(state, move)
     state = next.state
+    line = next.line
     helped ||= usedHelp
     if (state.status === 'deal') day[state.stall] = { asked: state.ask, paid: state.paid!, helped }
     await route.fulfill({

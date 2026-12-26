@@ -33,7 +33,12 @@ export function applyRival(s: RivalState, move: Move): { state: RivalState; line
   const bid = move.kind === 'accept' ? s.price : move.kind === 'offer' ? (move.amount ?? 0) : 0
   const enough = isFavourite(s) ? s.rivalBid : LIMIT + STEP
   if (bid >= enough) {
-    return { state: { ...s, turns, price: enough, paid: enough, status: 'deal', mood: 'laugh' }, line: 'yours' }
+    // Unless the seller chose you, she went up to her limit first.
+    const rivalBid = isFavourite(s) ? s.rivalBid : LIMIT
+    return {
+      state: { ...s, turns, rivalBid, price: enough, paid: enough, status: 'deal', mood: 'laugh' },
+      line: 'yours',
+    }
   }
 
   const warmed = move.kind === 'warmth' && !isFavourite(s)

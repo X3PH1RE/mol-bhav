@@ -17,6 +17,15 @@ test('any language can be picked on either side, and the same one swaps them', a
   for (const lang of LANGS) await expect(tile(NAMES[lang].name)).toBeEnabled()
 })
 
+test('a language nobody has checked says so', async ({ page }) => {
+  await openMarket(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Next' }).click()
+  await page.getByRole('button', { name: NAMES.ta.name, exact: true }).click()
+  await expect(page.getByText('Tamil is in beta. A native speaker is yet to check it.')).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('button', { name: 'Enter the market' })).toBeInViewport({ ratio: 1 })
+})
+
 for (const { home, learn } of [
   { home: 'en', learn: 'ta' },
   { home: 'hi', learn: 'en' },

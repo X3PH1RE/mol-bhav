@@ -38,7 +38,10 @@ export const gameStore = (rpc: Rpc) => ({
     }),
 
   read: (user: string, gameId: string) =>
-    rpc<{ state: GameState; home: Lang; learn: Lang } | null>('read_game', { p_user: user, p_game: gameId }),
+    rpc<{ state: GameState; home: Lang; learn: Lang; line: SpokenLine | null } | null>('read_game', {
+      p_user: user,
+      p_game: gameId,
+    }),
 
   paidToday: (user: string, stall: StallId) => rpc<number | null>('paid_today', { p_user: user, p_stall: stall }),
 

@@ -3,6 +3,7 @@ import auto from '@/art/auto.json'
 import stalls from '@/art/stalls.json'
 import type { Pair } from '@/data/languages'
 import { NAMES } from '@/voice/names'
+import { htmlLang } from '@/voice/lang'
 import styles from './Market.module.css'
 import { BagLink, KhataLink, MarketDay, StallAction, StallStatus } from './MarketDay'
 
@@ -28,8 +29,8 @@ export function Market({ pair }: { pair: Pair }) {
             <BagLink />
             <KhataLink />
             <Link href="/" className={styles.languages}>
-              Learning <span lang={pair.learn}>{NAMES[pair.learn].name}</span> from{' '}
-              <span lang={pair.home}>{NAMES[pair.home].name}</span>
+              Learning <span lang={htmlLang(pair.learn)}>{NAMES[pair.learn].name}</span> from{' '}
+              <span lang={htmlLang(pair.home)}>{NAMES[pair.home].name}</span>
             </Link>
           </nav>
         </header>

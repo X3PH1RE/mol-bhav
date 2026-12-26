@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest'
-import { createSarvam } from './sarvam'
+import { createSarvam, sarvamWhenNeeded } from './sarvam'
 
 type Call = { url: string; init: RequestInit }
 
@@ -75,6 +75,27 @@ test('askJson returns the parsed answer and asks for a strict schema', async () 
   // Thinking is on by default and would use up the short reply before any answer is written.
   expect(sent.reasoning_effort).toBeNull()
   expect(sent.response_format).toMatchObject({ type: 'json_schema', json_schema: { strict: true, schema } })
+})
+
+test('the conversations model is not sent a thinking setting, as it never thinks', async () => {
+  const { calls, sarvam } = fakeNetwork(() =>
+    json({
+      id: '1',
+      object: 'chat.completion',
+      created: 1,
+      model: 'm',
+      choices: [{ index: 0, finish_reason: 'stop', message: { role: 'assistant', content: '{}' } }],
+    }),
+  )
+  await sarvam.askJson('rules', 'words', {}, 'sarvam-105b-conversations')
+  expect(JSON.parse(String(calls[0].init.body))).not.toHaveProperty('reasoning_effort')
+})
+
+test('without a key, only using Sarvam fails, so tapped phrases still work', async () => {
+  vi.stubEnv('SARVAM_API_KEY', '')
+  const lazy = sarvamWhenNeeded()
+  await expect(lazy.transcribe(new Blob(['sound']), 'kn', [])).rejects.toThrow('SARVAM_API_KEY is missing')
+  vi.unstubAllEnvs()
 })
 
 test('a failing call is not retried, so a player never waits twice', async () => {

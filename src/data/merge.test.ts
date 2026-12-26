@@ -1,5 +1,11 @@
-import { beforeAll, beforeEach, expect, test } from 'vitest'
-import { mergeGuest, mergeSessions, type Accounts, type Session } from './merge'
+import {
+  AuthApiError,
+  AuthInvalidJwtError,
+  AuthRetryableFetchError,
+  AuthSessionMissingError,
+} from '@supabase/supabase-js'
+import { beforeAll, beforeEach, describe, expect, test, vi } from 'vitest'
+import { mergeGuest, mergeSessions, tokenOwner, type Accounts, type Session } from './merge'
 import { testDb } from './testDb'
 
 let t: Awaited<ReturnType<typeof testDb>>
@@ -103,6 +109,31 @@ test('someone who has since signed up is never merged away', async () => {
 
 test('players cannot call the merge themselves', async () => {
   await expect(t.asPlayer(guest, `select public.merge_guest('${account}', '${guest}')`)).rejects.toThrow(/permission/)
+})
+
+describe('whose token it is', () => {
+  const asking = (answer: object) => tokenOwner({ getClaims: vi.fn().mockResolvedValue(answer) }, 'token')
+  const failing = (error: Error) => asking({ data: null, error })
+
+  test('is read from a genuine token, even an expired one', async () => {
+    const getClaims = vi.fn().mockResolvedValue({ data: { claims: { sub: 'guest' } }, error: null })
+    expect(await tokenOwner({ getClaims }, 'token')).toBe('guest')
+    expect(getClaims).toHaveBeenCalledWith('token', { allowExpired: true })
+  })
+  test('is nobody for a forged or refused token', async () => {
+    expect(await failing(new AuthInvalidJwtError('Invalid JWT signature'))).toBeNull()
+    expect(await failing(new AuthApiError('refused', 403, 'bad_jwt'))).toBeNull()
+    expect(await failing(new AuthSessionMissingError())).toBeNull()
+  })
+  // Otherwise the guest's cookie would be thrown away, and everything they earned with it.
+  test.each([
+    new AuthRetryableFetchError('network down', 0),
+    new AuthApiError('our own key is wrong', 401, undefined),
+    new AuthApiError('broken', 500, 'unexpected_failure'),
+    new AuthApiError('too many', 429, 'over_request_rate_limit'),
+  ])('is not decided when Supabase cannot answer: %s', async (error) => {
+    await expect(failing(error)).rejects.toThrow()
+  })
 })
 
 const session = (id: string, isGuest: boolean) => ({ id, guest: isGuest, name: null })

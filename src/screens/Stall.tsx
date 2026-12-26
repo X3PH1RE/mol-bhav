@@ -12,6 +12,7 @@ import type { Pair } from '@/data/languages'
 import { isFavourite, turnsLeft } from '@/engine/rival'
 import { COST, customerTurnsLeft, profit } from '@/engine/sell'
 import type { PlaceId, RivalState, SellState } from '@/engine/types'
+import { htmlLang } from '@/voice/lang'
 import { EmptyBattery, Mic, Speaker } from './icons'
 import styles from './Stall.module.css'
 import { useStall } from './useStall'
@@ -184,8 +185,8 @@ export function Stall({ stall, pair, resumeId, challenge }: Props) {
           <div className={styles.charm} />
           {s.speech && (
             <div className={styles.bubble} data-from={s.speech.from} aria-live="polite">
-              <p lang={pair.learn}>{s.speech.learn}</p>
-              {s.speech.home && <p lang={pair.home}>{s.speech.home}</p>}
+              <p lang={htmlLang(pair.learn)}>{s.speech.learn}</p>
+              {s.speech.home && <p lang={htmlLang(pair.home)}>{s.speech.home}</p>}
             </div>
           )}
           {secretFound && !over && (
@@ -234,7 +235,7 @@ export function Stall({ stall, pair, resumeId, challenge }: Props) {
             <h2>Sunita aunty is on the call</h2>
             <Battery percent={Math.max(2, 9 - 3 * (state?.turns ?? 0))} />
             <Aunty className={styles.aunty} talking={s.talker === 'aunty'} />
-            <p lang={pair.home} className={styles.whisper}>
+            <p lang={htmlLang(pair.home)} className={styles.whisper}>
               {s.whisper}
             </p>
           </div>
@@ -282,8 +283,8 @@ export function Stall({ stall, pair, resumeId, challenge }: Props) {
             {phrase && (
               <div className={styles.phrase} data-said={s.said}>
                 <div>
-                  <p lang={pair.learn}>{phrase.text}</p>
-                  <p lang={pair.home}>
+                  <p lang={htmlLang(pair.learn)}>{phrase.text}</p>
+                  <p lang={htmlLang(pair.home)}>
                     <b>{phrase.sound}</b> ({phrase.meaning})
                   </p>
                 </div>
@@ -305,8 +306,8 @@ export function Stall({ stall, pair, resumeId, challenge }: Props) {
                 {s.pocket.map((p) => (
                   <li key={p.id}>
                     <button type="button" onClick={() => s.sayForMe(p.id)} aria-disabled={busy}>
-                      <b lang={pair.learn}>{p.text}</b>
-                      <span lang={pair.home}>
+                      <b lang={htmlLang(pair.learn)}>{p.text}</b>
+                      <span lang={htmlLang(pair.home)}>
                         {p.sound} ({p.meaning})
                       </span>
                     </button>
@@ -318,7 +319,7 @@ export function Stall({ stall, pair, resumeId, challenge }: Props) {
               {s.notice ??
                 (s.heard && (
                   <>
-                    You said: <span lang={pair.learn}>{s.heard}</span>
+                    You said: <span lang={htmlLang(pair.learn)}>{s.heard}</span>
                   </>
                 ))}
             </p>

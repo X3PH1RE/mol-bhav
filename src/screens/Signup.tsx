@@ -9,6 +9,7 @@ import { homePack } from '@/content'
 import { fetchKhata, type OpenKhata } from '@/data/api'
 import { totals } from '@/data/khata'
 import type { Pair } from '@/data/languages'
+import { htmlLang } from '@/voice/lang'
 import { SaveForm } from './SaveForm'
 import styles from './Signup.module.css'
 
@@ -40,7 +41,7 @@ export function Signup({ pair, fromGoogle }: { pair: Pair; fromGoogle: boolean }
     <main className={styles.screen}>
       <div className={styles.greeting}>
         <Aunty className={styles.face} background="#5B8DF2" />
-        <p lang={pair.home}>{homePack(pair.home).aunty.signup}</p>
+        <p lang={htmlLang(pair.home)}>{homePack(pair.home).aunty.signup}</p>
       </div>
       <section className={styles.sheet}>
         {khata && (

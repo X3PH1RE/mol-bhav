@@ -5,7 +5,7 @@ import type { PlaceId } from '@/engine/types'
 import { isLang } from '@/voice/lang'
 import { isCode } from '../challenge/challenge'
 import { isUuid } from '../checks'
-import { openGame } from './game'
+import { openGame, resumeGame } from './game'
 
 const refuse = (status: number, error: string) => Response.json({ error }, { status })
 
@@ -27,6 +27,6 @@ export async function GET(request: NextRequest) {
   if (!player) return refuse(401, 'signed_out')
 
   const id = request.nextUrl.searchParams.get('id')
-  const game = isUuid(id) ? await games().read(player, id) : null
-  return game ? Response.json({ gameId: id, ...game }) : refuse(404, 'missing')
+  const game = isUuid(id) ? await resumeGame(games(), player, id) : null
+  return game ? Response.json(game) : refuse(404, 'missing')
 }

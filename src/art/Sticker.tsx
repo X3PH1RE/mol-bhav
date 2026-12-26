@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { StickerId } from '@/data/progress'
-import type { Lang } from '@/voice/lang'
+import { htmlLang, type Lang } from '@/voice/lang'
 import { NAMES } from '@/voice/names'
 
 type Props = { saved: number; lang: Lang }
@@ -57,7 +57,7 @@ export function Sticker({ saved, lang, kind = 'first_bargain' }: Props & { kind?
       <text y="57" textAnchor="middle" fontSize="19" fontWeight="700" fill="#FFFFFF">
         {kind === 'first_bargain' ? (
           <>
-            saved in <tspan lang={lang}>{NAMES[lang].name}</tspan>
+            saved in <tspan lang={htmlLang(lang)}>{NAMES[lang].name}</tspan>
           </>
         ) : (
           RIBBONS[kind]

@@ -8,7 +8,9 @@ import type { Khata } from './khata'
 import { PAIR_COOKIE, pairCookie, type Pair } from './languages'
 import type { Day } from './progress'
 
-export type OpenGame = { gameId: string; state: GameState; line?: SpokenLine | 'gossip' }
+export type OpenGame = { gameId: string; state: GameState; line: SpokenLine | 'gossip' }
+/** The language may not be the one now being learned. */
+export type SavedGame = OpenGame & { learn: Lang }
 export type Today = Day & { guest: boolean }
 export type OpenKhata = Khata & { pair: Pair; guest: boolean; name: string | null }
 export type Speech = { clip: Blob; clipMs: number } | { phraseId: string }
@@ -40,7 +42,7 @@ export async function shareBest(learn: Lang): Promise<Challenge | null> {
 }
 
 /** Null if the game is not this player's, or no longer exists. */
-export async function resumeGame(gameId: string): Promise<OpenGame | null> {
+export async function resumeGame(gameId: string): Promise<SavedGame | null> {
   const response = await call(`/api/game?id=${encodeURIComponent(gameId)}`)
   if (response.status === 404) return null
   if (!response.ok) throw new Error(`Could not resume the game: ${response.status}`)
@@ -55,13 +57,16 @@ export async function fetchDay(learn: Lang): Promise<Today> {
 
 const hasCookie = (name: string) => document.cookie.split('; ').some((cookie) => cookie.startsWith(`${name}=`))
 
-/** On a device where no languages have been chosen, it opens in the ones the player last used, and remembers them. */
+/**
+ * On a device where no languages have been chosen, it opens in the ones the player last used, and remembers them.
+ * Not for a guest, who may be about to sign in to a khata in another language.
+ */
 export async function fetchKhata(pair: Pair): Promise<OpenKhata> {
   const chosen = hasCookie(PAIR_COOKIE)
   const response = await call(chosen ? `/api/khata?learn=${pair.learn}` : '/api/khata')
   if (!response.ok) throw new Error(`Could not read the khata: ${response.status}`)
   const khata: OpenKhata = { pair, ...(await response.json()) }
-  if (!chosen) document.cookie = pairCookie(khata.pair)
+  if (!chosen && !khata.guest) document.cookie = pairCookie(khata.pair)
   return khata
 }
 

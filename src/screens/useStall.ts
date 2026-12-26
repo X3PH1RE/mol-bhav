@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { TurnError } from '@/app/api/turn/turn'
 import { homePack, learnPack, phrasesAt, soundGuide, spokenLine, type Line } from '@/content'
 import { coach, POCKETS } from '@/content/coach'
-import { openStall, resumeGame, sendTurn, type OpenGame, type Speech } from '@/data/api'
+import { openStall, resumeGame, sendTurn, type Speech } from '@/data/api'
 import type { Pair } from '@/data/languages'
 import type { GameState, HaggleState, PlaceId } from '@/engine/types'
 import { play, stopAudio, unlockAudio } from '@/voice/player'
@@ -92,12 +92,15 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
       setPhase('opening')
       setNotice(undefined)
       try {
-        const game: OpenGame = (resume && (await resumeGame(resume))) || (await openStall(stall, pair, code))
+        const left = resume ? await resumeGame(resume) : null
+        // They may have picked another language since, or followed a link to another stall.
+        const same = left?.learn === pair.learn && left.state.stall === stall
+        const game = same ? left : await openStall(stall, pair, code)
         gameId.current = game.gameId
         // In the address, so that a reload comes back to this game.
         const address = new URLSearchParams({ ...(code && { c: code }), game: game.gameId })
         window.history.replaceState(null, '', `?${address}`)
-        const line = game.line ?? 'open'
+        const { line } = game
         setAdvice(coached && isHaggle(game.state) ? coach(game.state) : undefined)
         await talk({ state: game.state, line }, lineClip(learn, game.state, line))
       } catch {
@@ -114,14 +117,16 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
     void open(resumeId)
   }, [open, resumeId])
 
-  useEffect(
-    () => () => {
+  const gone = useRef(false)
+  useEffect(() => {
+    gone.current = false
+    return () => {
+      gone.current = true
       clearTimeout(autoStop.current)
       recording.current?.cancel()
       stopAudio()
-    },
-    [],
-  )
+    }
+  }, [])
 
   /** `spoken` is the phrase being spoken for the player, which the answer waits for. */
   async function send(speech: Speech, spoken?: Promise<void>) {
@@ -167,7 +172,10 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
     interrupt()
     setPhase('starting')
     try {
-      recording.current = await startRecording()
+      const started = await startRecording()
+      // They left while the microphone was starting.
+      if (gone.current) return started.cancel()
+      recording.current = started
     } catch {
       setCanSpeak(false)
       setNotice(NOTICES.no_mic)

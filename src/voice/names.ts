@@ -1,4 +1,4 @@
-import type { Lang } from './lang'
+import { htmlLang, type Lang } from './lang'
 
 /** Each language's name and greeting, in its own script. */
 export const NAMES: Record<Lang, { name: string; hello: string }> = {
@@ -16,5 +16,5 @@ export const NAMES: Record<Lang, { name: string; hello: string }> = {
 }
 
 const inEnglish = new Intl.DisplayNames(['en'], { type: 'language' })
-/** The language's name in English. Odia's standard code is `or`. */
-export const englishName = (lang: Lang) => inEnglish.of(lang === 'od' ? 'or' : lang)!
+/** The language's name in English. */
+export const englishName = (lang: Lang) => inEnglish.of(htmlLang(lang))!

@@ -58,6 +58,8 @@ export function Results({ pair }: { pair: Pair }) {
   }, [pair.learn, attempt])
 
   const total = day ? saved(day) : 0
+  /** The last kilo is a win rather than a bargain, so it has no price for a friend to beat. */
+  const canShow = day && saved({ ...day, evening: null }) > 0
   const bought = day && (day.morning ?? day.noon ?? day.evening)
   const outcome = day && verdict(day)
   const halfway = outcome === 'half_day' && !day?.noon
@@ -69,7 +71,7 @@ export function Results({ pair }: { pair: Pair }) {
     <main className={styles.screen}>
       <div className={styles.stage}>
         {day && <StickerOnTomato saved={total} lang={pair.learn} className={styles.prize} />}
-        {total > 0 && (
+        {canShow && (
           <Link href="/share" className={`button ${styles.show}`}>
             Show off my sticker
           </Link>

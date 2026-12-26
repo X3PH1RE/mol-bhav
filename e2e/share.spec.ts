@@ -83,3 +83,12 @@ test('an unknown link still opens the game', async ({ page }) => {
   await page.getByRole('link', { name: 'Start haggling' }).click()
   await expect(page).toHaveURL('/')
 })
+
+test('a saving at closing time alone has no sticker to show off', async ({ page }) => {
+  const { day } = await openMarket(page)
+  day.morning = day.noon = { asked: 80, paid: 80, helped: true }
+  day.evening = { asked: 60, paid: 55, helped: false }
+  await page.goto('/results')
+  await expect(page.getByRole('heading', { name: 'You saved ₹5' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Show off my sticker' })).toHaveCount(0)
+})
