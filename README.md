@@ -67,6 +67,12 @@ Open http://localhost:3000.
 
 **Languages:** any of the 11 can be learned from any other. Each one is a file in `src/content/packs`. They are drafts until a native speaker has read them: `npm run sheets` writes a sheet for each in `docs` (such as `docs/tamil-check.md`) to send to one.
 
+## Put it online
+
+1. Create the Supabase project in Mumbai (`ap-south-1`). `vercel.json` runs the server there too, close to the players and to Sarvam.
+2. Import the repository in Vercel and add every variable from `.env.example`. Set `NEXT_PUBLIC_SITE_URL` to the live address, so that link previews work.
+3. Add the live address to Supabase, as described under signing in.
+
 ## Checks
 
 ```bash
