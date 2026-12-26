@@ -13,7 +13,7 @@ const VOICES: Record<Lang, Cast> = {
     morning: 'mohit_hi_conversational',
     noon: 'roopa_hi_market',
     phrases: 'ritu_hi_conversation',
-    aunty: 'sarika_hi_conversation',
+    aunty: 'roopa_hi_conversational',
   },
   en: {
     morning: 'dev_en_conversational',
@@ -84,3 +84,5 @@ export function clipVoice(lang: Lang, clip: string) {
   return sellerVoice(lang, clip.includes('/noon/') ? 'noon' : 'morning')
 }
 export const auntyVoice = (lang: Lang) => VOICES[lang].aunty
+/** The whisper takes the melody out of a voice. In Hindi it sounded robotic, so there she just talks. */
+export const auntyWhispers = (lang: Lang) => lang !== 'hi'
