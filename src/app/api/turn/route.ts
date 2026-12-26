@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server'
 import { currentPlayer, games } from '@/data/server'
-import { sarvam } from '@/voice/sarvam'
+import { sarvamWhenNeeded } from '@/voice/sarvam'
 import { isUuid } from '../checks'
 import { playTurn } from './turn'
 
@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: 'bad_request' }, { status: 400 })
   }
 
-  const { status, body } = await playTurn({ store: games(), sarvam: sarvam() }, player, {
+  const { status, body } = await playTurn({ store: games(), sarvam: sarvamWhenNeeded() }, player, {
     gameId,
     turnKey,
     clip: hasClip ? clip : undefined,

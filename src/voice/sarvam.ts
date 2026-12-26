@@ -62,7 +62,8 @@ export function createSarvam({ apiKey, fetch }: Options) {
         max_tokens: 200,
         stream: false,
         // Thinking is on by default and would use up max_tokens before any answer is written.
-        reasoning_effort: null as unknown as undefined,
+        // The conversations model never thinks, and has no such setting.
+        ...(model === 'sarvam-105b' && { reasoning_effort: null as unknown as undefined }),
         response_format: { type: 'json_schema', json_schema: { name: 'answer', strict: true, schema } },
       })
       return JSON.parse(result.choices[0].message.content ?? '') as T
@@ -74,3 +75,10 @@ export type Sarvam = ReturnType<typeof createSarvam>
 
 let shared: Sarvam | undefined
 export const sarvam = () => (shared ??= createSarvam({ apiKey: process.env.SARVAM_API_KEY }))
+
+/** Only needs the key once it is used, so tapped phrases work without one. */
+export const sarvamWhenNeeded = (): Sarvam => ({
+  transcribe: async (...args) => sarvam().transcribe(...args),
+  speak: async (...args) => sarvam().speak(...args),
+  askJson: async (...args) => sarvam().askJson(...args),
+})

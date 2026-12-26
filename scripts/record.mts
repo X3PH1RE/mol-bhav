@@ -19,6 +19,8 @@ import { auntyVoice, clipVoice, sellerVoice } from '../src/voice/voices'
 type Job = { clip: string; text: string; lang: Lang; voice: string; whisper?: boolean }
 
 const AT_ONCE = 4
+/** How Sarvam may refuse a model that is not enabled for a key. */
+const NOT_ENABLED = [400, 403, 404, 422]
 const MANIFEST = 'public/audio/manifest.json'
 /** Rupees per 1,000 characters. The Pro price is not published here, so the estimate is for Flash. */
 const FLASH_PRICE = 2
@@ -87,7 +89,7 @@ if (!process.argv.includes('--dry') && missing.length > 0) {
     try {
       return await say(job, 'bulbul:v4-pro')
     } catch (error) {
-      if (!(error instanceof SarvamAIError) || error.statusCode !== 422) throw error
+      if (!(error instanceof SarvamAIError) || !NOT_ENABLED.includes(error.statusCode ?? 0)) throw error
       if (proAvailable)
         console.log('Bulbul v4 Pro is not enabled for this key. Using Flash for aunty, without the whisper.')
       proAvailable = false
