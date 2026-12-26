@@ -2,9 +2,46 @@
 
 Learn a new Indian language by haggling for vegetables, out loud.
 
-An aunty on the phone whispers what to say in a language you know. You say it to the seller in the language you are learning, and the price moves with how well you do. Then her battery dies, and you haggle alone. In the afternoon you change sides and mind the stall, defending your price against a customer. At closing time she is back, bidding against you for the last kilo.
+![Haggling for tomatoes with Manju anna, while aunty whispers what to say](docs/images/stall.png)
 
-Built for the Sarvam year-end hackathon, 25 to 30 December 2026. Work in progress.
+An aunty on the phone whispers what to say in a language you know. You say it out loud to the seller, in the language you are learning. The price falls with how well you haggle.
+
+Then her battery dies.
+
+## One day at the market
+
+| Stall | What happens | What it asks of you |
+|---|---|---|
+| **Morning:** tomatoes from Manju anna | Aunty whispers every line | Say it after her |
+| **Noon:** bananas from Lakshmi akka | Aunty's phone is off, and if you overpaid this morning, Lakshmi has heard | Remember it on your own |
+| **Afternoon:** mind the stall | You sell, and a customer haggles with you | Use the language from the other side |
+| **Closing time:** the last kilo | That customer is back and bids against you | Win the seller over before the price climbs |
+
+Everyone at the market has a secret, and being kind or curious brings it out. Manju anna wants to get home before the rain. Politeness gets a better price than arguing, as it does in a real market.
+
+- **It shows whether you learned.** The results compare the price you got with aunty to the price you got alone. A phrase counts as known once you have said it without help on two different days.
+- **You can play at once.** No account is needed. Sign up later and your stickers, phrases and savings come with you.
+- **You can challenge a friend.** They get the same stall at the same asking price, and the lower price wins.
+- **11 languages, 110 pairs.** Learn any of Hindi, English, Kannada, Tamil, Telugu, Malayalam, Bangla, Marathi, Gujarati, Punjabi and Odia from any other. Each is marked beta until a native speaker has checked it.
+
+Built for the Sarvam year-end hackathon, 25 to 30 December 2026.
+
+## How it uses Sarvam
+
+| Product | What it does here |
+|---|---|
+| **Saaras v4** | Turns what you say into text, primed with the phrases that fit the stall |
+| **Sarvam 105B** | Works out what an unexpected remark means, and writes the seller's answer to small talk |
+| **Bulbul v4** | Gives the sellers, the customer and aunty their voices |
+
+A turn goes like this:
+
+1. You tap, speak and tap again. Saaras writes down what you said.
+2. If it matches a phrase the game knows, the move is clear at once. If not, Sarvam 105B sorts it into one of a few kinds, such as a kind word or a request for less.
+3. The game's own rules in `src/engine` decide the price. **The language model never does**, so nobody can talk it into selling tomatoes for ₹1.
+4. The seller answers with a recorded line, so there is no wait for speech. Only small talk is spoken fresh.
+
+Voice recordings are used to understand a turn and are never stored.
 
 ## Run it
 
@@ -39,14 +76,3 @@ npm run lint
 npm run typecheck
 npm run build
 ```
-
-## How it uses Sarvam
-
-| Product | What it does here |
-|---|---|
-| Saaras v4 | Turns what the player says into text |
-| Sarvam 105B | Works out what an unexpected remark means |
-| Bulbul v4 | Gives the sellers and aunty their voices |
-
-The price is always decided by the game's own rules in `src/engine`, never by the language model.
-Player recordings are used to understand a turn and are never stored.
