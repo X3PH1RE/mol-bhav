@@ -221,6 +221,23 @@ describe('the last kilo', () => {
   })
 })
 
+describe('minding the stall', () => {
+  test('is played by its own rules, with its own phrases', async () => {
+    const game = await openGame(store, user, { stall: 'afternoon', home: 'hi', learn: 'kn' })
+    expect(game).toMatchObject({ state: { stall: 'afternoon', price: 30 }, line: 'open' })
+    gameId = game.gameId
+    sarvam.transcribe.mockResolvedValue('ಇವತ್ತು ಏನು ಅಡುಗೆ')
+    expect((await play(spoken())).body).toMatchObject({ line: 'secret', phraseId: 'cooking', state: { limit: 55 } })
+    expect(sarvam.transcribe.mock.calls[0][2]).toContain('ಇವತ್ತು ಏನು ಅಡುಗೆ?')
+    const tapped = (phraseId: string) => play(spoken({ clip: undefined, phraseId }))
+    expect((await tapped('very_fresh')).body).toMatchObject({ line: 'raise', state: { price: 40 } })
+    expect((await tapped('less')).status).toBe(400)
+    sarvam.transcribe.mockResolvedValue('ಮಳೆ ಬರುತ್ತಾ')
+    sarvam.askJson.mockResolvedValue({ kind: 'offtopic', reply: 'ಹೌದು!' })
+    expect((await play(spoken())).body).not.toHaveProperty('reply')
+  })
+})
+
 describe('access from the browser', () => {
   test('players see only their own games', async () => {
     const stranger = await database.addUser()

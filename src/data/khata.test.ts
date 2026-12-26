@@ -63,7 +63,7 @@ describe('totals', () => {
     today: '2026-12-26',
     days: [],
     deals: [],
-    best: { morning: null, solo: null },
+    best: { morning: null, solo: null, afternoon: null },
     phrases: [],
     stickers: [],
     ...more,
@@ -75,10 +75,11 @@ describe('totals', () => {
       { day: '2026-12-26', stall: 'morning', paid: 70 },
       { day: '2026-12-26', stall: 'noon', paid: 90 },
     ] as const
-    expect(totals(khata({ deals: [...deals], best: { morning: 55, solo: 45 } }))).toEqual({
+    expect(totals(khata({ deals: [...deals], best: { morning: 55, solo: 45, afternoon: null } }))).toEqual({
       saved: 70,
       first_bargain: 60,
       solo: 35,
+      stall: 0,
     })
   })
   test('count the last kilo from its own usual price', () => {
@@ -87,11 +88,18 @@ describe('totals', () => {
   })
   test('a sticker keeps its best price after a worse replay', () => {
     const deals = [{ day: '2026-12-25', stall: 'morning', paid: 80 } as const]
-    expect(totals(khata({ deals, best: { morning: 55, solo: null } }))).toEqual({
+    expect(totals(khata({ deals, best: { morning: 55, solo: null, afternoon: null } }))).toEqual({
       saved: 0,
       first_bargain: 25,
       solo: 0,
+      stall: 0,
     })
+  })
+  test('what the stall earned is on its sticker, not in the savings', () => {
+    const deals = [{ day: '2026-12-25', stall: 'afternoon', paid: 40 } as const]
+    const best = { morning: null, solo: null, afternoon: 55 }
+    expect(totals(khata({ deals, best }))).toMatchObject({ saved: 0, first_bargain: 0, stall: 20 })
+    expect(totals(khata({ best: { ...best, afternoon: 30 } })).stall).toBe(0)
   })
 })
 
@@ -112,7 +120,7 @@ describe('reading a khata', () => {
       today: expect.stringMatching(/^\d{4}-\d\d-\d\d$/),
       days: [],
       deals: [],
-      best: { morning: null, solo: null },
+      best: { morning: null, solo: null, afternoon: null },
       phrases: [],
       stickers: [],
     })
@@ -136,7 +144,14 @@ describe('reading a khata', () => {
     await deal(user, 'noon', 41, '2026-12-25T08:00:00Z', false, 'ta')
     const khata = await gameStore(t.rpc).readKhata(user, 'kn')
     expect(khata.deals).toEqual([{ day: '2026-12-25', stall: 'noon', paid: 70 }])
-    expect(khata.best).toEqual({ morning: null, solo: 45 })
+    expect(khata.best).toEqual({ morning: null, solo: 45, afternoon: null })
+  })
+
+  test('the best sale is the dearest one', async () => {
+    const user = await t.addUser()
+    await deal(user, 'afternoon', 55, '2026-12-25T10:00:00Z')
+    await deal(user, 'afternoon', 40, '2026-12-25T11:00:00Z')
+    expect((await gameStore(t.rpc).readKhata(user, 'kn')).best.afternoon).toBe(55)
   })
 
   test('lists phrases, stickers and days', async () => {

@@ -26,6 +26,8 @@ export const LEARNED = ['ate', 'less', 'ok_give']
 export const NEW_PHRASE = 'fresh'
 export const POCKETS = {
   noon: [...LEARNED, NEW_PHRASE],
+  /** The note Manju anna leaves when he goes for tea. */
+  afternoon: ['cooking', 'very_fresh', 'not_less', 'take_it'],
   /** Manju anna would rather sell to someone who comes back. */
   evening: ['regular', 'ate', 'ok_give'],
 }

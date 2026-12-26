@@ -7,6 +7,7 @@ import { fetchDay, type Today } from '@/data/api'
 import type { Pair } from '@/data/languages'
 import { saved, verdict, type Day } from '@/data/progress'
 import { openingAsk } from '@/engine/gossip'
+import { COST, profit } from '@/engine/sell'
 import { STALLS } from '@/engine/stalls'
 import styles from './Results.module.css'
 import { SaveForm } from './SaveForm'
@@ -19,9 +20,15 @@ const VERDICTS: Record<ReturnType<typeof verdict>, string> = {
   empty: 'Nothing in your bag yet. Manju anna has fresh tomatoes.',
 }
 
-type PurchaseProps = { label: string; bought: NonNullable<Day['noon']>; color: string; usual?: boolean }
+function earned(paid: number) {
+  const made = profit(paid)
+  if (made === 0) return `Cost ₹${COST}, so you made nothing`
+  return `Cost ₹${COST}, so you ${made > 0 ? 'made' : 'lost'} ₹${Math.abs(made)}`
+}
 
-function Purchase({ label, bought, color, usual }: PurchaseProps) {
+type PurchaseProps = { label: string; bought: NonNullable<Day['noon']>; color: string; note?: string }
+
+function Purchase({ label, bought, color, note = `Asked ₹${bought.asked}` }: PurchaseProps) {
   return (
     <div className={styles.purchase}>
       <p>
@@ -30,9 +37,7 @@ function Purchase({ label, bought, color, usual }: PurchaseProps) {
       <div className={styles.bar} aria-hidden="true">
         <div style={{ width: `${Math.min(100, (100 * bought.paid) / bought.asked)}%`, background: color }} />
       </div>
-      <small>
-        {usual ? 'Usual price' : 'Asked'} ₹{bought.asked}
-      </small>
+      <small>{note}</small>
     </div>
   )
 }
@@ -53,6 +58,7 @@ export function Results({ pair }: { pair: Pair }) {
   }, [pair.learn, attempt])
 
   const total = day ? saved(day) : 0
+  const bought = day && (day.morning ?? day.noon ?? day.evening)
   const outcome = day && verdict(day)
   const halfway = outcome === 'half_day' && !day?.noon
   const saving = day?.guest && outcome !== 'empty'
@@ -90,7 +96,13 @@ export function Results({ pair }: { pair: Pair }) {
           <>
             <div>
               <h1>
-                {outcome === 'empty' ? 'Your bag is empty' : total > 0 ? `You saved ₹${total}` : 'You paid full price'}
+                {outcome === 'empty'
+                  ? 'Your bag is empty'
+                  : total > 0
+                    ? `You saved ₹${total}`
+                    : bought
+                      ? 'You paid full price'
+                      : 'You minded the stall'}
               </h1>
               <p>
                 {outcome === 'half_day' && day.noon
@@ -106,8 +118,21 @@ export function Results({ pair }: { pair: Pair }) {
                 color="var(--tomato)"
               />
             )}
+            {day.afternoon && (
+              <Purchase
+                label="A kilo you sold"
+                bought={day.afternoon}
+                color="var(--marigold)"
+                note={earned(day.afternoon.paid)}
+              />
+            )}
             {day.evening && (
-              <Purchase label="The last kilo, ahead of a rival" bought={day.evening} color="var(--leaf)" usual />
+              <Purchase
+                label="The last kilo, ahead of a rival"
+                bought={day.evening}
+                color="var(--leaf)"
+                note={`Usual price ₹${day.evening.asked}`}
+              />
             )}
             {gossiped && (
               <p className={styles.note}>

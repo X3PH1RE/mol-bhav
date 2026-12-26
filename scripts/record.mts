@@ -36,7 +36,7 @@ const jobs = langs.flatMap((lang): Job[] => {
       lang,
       voice: clipVoice(lang, clip),
     })),
-    ...pack.phrases.map((p) => ({
+    ...[...pack.phrases, ...pack.selling.filter((p) => p.kind !== 'offer')].map((p) => ({
       clip: phraseClip(lang, p.id),
       text: p.text,
       lang,

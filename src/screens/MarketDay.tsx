@@ -25,6 +25,7 @@ export function MarketDay({ learn, children }: { learn: Lang; children: ReactNod
 
 export function StallStatus({ id, about }: { id: PlaceId; about: string }) {
   const bought = useContext(Today)?.[id]
+  if (id === 'afternoon' && bought) return <p>You sold at ₹{bought.paid}</p>
   return (
     <p>
       {bought
@@ -45,10 +46,18 @@ export function StallAction({ id }: { id: PlaceId }) {
       </Link>
     )
   }
+  if (id === 'afternoon') {
+    if (!day?.noon && !day?.afternoon) return <p>Opens in the afternoon</p>
+    return (
+      <Link className={`button ${day.afternoon ? 'plain' : 'red'}`} href="/stall/afternoon">
+        {day.afternoon ? 'Sell again' : 'Start selling'}
+      </Link>
+    )
+  }
   if (id === 'evening') {
     if (!day?.noon && !day?.evening) return <p>Opens at closing time</p>
     return (
-      <Link className={`button ${day.evening ? 'plain' : 'red'}`} href="/stall/evening">
+      <Link className={`button ${day.evening || !day.afternoon ? 'plain' : 'red'}`} href="/stall/evening">
         {day.evening ? 'Haggle again' : 'Go for it'}
       </Link>
     )
@@ -63,7 +72,9 @@ export function StallAction({ id }: { id: PlaceId }) {
 
 export function BagLink() {
   const day = useContext(Today)
-  return day?.morning || day?.noon || day?.evening ? <Link href="/results">Today&apos;s bag</Link> : null
+  return day?.morning || day?.noon || day?.afternoon || day?.evening ? (
+    <Link href="/results">Today&apos;s bag</Link>
+  ) : null
 }
 
 export function KhataLink() {

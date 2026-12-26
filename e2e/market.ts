@@ -6,6 +6,7 @@ import { openingAsk } from '../src/engine/gossip'
 import { play } from '../src/engine/game'
 import { startHaggle } from '../src/engine/haggle'
 import { startRival } from '../src/engine/rival'
+import { startSell } from '../src/engine/sell'
 import { STALLS } from '../src/engine/stalls'
 import type { GameState, Move, PlaceId } from '../src/engine/types'
 
@@ -32,12 +33,12 @@ type Said = Move & { phraseId?: string }
 /** Stands in for Supabase and our two routes. The haggling itself is the real engine. */
 export async function openMarket(page: Page, says: Said[] = []) {
   let state: GameState = startHaggle(STALLS.morning)
-  const day: Day = { morning: null, noon: null, evening: null, stickers: [] }
+  const day: Day = { morning: null, noon: null, afternoon: null, evening: null, stickers: [] }
   const khata: Khata = {
     today: '2026-12-27',
     days: ['2026-12-27'],
     deals: [],
-    best: { morning: null, solo: null },
+    best: { morning: null, solo: null, afternoon: null },
     phrases: [],
     stickers: [],
   }
@@ -108,8 +109,8 @@ export async function openMarket(page: Page, says: Said[] = []) {
       const { stall: id, code } = route.request().postDataJSON()
       const place = id as PlaceId
       helped = false
-      if (place === 'evening') {
-        state = startRival()
+      if (place === 'afternoon' || place === 'evening') {
+        state = place === 'afternoon' ? startSell() : startRival()
         return route.fulfill({ json: { gameId: GAME, state, line: 'open' } })
       }
       const stall = STALLS[place]
@@ -129,7 +130,17 @@ export async function openMarket(page: Page, says: Said[] = []) {
     const failure = failures.shift()
     if (failure) return route.fulfill({ status: failure.status, json: { error: failure.error } })
 
-    const kinds = { ate: 'warmth', regular: 'warmth', less: 'counter', ok_give: 'accept', fresh: 'probe' } as const
+    const kinds = {
+      ate: 'warmth',
+      regular: 'warmth',
+      less: 'counter',
+      ok_give: 'accept',
+      fresh: 'probe',
+      cooking: 'warmth',
+      very_fresh: 'praise',
+      not_less: 'hold',
+      take_it: 'accept',
+    } as const
     const move: Said = phraseId ? { kind: kinds[phraseId as keyof typeof kinds], phraseId } : says.shift()!
     const next = play(state, move)
     state = next.state

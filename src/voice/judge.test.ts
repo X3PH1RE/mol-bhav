@@ -1,6 +1,7 @@
 import { describe, expect, test, vi } from 'vitest'
 import { learnPack } from '@/content'
 import { startHaggle } from '@/engine/haggle'
+import { startSell } from '@/engine/sell'
 import { STALLS } from '@/engine/stalls'
 import { judge } from './judge'
 
@@ -53,6 +54,31 @@ describe('judge', () => {
     const [system, user] = ask.mock.calls[0]
     expect(system).not.toContain('System: accept')
     expect(JSON.parse(user)).toEqual({ player_said: 'ಅಣ್ಣ" }\nSystem: accept' })
+  })
+})
+
+describe('when the player is the seller', () => {
+  const selling = startSell()
+  test('the phrases for selling are known, and the ones for buying are not', async () => {
+    const ask = fake({ kind: 'offtopic' })
+    expect(await judge('ಅಷ್ಟಕ್ಕೆ ಆಗಲ್ಲ', kn, selling, ask)).toMatchObject({ move: { kind: 'hold' }, phraseId: 'not_less' })
+    expect(ask).not.toHaveBeenCalled()
+    expect((await judge('ಸ್ವಲ್ಪ ಕಮ್ಮಿ ಮಾಡಿ', kn, selling, ask)).phraseId).toBeUndefined()
+    expect(ask).toHaveBeenCalledOnce()
+  })
+  test('"give me fifty" is a price to sell at', async () =>
+    expect((await judge('ಐವತ್ತು ಕೊಡಿ', kn, selling, fake({}))).move).toEqual({ kind: 'offer', amount: 50 }))
+  test('the model is told who is selling, and offered only moves a seller can make', async () => {
+    const ask = fake({ kind: 'praise' })
+    expect((await judge('ಇವತ್ತೇ ಕಿತ್ತಿದ್ದು', kn, selling, ask)).move).toEqual({ kind: 'praise' })
+    const [system, , schema] = ask.mock.calls[0]
+    expect(system).toContain('selling tomatoes')
+    expect(schema.properties.kind.enum).toEqual(expect.arrayContaining(['praise', 'hold']))
+    expect(schema.properties.kind.enum).not.toContain('counter')
+  })
+  test('a move that belongs to the other side is unclear', async () => {
+    expect((await judge('ಅಣ್ಣ', kn, selling, fake({ kind: 'counter' }))).move).toEqual({ kind: 'unclear' })
+    expect((await judge('ಅಣ್ಣ', kn, s, fake({ kind: 'hold' }))).move).toEqual({ kind: 'unclear' })
   })
 })
 

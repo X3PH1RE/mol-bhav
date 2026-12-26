@@ -4,8 +4,9 @@ import { openingAsk } from '@/engine/gossip'
 import { play } from '@/engine/game'
 import { startHaggle } from '@/engine/haggle'
 import { startRival } from '@/engine/rival'
+import { startSell } from '@/engine/sell'
 import { STALLS } from '@/engine/stalls'
-import type { GameState, LastKiloLine, LineId, Move, StallId } from '@/engine/types'
+import type { GameState, LastKiloLine, LineId, Move, SellLineId, StallId } from '@/engine/types'
 import type { Lang } from './lang'
 
 type Clip = LineId | 'gossip'
@@ -20,6 +21,10 @@ export function sellerClip(pack: LearnPack, stall: StallId, clip: Clip, price: n
 
 /** The recording of what `spokenLine` returns. */
 export function lineClip(pack: LearnPack, state: GameState, line: Line) {
+  if (state.stall === 'afternoon') {
+    const named = pack.sell[line as SellLineId].includes('{price}')
+    return `/audio/${pack.lang}/afternoon/${line}${named ? `-${state.price}` : ''}.mp3`
+  }
   if (state.stall !== 'evening') return sellerClip(pack, state.stall, line as Clip, state.price)
   if (!(line in pack.lastKilo)) return sellerClip(pack, 'morning', line as Clip, state.price)
   const named = pack.lastKilo[line as LastKiloLine].includes('{price}')
@@ -31,7 +36,9 @@ export const phraseClip = (learn: Lang, phraseId: string) => `/audio/${learn}/ph
 
 const OFFERS = Array.from({ length: 20 }, (_, i) => (i + 1) * 5)
 const MOVES: Move[] = [
-  ...(['warmth', 'probe', 'counter', 'accept', 'rude', 'offtopic', 'unclear'] as const).map((kind) => ({ kind })),
+  ...(['warmth', 'probe', 'counter', 'accept', 'rude', 'offtopic', 'unclear', 'praise', 'hold'] as const).map(
+    (kind) => ({ kind }),
+  ),
   ...OFFERS.map((amount) => ({ kind: 'offer' as const, amount })),
 ]
 
@@ -42,8 +49,10 @@ export function sellerRecordings(pack: LearnPack): Record<string, string> {
     clips[lineClip(pack, state, line)] = spokenLine(pack, state, line)
   }
 
-  const waiting: GameState[] = [startRival()]
+  const waiting: GameState[] = [startRival(), startSell()]
   add(startRival(), 'open')
+  add(startSell(), 'open')
+  add(startSell(), 'nudge')
   for (const stall of Object.values(STALLS)) {
     const start = startHaggle(stall)
     const warned = startHaggle(stall, openingAsk(stall, Infinity))

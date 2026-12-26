@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs'
 import { homePack, pack, soundGuide } from '../src/content'
-import { LAST_KILO_LINES, LINE_IDS } from '../src/engine/types'
+import { LAST_KILO_LINES, LINE_IDS, SELL_LINES } from '../src/engine/types'
 import { LANGS, type Lang } from '../src/voice/lang'
 import { englishName } from '../src/voice/names'
 
@@ -31,7 +31,7 @@ function sheet(lang: Lang) {
     LINE_IDS.map((id) => [it.seller[stall][id], homePack(other).seller[stall][id]])
   const learned = it.phrases.filter((p) => p.sound)
   const offers = it.phrases.filter((p) => !p.sound)
-  const means = (id: string) => meaning.phrases.find((p) => p.id === id)!.text
+  const means = (id: string) => [...meaning.phrases, ...meaning.selling].find((p) => p.id === id)!.text
 
   return [
     `# ${language} check`,
@@ -50,6 +50,18 @@ function sheet(lang: Lang) {
     ),
     table('Manju, a man who sells tomatoes and is in a hurry to get home before the rain', lines('morning')),
     table('Lakshmi, a woman who sells bananas that will not last until tomorrow', lines('noon')),
+    table(
+      'What the player learns to say in the afternoon, when they sell tomatoes to a woman',
+      it.selling.filter((p) => p.sound).map((p) => [p.text, soundGuide(p, other)!, means(p.id)]),
+    ),
+    table(
+      'Prices the player can ask for',
+      it.selling.filter((p) => !p.sound).map((p) => [p.text, means(p.id)]),
+    ),
+    table(
+      'The customer in the afternoon, a woman with guests coming tonight',
+      SELL_LINES.map((id) => [it.sell[id], id === 'nudge' ? meaning.inOurLanguage : meaning.sell[id]]),
+    ),
     table(
       'Closing time: one kilo of tomatoes left, and another customer, a woman, wants it too',
       LAST_KILO_LINES.map((id) => [

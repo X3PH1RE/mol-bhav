@@ -1,26 +1,28 @@
-import type { RivalState } from '@/engine/types'
+import type { Mood, RivalState } from '@/engine/types'
 
-type Props = { bid: number; status: RivalState['status']; talking?: boolean; className?: string }
+type Props = { mood?: Mood; talking?: boolean; className?: string }
 
-const FACES = {
-  open: { brows: 'M96 113Q110 104 126 111M154 107Q170 98 184 106', mouth: 'M122 184Q142 190 162 180Q146 200 122 184Z' },
-  /** She got it. */
-  left: {
+const FACES: Record<Mood, { brows: string; mouth: string }> = {
+  firm: { brows: 'M96 113Q110 104 126 111M154 107Q170 98 184 106', mouth: 'M122 184Q142 190 162 180Q146 200 122 184Z' },
+  warm: {
+    brows: 'M96 110Q110 100 126 107M154 107Q170 100 184 110',
+    mouth: 'M118 180Q140 188 162 180Q156 202 140 202Q124 202 118 180Z',
+  },
+  laugh: {
     brows: 'M96 108Q110 97 126 105M154 105Q170 97 184 108',
     mouth: 'M114 178Q140 184 166 178Q160 206 140 206Q120 206 114 178Z',
   },
-  /** She did not. */
-  deal: {
+  annoyed: {
     brows: 'M96 116Q110 106 126 106M154 106Q170 106 184 116',
     mouth: 'M122 194Q140 182 158 194Q140 189 122 194Z',
   },
 }
 
-/** The other customer, with her cloth bag and what she will pay held up for everyone to see. */
-export function Rival({ bid, status, talking = false, className }: Props) {
-  const face = FACES[status]
+/** Drawn with her cloth bag. With a bid, she holds it up for everyone to see. */
+function Woman({ mood = 'firm', talking = false, className, label, bid }: Props & { label: string; bid?: number }) {
+  const face = FACES[mood]
   return (
-    <svg viewBox="0 0 300 470" className={className} role="img" aria-label={`Another customer, offering ${bid} rupees`}>
+    <svg viewBox="0 0 300 470" className={className} role="img" aria-label={label}>
       {/* Kurta, with a dupatta over one shoulder */}
       <path d="M14 470C16 318 66 250 140 250C214 250 264 318 266 470Z" fill="#14808a" />
       <path d="M184 258C240 280 264 340 266 470H214C218 380 210 306 184 258Z" fill="#0d5f68" />
@@ -76,32 +78,45 @@ export function Rival({ bid, status, talking = false, className }: Props) {
       <path d="M8 380H106L112 470H2Z" fill="#fff" />
       <path d="M84 380H106L112 470H88Z" fill="#cdbfdc" />
       <path d="M7 398H107L108 410H6ZM4 438H110L111 450H3Z" fill="#d9311f" />
-      {/* Her bid */}
-      <path d="M206 470C214 420 222 384 226 350L262 356C262 400 262 436 258 470Z" fill="#14808a" />
-      <path d="M224 356Q222 326 242 322Q264 324 262 358Z" fill="#c9854f" />
-      <path d="M239 334L243 246" stroke="#8f4e26" strokeWidth="9" strokeLinecap="round" />
-      <g key={bid} className="pop">
-        <path d="M184 186L298 180L300 252L188 258Z" fill="#a5623a" />
-        <path d="M191 193L291 188L293 245L195 250Z" fill="#fff6dc" />
-        <text
-          x="242"
-          y="233"
-          textAnchor="middle"
-          fontSize="38"
-          fontWeight="800"
-          fill="#2b1540"
-          transform="rotate(-3 242 220)"
-        >
-          ₹{bid}
-        </text>
-      </g>
-      <path
-        d="M230 338Q240 330 254 338M230 348Q242 341 254 348"
-        stroke="#8a4e2a"
-        strokeWidth="3"
-        strokeLinecap="round"
-        fill="none"
-      />
+      {bid !== undefined && (
+        <>
+          <path d="M206 470C214 420 222 384 226 350L262 356C262 400 262 436 258 470Z" fill="#14808a" />
+          <path d="M224 356Q222 326 242 322Q264 324 262 358Z" fill="#c9854f" />
+          <path d="M239 334L243 246" stroke="#8f4e26" strokeWidth="9" strokeLinecap="round" />
+          <g key={bid} className="pop">
+            <path d="M184 186L298 180L300 252L188 258Z" fill="#a5623a" />
+            <path d="M191 193L291 188L293 245L195 250Z" fill="#fff6dc" />
+            <text
+              x="242"
+              y="233"
+              textAnchor="middle"
+              fontSize="38"
+              fontWeight="800"
+              fill="#2b1540"
+              transform="rotate(-3 242 220)"
+            >
+              ₹{bid}
+            </text>
+          </g>
+          <path
+            d="M230 338Q240 330 254 338M230 348Q242 341 254 348"
+            stroke="#8a4e2a"
+            strokeWidth="3"
+            strokeLinecap="round"
+            fill="none"
+          />
+        </>
+      )}
     </svg>
   )
+}
+
+/** The customer who haggles with the player in the afternoon. */
+export const Customer = (props: Props) => <Woman {...props} label="Your customer" />
+
+const MOODS: Record<RivalState['status'], Mood> = { open: 'firm', left: 'laugh', deal: 'annoyed' }
+
+/** The same woman at closing time, after the last kilo for her guests. */
+export function Rival({ bid, status, ...rest }: Omit<Props, 'mood'> & Pick<RivalState, 'status'> & { bid: number }) {
+  return <Woman {...rest} mood={MOODS[status]} bid={bid} label={`Another customer, offering ${bid} rupees`} />
 }
