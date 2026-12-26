@@ -27,7 +27,7 @@ const lowestNow = (s: HaggleState) => STALLS[s.stall].floor + (s.secretFound ? 0
 const roundTo5 = (n: number) => Math.round(n / 5) * 5
 
 const deal = (s: HaggleState, paid: number): Result => ({
-  state: { ...s, status: 'deal', paid, mood: 'laugh' },
+  state: { ...s, status: 'deal', price: paid, paid, mood: 'laugh' },
   line: 'deal',
 })
 

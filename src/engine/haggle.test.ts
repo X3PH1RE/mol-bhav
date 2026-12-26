@@ -100,3 +100,6 @@ test('accepting pays the price, even if an amount was misheard along with it', (
   const six = Array<Move>(6).fill(offtopic)
   expect(play('morning', ...six, { kind: 'accept', amount: 5 }).paid).toBe(80)
 })
+
+test('the price on the scale is the price paid', () =>
+  expect(play('morning', offer(65))).toMatchObject({ status: 'deal', paid: 65, price: 65 }))

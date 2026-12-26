@@ -33,8 +33,13 @@ describe('the last kilo', () => {
     }
     expect(applyRival(s, offer(50)).state.status).toBe('open')
   })
+  test('a favourite wins at her last bid, without her going any higher', () => {
+    const s = after({ kind: 'warmth' }, { kind: 'warmth' })
+    expect(applyRival(s, accept).state).toMatchObject({ status: 'deal', paid: s.rivalBid, rivalBid: s.rivalBid })
+    expect(s.rivalBid).toBeLessThan(60)
+  })
   test('anyone else has to go 5 past her limit', () => {
-    expect(after(offer(65))).toMatchObject({ status: 'deal', paid: 65 })
+    expect(after(offer(65))).toMatchObject({ status: 'deal', paid: 65, rivalBid: 60 })
     expect(after(offer(90)).paid).toBe(65)
     expect(after(offer(62)).status).toBe('open')
     expect(after(accept, accept, accept)).toMatchObject({ status: 'deal', paid: 65 })
