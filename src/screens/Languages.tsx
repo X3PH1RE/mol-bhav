@@ -7,8 +7,8 @@ import { Aunty } from '@/art/Aunty'
 import { Seller } from '@/art/Seller'
 import { ensurePlayer } from '@/data/browser'
 import { choose, DEFAULT_PAIR, pairCookie } from '@/data/languages'
-import { LANGS, type Lang } from '@/voice/lang'
-import { NAMES } from '@/voice/names'
+import { htmlLang, LANGS, type Lang } from '@/voice/lang'
+import { englishName, NAMES } from '@/voice/names'
 import styles from './Languages.module.css'
 
 function Tiles({ chosen, onPick }: { chosen: Lang; onPick: (lang: Lang) => void }) {
@@ -22,14 +22,15 @@ function Tiles({ chosen, onPick }: { chosen: Lang; onPick: (lang: Lang) => void 
           aria-pressed={lang === chosen}
           onClick={() => onPick(lang)}
         >
-          <span lang={lang}>{NAMES[lang].name}</span>
+          <span lang={htmlLang(lang)}>{NAMES[lang].name}</span>
         </button>
       ))}
     </div>
   )
 }
 
-export function Languages() {
+/** `drafts` are the languages no native speaker has checked yet. */
+export function Languages({ drafts }: { drafts: Lang[] }) {
   const router = useRouter()
   const [pair, setPair] = useState(DEFAULT_PAIR)
   const { home, learn } = pair
@@ -47,7 +48,7 @@ export function Languages() {
       <section className={styles.home}>
         <div className={styles.greeting}>
           <Aunty className={styles.face} background="#5B8DF2" />
-          <p lang={home} className={styles.hello}>
+          <p lang={htmlLang(home)} className={styles.hello}>
             {NAMES[home].hello}
           </p>
         </div>
@@ -65,12 +66,15 @@ export function Languages() {
           <div className={`${styles.face} ${styles.seller}`}>
             <Seller />
           </div>
-          <p lang={learn} className={styles.hello}>
+          <p lang={htmlLang(learn)} className={styles.hello}>
             {NAMES[learn].hello}
           </p>
         </div>
         <h2>I want to haggle in</h2>
         <Tiles chosen={learn} onPick={(lang) => setPair(choose(pair, 'learn', lang))} />
+        <p className={styles.beta} aria-live="polite">
+          {drafts.includes(learn) && `${englishName(learn)} is in beta. A native speaker is yet to check it.`}
+        </p>
         <div className={styles.enter}>
           <button type="button" className={`button plain ${styles.back}`} onClick={() => setStep(1)}>
             Back
