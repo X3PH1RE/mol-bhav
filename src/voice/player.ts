@@ -10,6 +10,8 @@ const LONGEST_MS = 12_000
 export function unlockAudio() {
   if (unlocked) return
   unlocked = true
+  // Already making a sound, so there is nothing to unlock and nothing should cut it short.
+  if (audio && !audio.paused && !audio.ended) return
   audio ??= new Audio()
   audio.src = SILENCE
   audio.play().catch(() => (unlocked = false))

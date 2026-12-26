@@ -11,6 +11,7 @@ import {
   Anek_Tamil,
   Anek_Telugu,
 } from 'next/font/google'
+import { SoundOn } from '@/screens/SoundOn'
 import './globals.css'
 
 const latin = Anek_Latin({ variable: '--font-latin', subsets: ['latin'] })
@@ -42,7 +43,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={fonts}>
-      <body>{children}</body>
+      <body>
+        <SoundOn />
+        {children}
+      </body>
     </html>
   )
 }
