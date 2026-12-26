@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { learnPack } from '../src/content'
 import { openMarket } from './market'
 
 const ROUND = [
@@ -130,3 +131,67 @@ for (const path of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
   })
 }
+
+test('the tap that enters the market switches the sound on, so the first greeting can be heard', async ({ page }) => {
+  await openMarket(page)
+  await page.addInitScript(() => {
+    const played: string[] = []
+    Object.assign(window, { played })
+    HTMLMediaElement.prototype.play = async function () {
+      played.push(this.src)
+    }
+  })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Next' }).click()
+  await page.getByRole('button', { name: 'Enter the market' }).click()
+  await page.getByRole('link', { name: 'Start haggling' }).waitFor()
+  const played = await page.evaluate(() => (window as unknown as { played: string[] }).played)
+  expect(played[0]).toContain('data:audio/wav')
+})
+
+test('leaving while the microphone starts turns it off again', async ({ page }) => {
+  await openMarket(page)
+  await page.addInitScript(() => {
+    const start = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices)
+    navigator.mediaDevices.getUserMedia = async (options) => {
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+      return Object.assign(window, { sound: await start(options) }).sound
+    }
+  })
+  await page.goto('/stall/morning')
+  await page.getByRole('button', { name: 'Tap and say it' }).click()
+  await page.getByRole('link', { name: 'Leave the stall' }).click()
+  await page.waitForURL('**/market')
+  const live = () =>
+    page.evaluate(() => (window as unknown as { sound?: MediaStream }).sound?.getTracks().map((t) => t.readyState))
+  await expect.poll(live).toEqual(['ended'])
+})
+
+test('reloading repeats what the seller last said', async ({ page }) => {
+  await openMarket(page, [...ROUND])
+  await page.goto('/stall/morning')
+  await speak(page)
+  const secret = page.getByText(learnPack('kn').seller.morning.secret)
+  await expect(secret).toBeVisible()
+  await page.reload()
+  await expect(secret).toBeVisible()
+})
+
+test('a game in another language is not picked up again', async ({ page, context, baseURL }) => {
+  await openMarket(page, [...ROUND])
+  await page.goto('/stall/morning')
+  await speak(page)
+  await expect(price(page, 70)).toBeVisible()
+  await context.addCookies([{ name: 'pair', value: 'hi.ta', url: baseURL! }])
+  await page.reload()
+  await expect(price(page, 80)).toBeVisible()
+})
+
+test('a game from another stall is not picked up again', async ({ page }) => {
+  await openMarket(page, [...ROUND])
+  await page.goto('/stall/morning')
+  await speak(page)
+  await expect(price(page, 70)).toBeVisible()
+  await page.goto(`/stall/noon${new URL(page.url()).search}`)
+  await expect(price(page, 80)).toBeVisible()
+})

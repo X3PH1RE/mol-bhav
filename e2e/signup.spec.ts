@@ -133,3 +133,14 @@ test('deleting a khata asks first', async ({ page }) => {
   await expect(page).toHaveURL('/')
   expect(market.account.deleted).toBe(true)
 })
+
+test('signing in on a new device opens the language they were learning', async ({ page }) => {
+  const market = await openMarket(page)
+  market.account.pair = { home: 'en', learn: 'ta' }
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Next' }).waitFor()
+  await page.getByRole('link', { name: 'Open my khata' }).click()
+  await expect(page).toHaveURL(/signup/)
+  await signUp(page, OLD_FRIEND)
+  await expect(page.getByText('Learning தமிழ்')).toBeVisible()
+})

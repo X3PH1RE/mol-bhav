@@ -1,7 +1,9 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest'
 import { gameStore, type Rpc } from '@/data/games'
 import { testDb } from '@/data/testDb'
-import { openGame } from '../game/game'
+import { startHaggle } from '@/engine/haggle'
+import { STALLS } from '@/engine/stalls'
+import { openGame, resumeGame } from '../game/game'
 import { playTurn, type TurnInput } from './turn'
 
 let database: Awaited<ReturnType<typeof testDb>>
@@ -201,6 +203,19 @@ describe('opening a stall', () => {
     expect((await saved()).paid).toBe(80)
     const noon = await openGame(store, user, { stall: 'noon', home: 'hi', learn: 'kn' })
     expect(noon).toMatchObject({ state: { ask: 90, price: 90 }, line: 'gossip' })
+  })
+  test('coming back repeats the last thing that was said', async () => {
+    expect(await resumeGame(store, user, gameId)).toMatchObject({ line: 'open', learn: 'kn' })
+    await play(spoken())
+    expect(await resumeGame(store, user, gameId)).toMatchObject({ line: 'secret', state: { price: 70 } })
+    const noon = await store.create(user, {
+      stall: 'noon',
+      home: 'hi',
+      learn: 'kn',
+      state: startHaggle(STALLS.noon, 90),
+    })
+    expect(await resumeGame(store, user, noon.id)).toMatchObject({ line: 'gossip' })
+    expect(await resumeGame(store, await database.addUser(), gameId)).toBeNull()
   })
   test('a new player hears the normal price', async () =>
     expect(await openGame(store, user, { stall: 'noon', home: 'hi', learn: 'kn' })).toMatchObject({
