@@ -10,8 +10,8 @@
     "test": "vitest run",
     "test:browser": "playwright test",
     "typecheck": "next typegen && tsc --noEmit",
-    "speed": "tsx --env-file=.env.local scripts/speed.mts",
-    "record": "tsx --env-file=.env.local scripts/record.mts",
+    "speed": "tsx --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/speed.mts",
+    "record": "tsx --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/record.mts",
     "sheets": "tsx scripts/check-sheets.ts"
   },
   "dependencies": {
