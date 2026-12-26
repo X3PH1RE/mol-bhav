@@ -27,14 +27,16 @@ export function play(src: string): Promise<void> {
   stopAudio()
   const element = (audio ??= new Audio())
   return new Promise((resolve) => {
-    const timer = setTimeout(() => finish(), LONGEST_MS)
-    finish = () => {
+    const mine = () => {
+      // A clip that was cut off reports it late, and must not end the one that followed.
+      if (finish !== mine) return
       clearTimeout(timer)
       element.onended = element.onerror = null
       finish = () => {}
       resolve()
     }
-    const mine = finish
+    const timer = setTimeout(mine, LONGEST_MS)
+    finish = mine
     element.onended = element.onerror = mine
     element.src = src
     element.play().catch(mine)

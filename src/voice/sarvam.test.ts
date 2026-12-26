@@ -107,3 +107,11 @@ test('a failing call is not retried, so a player never waits twice', async () =>
 test('a missing key is explained', () => {
   expect(() => createSarvam({ apiKey: '' })).toThrow('SARVAM_API_KEY is missing. Add it to .env.local.')
 })
+
+test('commas are taken out of keyterms, as Sarvam refuses the whole request over one', async () => {
+  const { calls, sarvam } = fakeNetwork(() => json({ request_id: '1', transcript: 'x', language_code: 'kn-IN' }))
+  await sarvam.transcribe(new Blob(['sound']), 'kn', ['ಸರಿ, ಕೊಡಿ', 'yes;no'])
+  const sent = await new Response(calls[0].init.body as BodyInit, { headers: calls[0].init.headers }).text()
+  expect(sent).toContain('ಸರಿ ಕೊಡಿ')
+  expect(sent).toContain('yes no')
+})

@@ -29,7 +29,8 @@ export function createSarvam({ apiKey, fetch }: Options) {
         model: 'saaras:v4',
         mode: 'transcribe',
         language_code: code(lang),
-        ...(keyterms.length > 0 && { keyterms }),
+        // One comma in any of them and Sarvam refuses the whole request.
+        ...(keyterms.length > 0 && { keyterms: keyterms.map((term) => term.replace(/[,;]\s*/g, ' ')) }),
       })
       return result.transcript
     },

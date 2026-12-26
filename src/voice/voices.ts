@@ -25,7 +25,7 @@ const VOICES: Record<Lang, Cast> = {
     morning: 'chetan_kn_conversation',
     noon: 'sahana_kn_customer',
     phrases: 'chaitra_kn_conversation',
-    aunty: 'spoorthi_kn_customer',
+    aunty: 'suchitra_kn_narration',
   },
   ta: {
     morning: 'arun_ta_customer',

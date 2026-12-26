@@ -1,15 +1,14 @@
 /**
  * Records every line that is the same in every game, so playing them is instant and free.
- * Needs SARVAM_API_KEY in .env.local. Only records what is new or changed.
+ * Needs SARVAM_API_KEY in .env.local or .env. Only records what is new or changed.
  * Records every language, or only some: --lang=kn,hi
  * Add --dry to see the count and cost without recording.
- * Add --pro once Bulbul v4 Pro is enabled, to record aunty again with her whisper.
+ * Aunty whispers on Bulbul v4 Pro if it has her voice. Add --pro to try again for voices it did not have before.
  */
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { SarvamAIError } from 'sarvamai'
 import { homePack, learnPack } from '../src/content'
 import { isLang, LANGS, type Lang } from '../src/voice/lang'
 import { auntyClip, phraseClip, sellerRecordings } from '../src/voice/recordings'
@@ -19,7 +18,10 @@ import { auntyVoice, clipVoice, sellerVoice } from '../src/voice/voices'
 type Job = { clip: string; text: string; lang: Lang; voice: string; whisper?: boolean }
 
 const AT_ONCE = 4
-/** How Sarvam may refuse a model that is not enabled for a key. */
+/** Sarvam allows 150 requests a minute. */
+const GAP_MS = 450
+const TRIES = 5
+/** How Sarvam may refuse a voice that Pro does not have, or a key that it is not enabled for. */
 const NOT_ENABLED = [400, 403, 404, 422]
 const MANIFEST = 'public/audio/manifest.json'
 /** Rupees per 1,000 characters. The Pro price is not published here, so the estimate is for Flash. */
@@ -75,24 +77,41 @@ console.log(`About ₹${((characters / 1000) * FLASH_PRICE).toFixed(2)} on Bulbu
 
 if (!process.argv.includes('--dry') && missing.length > 0) {
   const sarvam = createSarvam({ apiKey: process.env.SARVAM_API_KEY })
-  let proAvailable = true
+  const notOnPro = new Set<string>()
+  // The library's own error class is not the one it throws here, so look at the status instead.
+  const status = (error: unknown) => (error as { statusCode?: number }).statusCode ?? 0
+  const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
-  const say = async (job: Job, model: TtsModel) => {
+  let nextAt = 0
+  const turn = () => {
+    const at = Math.max(Date.now(), nextAt)
+    nextAt = at + GAP_MS
+    return wait(at - Date.now())
+  }
+
+  const say = async (job: Job, model: TtsModel, tries = 1): Promise<Buffer> => {
+    await turn()
     const text = model === 'bulbul:v4-pro' ? `<whisper>${job.text}</whisper>` : job.text
-    const audio = Buffer.from(await new Response(await sarvam.speak(text, job.lang, job.voice, model)).arrayBuffer())
-    if (audio.length === 0) throw new Error('Bulbul returned an empty clip')
-    return audio
+    try {
+      const audio = Buffer.from(await new Response(await sarvam.speak(text, job.lang, job.voice, model)).arrayBuffer())
+      if (audio.length === 0) throw new Error('Bulbul returned an empty clip')
+      return audio
+    } catch (error) {
+      if (status(error) !== 429 || tries === TRIES) throw error
+      await wait(1000 * 2 ** tries)
+      return say(job, model, tries + 1)
+    }
   }
 
   const record = async (job: Job) => {
-    if (!job.whisper || !proAvailable) return say(job, 'bulbul:v4-flash')
+    if (!job.whisper || notOnPro.has(job.voice)) return say(job, 'bulbul:v4-flash')
     try {
       return await say(job, 'bulbul:v4-pro')
     } catch (error) {
-      if (!(error instanceof SarvamAIError) || !NOT_ENABLED.includes(error.statusCode ?? 0)) throw error
-      if (proAvailable)
-        console.log('Bulbul v4 Pro is not enabled for this key. Using Flash for aunty, without the whisper.')
-      proAvailable = false
+      if (!NOT_ENABLED.includes(status(error))) throw error
+      if (!notOnPro.has(job.voice))
+        console.log(`Bulbul v4 Pro does not have ${job.voice}. Using Flash, without the whisper.`)
+      notOnPro.add(job.voice)
       return say(job, 'bulbul:v4-flash')
     }
   }
@@ -106,10 +125,13 @@ if (!process.argv.includes('--dry') && missing.length > 0) {
           const audio = await record(job)
           await mkdir(path.dirname(`public${job.clip}`), { recursive: true })
           await writeFile(`public${job.clip}`, audio)
-          manifest[job.clip] = fingerprint(job) + (job.whisper && !proAvailable ? NO_WHISPER : '')
+          manifest[job.clip] = fingerprint(job) + (job.whisper && notOnPro.has(job.voice) ? NO_WHISPER : '')
         } catch (error) {
           failed.push(job.clip)
-          console.error(`${job.clip} failed:`, error instanceof Error ? error.message.split('\n')[0] : 'unknown error')
+          console.error(
+            `${job.clip} failed:`,
+            status(error) || (error instanceof Error ? error.message.split('\n')[0] : 'unknown error'),
+          )
         }
       }
     }),
