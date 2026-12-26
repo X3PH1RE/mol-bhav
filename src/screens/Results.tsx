@@ -14,7 +14,7 @@ import { SaveForm } from './SaveForm'
 
 const VERDICTS: Record<ReturnType<typeof verdict>, string> = {
   solo_better: 'Your better price came without aunty.',
-  level: 'You did as well alone as you did with aunty.',
+  level: 'You did as well without aunty as you did with her.',
   aunty_better: 'Aunty still gets the better price. Next time, ask about the bananas before the money.',
   half_day: 'One stall down. Lakshmi akka is waiting, and aunty will not be there to help.',
   empty: 'Nothing in your bag yet. Manju anna has fresh tomatoes.',
