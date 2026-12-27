@@ -19,9 +19,8 @@ describe('clip paths', () => {
   test('phrases can be heard', () => expect(phraseClip('kn', 'ate')).toBe('/audio/kn/phrases/ate.mp3'))
 })
 
-test('aunty talks normally in Hindi, where the whisper sounded robotic', () => {
-  expect(auntyWhispers('hi')).toBe(false)
-  expect(auntyWhispers('kn')).toBe(true)
+test('aunty only whispers in Kannada, because the whisper can sound robotic', () => {
+  expect(LANGS.filter(auntyWhispers)).toEqual(['kn'])
 })
 
 describe('seller recordings', () => {
