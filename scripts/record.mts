@@ -3,7 +3,7 @@
  * Needs SARVAM_API_KEY in .env.local or .env. Only records what is new or changed.
  * Records every language, or only some: --lang=kn,hi
  * Add --dry to see the count and cost without recording.
- * Aunty speaks on Bulbul v4 Pro if it has her voice, and whispers in most languages. Add --pro to try again for voices it did not have before.
+ * Aunty speaks on Bulbul v4 Pro if it has her voice, and whispers only in Kannada. Add --pro to try again for voices it did not have before.
  */
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'

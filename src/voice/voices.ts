@@ -84,5 +84,5 @@ export function clipVoice(lang: Lang, clip: string) {
   return sellerVoice(lang, clip.includes('/noon/') ? 'noon' : 'morning')
 }
 export const auntyVoice = (lang: Lang) => VOICES[lang].aunty
-/** The whisper takes the melody out of a voice. In Hindi it sounded robotic, so there she just talks. */
-export const auntyWhispers = (lang: Lang) => lang !== 'hi'
+/** The whisper takes the melody out of a voice. It sounded robotic in Hindi, so only the Kannada lines still have it. */
+export const auntyWhispers = (lang: Lang) => lang === 'kn'
