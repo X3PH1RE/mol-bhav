@@ -2,6 +2,8 @@ const WINDOW = 1024
 const LOUD = 0.012
 /** A single loud window is a tap on the phone, not a word. */
 const ENOUGH = 3
+/** Bytes. Smaller than this there is only the file's own header in it. */
+const EMPTY = 1000
 
 /** Whether a recording has nobody speaking in it. */
 export function isSilent(samples: Float32Array) {
@@ -14,8 +16,9 @@ export function isSilent(samples: Float32Array) {
   return true
 }
 
-/** Checked on the phone itself, so the practice never leaves it. A clip that cannot be read counts as heard. */
+/** Checked on the phone itself, so the practice never leaves it. A full clip that cannot be read counts as heard. */
 export async function wasHeard(clip: Blob) {
+  if (clip.size < EMPTY) return false
   try {
     const context = new OfflineAudioContext(1, 1, 44_100)
     const sound = await context.decodeAudioData(await clip.arrayBuffer())

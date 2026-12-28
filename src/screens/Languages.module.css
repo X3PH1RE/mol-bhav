@@ -200,3 +200,28 @@
     min-width: 0;
   }
 }
+
+@media (max-width: 799px) and (max-height: 760px) {
+  .home,
+  .learn {
+    gap: 10px;
+    padding-block: 12px;
+  }
+
+  .learn {
+    padding-bottom: 92px;
+  }
+
+  .face {
+    width: 64px;
+    height: 64px;
+  }
+
+  .hello {
+    font-size: 20px;
+  }
+
+  .tile {
+    min-height: 50px;
+  }
+}

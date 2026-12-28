@@ -56,16 +56,29 @@ test('the call can be skipped at every step', async ({ page }) => {
   await expect(page).toHaveURL(/stall\/morning/)
 })
 
-test('silence in the practice asks for another try', async ({ page }) => {
-  await page.addInitScript(() => {
-    navigator.mediaDevices.getUserMedia = async () => new AudioContext().createMediaStreamDestination().stream
+for (const nothing of ['a muted microphone', 'a recording with no sound in it']) {
+  test(`${nothing} asks for another try`, async ({ page }) => {
+    await page.addInitScript((muted) => {
+      navigator.mediaDevices.getUserMedia = async () => {
+        const context = new AudioContext()
+        const microphone = context.createMediaStreamDestination()
+        if (muted) {
+          const tone = context.createOscillator()
+          const volume = context.createGain()
+          volume.gain.value = 0
+          tone.connect(volume).connect(microphone)
+          tone.start()
+        }
+        return microphone.stream
+      }
+    }, nothing === 'a muted microphone')
+    await openMarket(page)
+    await toPractice(page)
+    await practise(page)
+    await expect(page.getByText("I couldn't hear you")).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Tap and say it' })).toBeVisible()
   })
-  await openMarket(page)
-  await toPractice(page)
-  await practise(page)
-  await expect(page.getByText("I couldn't hear you")).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Tap and say it' })).toBeVisible()
-})
+}
 
 test('saying no to the microphone does not stop anyone', async ({ page }) => {
   await page.addInitScript(() => {

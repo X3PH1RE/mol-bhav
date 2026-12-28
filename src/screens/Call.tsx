@@ -132,20 +132,19 @@ export function Call({ pair }: { pair: Pair }) {
   const done = step === 'ready' || step === 'no_mic'
 
   return (
-    <main className={`${phone.screen} ${styles.screen}`}>
-      <div className={`${phone.phone} ${step === 'ringing' ? styles.ringing : ''}`}>
-        <div className={phone.glass}>
-          <div className={phone.call}>
-            <Aunty className={phone.aunty} background="#5B8DF2" talking={talking} />
-            {line ? (
-              <p lang={htmlLang(pair.home)} aria-live="polite">
-                {home.aunty[line]}
-              </p>
-            ) : (
+    <main className={`${phone.screen} ${styles.screen}`} data-step={step}>
+      <div className={styles.side}>
+        <div className={`${phone.phone} ${step === 'ringing' ? styles.ringing : ''}`}>
+          <div className={phone.glass}>
+            <div className={phone.call}>
+              <Aunty className={phone.aunty} background="#5B8DF2" talking={talking} />
               <p>Sunita aunty</p>
-            )}
+            </div>
           </div>
         </div>
+        <p lang={htmlLang(pair.home)} aria-live="polite" className={styles.bubble}>
+          {line && home.aunty[line]}
+        </p>
       </div>
 
       <div className={phone.words}>
