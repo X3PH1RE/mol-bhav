@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { Aunty } from '@/art/Aunty'
 import { fetchDay, type Today as TodayInfo } from '@/data/api'
 import { nextStop } from '@/data/progress'
 import type { PlaceId } from '@/engine/types'
@@ -35,18 +34,27 @@ const NEXT_UP: Record<PlaceId, { why: string; href: string; label: string }> = {
 }
 const ALL_DONE = { why: 'You played the whole day. Tell your friends!', href: '/share', label: 'Show off my sticker' }
 
-/** One obvious thing to do for a player who is back. */
-export function NextUp({ home }: { home: Lang }) {
+const upNext = (day: TodayInfo) => {
+  const stop = nextStop(day)
+  return stop ? NEXT_UP[stop] : ALL_DONE
+}
+
+export function Greeting({ home }: { home: Lang }) {
   const day = useContext(Today)
-  const stop = day && nextStop(day)
-  const next = stop ? NEXT_UP[stop] : ALL_DONE
+  return (
+    <p>
+      <b lang={htmlLang(home)}>{NAMES[home].hello}</b> {day && upNext(day).why}
+    </p>
+  )
+}
+
+/** One obvious thing to do for a player who is back. The space is kept while the day loads, so nothing jumps. */
+export function NextUp() {
+  const day = useContext(Today)
+  const next = day && upNext(day)
   return (
     <div className={styles.next}>
-      <Aunty className={styles.aunty} />
-      <p>
-        <b lang={htmlLang(home)}>{NAMES[home].hello}</b> {day && next.why}
-      </p>
-      {day && (
+      {next && (
         <Link className="button yellow" href={next.href}>
           {next.label}
         </Link>

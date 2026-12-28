@@ -11,8 +11,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 28px;
-  padding: 40px clamp(20px, 4vw, 56px) 130px;
+  gap: clamp(16px, 3.4dvh, 28px);
+  padding: clamp(20px, 5dvh, 40px) clamp(20px, 4vw, 56px) 154px;
 }
 
 .home {
@@ -42,8 +42,8 @@
 
 .face {
   flex: none;
-  width: 180px;
-  height: 180px;
+  width: min(180px, 19dvh);
+  height: min(180px, 19dvh);
 }
 
 .seller {

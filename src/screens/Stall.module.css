@@ -1,7 +1,7 @@
 .screen {
   display: flex;
   height: 100dvh;
-  min-height: 700px;
+  min-height: 600px;
   --sky: var(--marigold);
   --glow: #ffd567;
   --town: url('/art/stage.svg');
@@ -265,8 +265,10 @@
 
 .call {
   flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template: auto 1fr auto 1fr / 1fr auto;
+  /* Her picture gives up its room first when the window is short. */
+  grid-template: auto 1fr minmax(56px, 210px) auto 1fr / 1fr auto;
   align-items: center;
   gap: 0 12px;
 }
@@ -287,7 +289,7 @@
 .aunty {
   grid-area: 3 / 1 / auto / span 2;
   justify-self: center;
-  width: min(210px, 23vh);
+  height: 100%;
 }
 
 .whisper {
@@ -695,6 +697,7 @@ p.quiet {
   .aunty {
     grid-area: 1 / 1;
     width: 62px;
+    height: auto;
   }
 
   .battery {
@@ -829,5 +832,66 @@ p.quiet {
 
   .panel:has(.pocket) .alone {
     display: none;
+  }
+}
+
+/* A laptop window, once the browser has taken its share. */
+@media (min-width: 900px) and (max-height: 820px) {
+  .panel {
+    gap: 12px;
+    padding: 18px 30px 12px;
+  }
+
+  .whisper {
+    margin-top: 16px;
+    padding: 10px 18px 8px;
+    font-size: 19px;
+  }
+
+  .you p {
+    font-size: 19px;
+  }
+
+  .you p + p {
+    font-size: 16px;
+  }
+
+  .phrase p:first-child {
+    font-size: 36px;
+    line-height: 1.35;
+  }
+
+  .phrase p + p {
+    font-size: 19px;
+  }
+
+  .notice {
+    padding: 4px 0 8px;
+  }
+
+  .quiet {
+    margin-top: 8px;
+    padding: 8px;
+  }
+
+  .dead {
+    width: min(120px, 12dvh);
+  }
+
+  .alone h2 {
+    margin-top: 10px;
+  }
+
+  .pocket {
+    gap: 6px;
+  }
+
+  .pocket button {
+    padding: 4px 14px 3px;
+  }
+
+  .pocket b {
+    font-size: 19px;
+    line-height: 1.25;
   }
 }
