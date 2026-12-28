@@ -1,5 +1,6 @@
 import type { NextRequest } from 'next/server'
 import { currentPlayer, games } from '@/data/server'
+import { isLang } from '@/voice/lang'
 import { sarvamWhenNeeded } from '@/voice/sarvam'
 import { isUuid } from '../checks'
 import { playTurn } from './turn'
@@ -16,6 +17,7 @@ export async function POST(request: NextRequest) {
   const turnKey = form?.get('turnKey')
   const clip = form?.get('clip')
   const phraseId = form?.get('phraseId')
+  const home = form?.get('home')
   const hasClip = clip instanceof Blob
   if (
     !isUuid(gameId) ||
@@ -32,6 +34,7 @@ export async function POST(request: NextRequest) {
     clip: hasClip ? clip : undefined,
     clipMs: Number(form?.get('clipMs')),
     phraseId: typeof phraseId === 'string' ? phraseId : undefined,
+    home: isLang(home) ? home : 'en',
     helped: form?.get('helped') !== 'false',
   })
   return Response.json(body, { status })

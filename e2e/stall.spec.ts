@@ -36,6 +36,21 @@ test.describe('with a microphone', () => {
     expect(requests.map((r) => r.spoken)).toEqual([true, true, true])
   })
 
+  test('shows what you said, and what it means', async ({ page }) => {
+    await openMarket(page, [
+      { kind: 'warmth', phraseId: 'ate', heard: 'ಊಟ ಆಯ್ತಾ' },
+      { kind: 'counter', heard: 'ಆ ಅಂಗಡಿಯಲ್ಲಿ ಕಡಿಮೆ ಇದೆ', meaning: 'उस दुकान में कम है' },
+    ])
+    await page.goto('/stall/morning')
+    const you = page.getByRole('status').filter({ hasText: 'You said' })
+    await speak(page)
+    await expect(you).toContainText('ಊಟ ಆಯ್ತಾ')
+    await expect(you).toContainText('खाना खाया?')
+    await speak(page)
+    await expect(you).toContainText('ಆ ಅಂಗಡಿಯಲ್ಲಿ ಕಡಿಮೆ ಇದೆ')
+    await expect(you).toContainText('उस दुकान में कम है')
+  })
+
   test('reloading in the middle keeps the price', async ({ page }) => {
     await openMarket(page, [...ROUND])
     await page.goto('/stall/morning')

@@ -60,7 +60,7 @@ export function createSarvam({ apiKey, fetch }: Options) {
           { role: 'user', content: user },
         ],
         temperature: 0,
-        max_tokens: 200,
+        max_tokens: 400,
         stream: false,
         // Thinking is on by default and would use up max_tokens before any answer is written.
         // The conversations model never thinks, and has no such setting.

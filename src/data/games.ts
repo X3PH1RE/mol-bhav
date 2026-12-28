@@ -10,6 +10,8 @@ export type Rpc = <T>(name: string, args: Record<string, unknown>) => Promise<T>
 
 export type TurnResult = {
   heard: string
+  /** Only for words that are not one of our phrases, in the language the player knows. */
+  meaning?: string
   state: GameState
   line: SpokenLine
   phraseId?: string

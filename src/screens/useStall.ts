@@ -31,7 +31,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 const isHaggle = (state: GameState): state is HaggleState => state.stall === 'morning' || state.stall === 'noon'
 
-type View = { state: GameState; line: Line; reply?: string }
+type View = { state: GameState; line: Line; reply?: { text: string; meaning?: string } }
 
 /** Everything that happens at a stall: opening it, talking, and hearing the answer. */
 export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: string) {
@@ -45,7 +45,8 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
   const [talker, setTalker] = useState<'seller' | 'rival' | 'aunty'>()
   const [notice, setNotice] = useState<string>()
   const [canSpeak, setCanSpeak] = useState(true)
-  const [heard, setHeard] = useState<string>()
+  /** The player's own words, and what they mean in the language they know. */
+  const [you, setYou] = useState<{ words: string; meaning?: string }>()
   /** Nobody has taught the selling phrases yet, so Manju anna's note starts open. */
   const startsOpen = stall === 'afternoon'
   const [pocketOpen, setPocketOpen] = useState(startsOpen)
@@ -131,21 +132,25 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
   /** `spoken` is the phrase being spoken for the player, which the answer waits for. */
   async function send(speech: Speech, spoken?: Promise<void>) {
     setPhase('thinking')
-    const [result] = await Promise.all([sendTurn(gameId.current, speech, coached || peeked), spoken])
+    const [result] = await Promise.all([
+      sendTurn(gameId.current, speech, { home: pair.home, helped: coached || peeked }),
+      spoken,
+    ])
     if ('error' in result) {
       if (result.error === 'limit') setCanSpeak(false)
       setNotice(NOTICES[result.error])
       setPhase('idle')
       return
     }
-    if ('clip' in speech) setHeard(result.heard)
+    const meaning = result.phraseId ? home.meanings[result.phraseId] : result.meaning
+    setYou({ words: result.heard, meaning })
     setPocketOpen(false)
     setPeeked(false)
     setSaid(result.phraseId !== undefined && result.phraseId === advice?.phraseId)
     const clip = result.reply
       ? `data:audio/mpeg;base64,${result.reply.audio}`
       : lineClip(learn, result.state, result.line)
-    await talk({ state: result.state, line: result.line, reply: result.reply?.text }, clip)
+    await talk({ state: result.state, line: result.line, reply: result.reply }, clip)
   }
 
   function interrupt() {
@@ -154,7 +159,7 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
     stopAudio()
     setTalker(undefined)
     setNotice(undefined)
-    setHeard(undefined)
+    setYou(undefined)
   }
 
   async function finishSpeaking() {
@@ -203,8 +208,8 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
     return { id, text: phrase.text, sound: soundGuide(phrase, pair.home), meaning: home.meanings[id] }
   }
   const speech = view && {
-    learn: view.reply ?? spokenLine(learn, view.state, view.line),
-    home: view.reply ? undefined : spokenLine(home, view.state, view.line),
+    learn: view.reply?.text ?? spokenLine(learn, view.state, view.line),
+    home: view.reply ? view.reply.meaning : spokenLine(home, view.state, view.line),
     from: view.line === 'rival_bids' ? 'rival' : 'seller',
   }
 
@@ -217,7 +222,7 @@ export function useStall(stall: PlaceId, pair: Pair, resumeId?: string, code?: s
     said,
     talker,
     notice,
-    heard,
+    you,
     canSpeak,
     pocket: stall !== 'morning' && (pocketOpen || !canSpeak) ? POCKETS[stall].map(withMeaning) : undefined,
     openPocket: () => {

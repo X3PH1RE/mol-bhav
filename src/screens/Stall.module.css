@@ -227,6 +227,42 @@
   padding: 28px 36px 20px;
 }
 
+/* The player's own words, on their side of the counter and pointing at the seller. */
+.you {
+  position: relative;
+  align-self: center;
+  max-width: 100%;
+  padding: 9px 22px 7px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+}
+
+.you::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(100% - 1px);
+  border: 12px solid transparent;
+  border-right-color: var(--ink);
+  border-left: 0;
+  transform: translateY(-50%);
+}
+
+.you p {
+  overflow-wrap: anywhere;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.you p + p {
+  color: var(--lilac);
+  font-size: 17px;
+  font-weight: 500;
+}
+
 .call {
   flex: 1;
   display: grid;
@@ -618,6 +654,31 @@ p.quiet {
     flex: none;
     gap: 14px;
     padding: 14px 20px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .you {
+    margin-top: -4px;
+    padding: 6px 16px 4px;
+  }
+
+  .you::before {
+    top: auto;
+    right: auto;
+    bottom: calc(100% - 1px);
+    left: 50%;
+    border: 12px solid transparent;
+    border-top: 0;
+    border-bottom-color: var(--ink);
+    transform: translateX(-50%);
+  }
+
+  .you p {
+    font-size: 17px;
+    line-height: 1.25;
+  }
+
+  .you p + p {
+    font-size: 15px;
   }
 
   .call {

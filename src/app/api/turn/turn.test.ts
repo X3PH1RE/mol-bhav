@@ -24,6 +24,7 @@ const spoken = (over: Partial<TurnInput> = {}): TurnInput => ({
   turnKey: crypto.randomUUID(),
   clip,
   clipMs: 1500,
+  home: 'hi',
   helped: true,
   ...over,
 })
@@ -85,14 +86,23 @@ describe('a spoken turn', () => {
   })
 })
 
+test('words the game does not know come back with their meaning', async () => {
+  sarvam.transcribe.mockResolvedValue('ಆ ಅಂಗಡಿಯಲ್ಲಿ ಕಡಿಮೆ ಇದೆ')
+  sarvam.askJson.mockResolvedValue({ kind: 'counter', meaning: 'उस दुकान में कम है' })
+  expect((await play(spoken())).body).toMatchObject({ heard: 'ಆ ಅಂಗಡಿಯಲ್ಲಿ ಕಡಿಮೆ ಇದೆ', meaning: 'उस दुकान में कम है' })
+})
+
 describe('small talk', () => {
   beforeEach(() => {
     sarvam.transcribe.mockResolvedValue('ಮಳೆ ಬರುತ್ತಾ')
-    sarvam.askJson.mockResolvedValue({ kind: 'offtopic', reply: 'ಹೌದು, ಬರುತ್ತೆ!' })
+    sarvam.askJson.mockResolvedValue({ kind: 'offtopic', reply: 'ಹೌದು, ಬರುತ್ತೆ!', reply_meaning: 'हाँ, होगी!' })
   })
   test("is answered in the seller's voice", async () => {
     const { body } = await play(spoken())
-    expect(body).toMatchObject({ line: 'small_talk', reply: { text: 'ಹೌದು, ಬರುತ್ತೆ!', audio: btoa('mp3') } })
+    expect(body).toMatchObject({
+      line: 'small_talk',
+      reply: { text: 'ಹೌದು, ಬರುತ್ತೆ!', meaning: 'हाँ, होगी!', audio: btoa('mp3') },
+    })
     expect(sarvam.speak).toHaveBeenCalledWith('ಹೌದು, ಬರುತ್ತೆ!', 'kn', 'chetan_kn_conversation')
   })
   test('falls back to the recorded line if the voice fails', async () => {

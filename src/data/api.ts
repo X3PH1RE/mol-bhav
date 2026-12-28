@@ -89,11 +89,12 @@ export async function deleteKhata() {
 export async function sendTurn(
   gameId: string,
   speech: Speech,
-  helped: boolean,
+  { home, helped }: { home: Lang; helped: boolean },
 ): Promise<TurnBody | { error: TurnError }> {
   const form = new FormData()
   form.set('gameId', gameId)
   form.set('turnKey', crypto.randomUUID())
+  form.set('home', home)
   form.set('helped', String(helped))
   if ('clip' in speech) {
     form.set('clip', speech.clip, 'clip')
