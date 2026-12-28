@@ -111,17 +111,20 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 
 ## Aunty, whispering advice in your ear
 
-| Punjabi                                       | English meaning                                                | Better way to say it |
-| --------------------------------------------- | -------------------------------------------------------------- | -------------------- |
-| ਹੁਣੇ ਪੈਸਿਆਂ ਦੀ ਗੱਲ ਨਾ ਕਰ। ਪਹਿਲਾਂ ਪੁੱਛ, ਰੋਟੀ ਖਾ ਲਈ?     | Don't talk about money yet. First ask if he has eaten.         |                      |
-| ਆਹਾ! ਇਹਨਾਂ ਨੂੰ ਘਰ ਜਾਣ ਦੀ ਕਾਹਲੀ ਹੈ। ਹੁਣ ਰੇਟ ਘੱਟ ਕਰਵਾ। | Aha! He's in a hurry to get home. Now get the price down.      |                      |
-| ਸ਼ਾਬਾਸ਼! ਇਸ ਤੋਂ ਵਧੀਆ ਰੇਟ ਨਹੀਂ ਮਿਲਣਾ। ਲੈ ਲੈ।           | Well done! You won't get a better price than this. Take it.    |                      |
-| ਵਾਹ! ਮੇਰੀ ਬੈਟਰੀ ਤਾਂ ਬੱਸ ਜਾਣ ਵਾਲੀ ਹੈ।               | Lovely! My battery is about to go.                             |                      |
-| ਕੋਈ ਗੱਲ ਨਹੀਂ। ਆਰਾਮ ਨਾਲ ਇੱਕ ਵਾਰ ਫੇਰ ਬੋਲ।             | Never mind. Take your time and say it once more.               |                      |
-| ਓਹੋ, ਪਿਆਰ ਨਾਲ ਗੱਲ ਕਰ! ਗੁੱਸੇ ਨਾਲ ਰੇਟ ਵਧਦਾ ਹੈ।         | Hey, speak kindly! Anger only pushes the price up.             |                      |
-| ਪੰਜਾਬੀ ਨਹੀਂ, ਇਹਨਾਂ ਦੀ ਬੋਲੀ ਵਿੱਚ ਬੋਲ। ਮੇਰੇ ਪਿੱਛੇ ਬੋਲ।     | Not in English, in their language. Repeat after me.            |                      |
-| ਸੁਣ, ਸਭ ਤੋਂ ਜ਼ਰੂਰੀ ਗੱਲ, ਕਦੇ ਵੀ ਇਹਨਾਂ ਨੂੰ ਇਹ ਨਾ...       | Listen, the most important thing is, never ever tell them...   |                      |
-| ਆਪਣਾ ਨਾਂ ਲਿਖਵਾ ਦੇ। ਕੱਲ੍ਹ ਇੱਥੋਂ ਹੀ ਸ਼ੁਰੂ ਕਰਾਂਗੇ!           | Get your name written down. Tomorrow we start from right here! |                      |
+| Punjabi                                         | English meaning                                                        | Better way to say it |
+| ----------------------------------------------- | ---------------------------------------------------------------------- | -------------------- |
+| ਹੈਲੋ! ਮੈਂ ਸੁਨੀਤਾ ਆਂਟੀ। ਬਜ਼ਾਰ ਵਿੱਚ ਮੈਂ ਫ਼ੋਨ 'ਤੇ ਤੇਰੇ ਨਾਲ ਰਹਾਂਗੀ। | Hello! It's Sunita aunty. I'll be on the phone with you at the market. |                      |
+| ਮੰਜੂ ਭਾਜੀ ਅੱਸੀ ਮੰਗਣਗੇ। ਪਚਵੰਜਾ ਤੋਂ ਵੱਧ ਨਾ ਦੇਈਂ!             | Manju anna will ask for eighty. Don't pay more than fifty-five!        |                      |
+| ਵਧੀਆ, ਤੇਰੀ ਆਵਾਜ਼ ਆ ਰਹੀ ਹੈ! ਚੱਲ, ਹੁਣ ਬਜ਼ਾਰ ਚੱਲੀਏ।       | Good, I can hear you! Come on, let's go to the market.                 |                      |
+| ਹੁਣੇ ਪੈਸਿਆਂ ਦੀ ਗੱਲ ਨਾ ਕਰ। ਪਹਿਲਾਂ ਪੁੱਛ, ਰੋਟੀ ਖਾ ਲਈ?       | Don't talk about money yet. First ask if he has eaten.                 |                      |
+| ਆਹਾ! ਇਹਨਾਂ ਨੂੰ ਘਰ ਜਾਣ ਦੀ ਕਾਹਲੀ ਹੈ। ਹੁਣ ਰੇਟ ਘੱਟ ਕਰਵਾ।   | Aha! He's in a hurry to get home. Now get the price down.              |                      |
+| ਸ਼ਾਬਾਸ਼! ਇਸ ਤੋਂ ਵਧੀਆ ਰੇਟ ਨਹੀਂ ਮਿਲਣਾ। ਲੈ ਲੈ।             | Well done! You won't get a better price than this. Take it.            |                      |
+| ਵਾਹ! ਮੇਰੀ ਬੈਟਰੀ ਤਾਂ ਬੱਸ ਜਾਣ ਵਾਲੀ ਹੈ।                 | Lovely! My battery is about to go.                                     |                      |
+| ਕੋਈ ਗੱਲ ਨਹੀਂ। ਆਰਾਮ ਨਾਲ ਇੱਕ ਵਾਰ ਫੇਰ ਬੋਲ।               | Never mind. Take your time and say it once more.                       |                      |
+| ਓਹੋ, ਪਿਆਰ ਨਾਲ ਗੱਲ ਕਰ! ਗੁੱਸੇ ਨਾਲ ਰੇਟ ਵਧਦਾ ਹੈ।           | Hey, speak kindly! Anger only pushes the price up.                     |                      |
+| ਪੰਜਾਬੀ ਨਹੀਂ, ਇਹਨਾਂ ਦੀ ਬੋਲੀ ਵਿੱਚ ਬੋਲ। ਮੇਰੇ ਪਿੱਛੇ ਬੋਲ।       | Not in English, in their language. Repeat after me.                    |                      |
+| ਸੁਣ, ਸਭ ਤੋਂ ਜ਼ਰੂਰੀ ਗੱਲ, ਕਦੇ ਵੀ ਇਹਨਾਂ ਨੂੰ ਇਹ ਨਾ...         | Listen, the most important thing is, never ever tell them...           |                      |
+| ਆਪਣਾ ਨਾਂ ਲਿਖਵਾ ਦੇ। ਕੱਲ੍ਹ ਇੱਥੋਂ ਹੀ ਸ਼ੁਰੂ ਕਰਾਂਗੇ!             | Get your name written down. Tomorrow we start from right here!         |                      |
 
 ## What a seller means when you speak the wrong language
 

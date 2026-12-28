@@ -111,17 +111,20 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 
 ## Aunty, whispering advice in your ear
 
-| Kannada                                             | English meaning                                                | Better way to say it |
-| --------------------------------------------------- | -------------------------------------------------------------- | -------------------- |
-| ಈಗಲೇ ದುಡ್ಡಿನ ಮಾತು ಬೇಡ. ಮೊದಲು ಕೇಳು, ಊಟ ಆಯ್ತಾ?           | Don't talk about money yet. First ask if he has eaten.         |                      |
-| ಆಹಾ! ಅವರಿಗೆ ಮನೆಗೆ ಹೋಗೋ ಆತುರ. ಈಗ ರೇಟು ಕಮ್ಮಿ ಮಾಡ್ಸು.         | Aha! He's in a hurry to get home. Now get the price down.      |                      |
-| ಶಭಾಷ್! ಇದಕ್ಕಿಂತ ಒಳ್ಳೆ ರೇಟು ಸಿಗಲ್ಲ. ತಗೋ.                    | Well done! You won't get a better price than this. Take it.    |                      |
-| ವಾವ್! ನನ್ನ ಬ್ಯಾಟರಿ ಇನ್ನೇನು ಹೋಗುತ್ತೆ.                       | Lovely! My battery is about to go.                             |                      |
-| ಪರವಾಗಿಲ್ಲ. ನಿಧಾನವಾಗಿ ಇನ್ನೊಂದ್ಸಲ ಹೇಳು.                     | Never mind. Take your time and say it once more.               |                      |
-| ಅಯ್ಯೋ, ಪ್ರೀತಿಯಿಂದ ಮಾತಾಡು! ಕೋಪ ಮಾಡ್ಕೊಂಡ್ರೆ ರೇಟು ಜಾಸ್ತಿ ಆಗುತ್ತೆ. | Hey, speak kindly! Anger only pushes the price up.             |                      |
-| ಕನ್ನಡ ಅಲ್ಲ, ಅವರ ಭಾಷೆಯಲ್ಲಿ ಮಾತಾಡು. ನಾನು ಹೇಳಿದ ಹಾಗೆ ಹೇಳು.    | Not in English, in their language. Repeat after me.            |                      |
-| ಕೇಳು, ತುಂಬಾ ಮುಖ್ಯವಾದ ವಿಷಯ, ಯಾವತ್ತೂ ಅವರಿಗೆ ಇದನ್ನ...        | Listen, the most important thing is, never ever tell them...   |                      |
-| ನಿನ್ನ ಹೆಸರು ಬರೆಸು. ನಾಳೆ ಇಲ್ಲಿಂದಲೇ ಶುರು ಮಾಡೋಣ!              | Get your name written down. Tomorrow we start from right here! |                      |
+| Kannada                                              | English meaning                                                        | Better way to say it |
+| ---------------------------------------------------- | ---------------------------------------------------------------------- | -------------------- |
+| ಹಲೋ! ನಾನು ಸುನೀತಾ ಆಂಟಿ. ಮಾರ್ಕೆಟ್‌ನಲ್ಲಿ ಫೋನಲ್ಲಿ ನಿನ್ನ ಜೊತೆ ಇರ್ತೀನಿ. | Hello! It's Sunita aunty. I'll be on the phone with you at the market. |                      |
+| ಮಂಜು ಅಣ್ಣ ಎಂಬತ್ತು ಕೇಳ್ತಾರೆ. ಐವತ್ತೈದಕ್ಕಿಂತ ಜಾಸ್ತಿ ಕೊಡಬೇಡ!      | Manju anna will ask for eighty. Don't pay more than fifty-five!        |                      |
+| ಸೂಪರ್, ನಿನ್ನ ಧ್ವನಿ ಕೇಳಿಸ್ತಿದೆ! ಬಾ, ಮಾರ್ಕೆಟ್‌ಗೆ ಹೋಗೋಣ.             | Good, I can hear you! Come on, let's go to the market.                 |                      |
+| ಈಗಲೇ ದುಡ್ಡಿನ ಮಾತು ಬೇಡ. ಮೊದಲು ಕೇಳು, ಊಟ ಆಯ್ತಾ?            | Don't talk about money yet. First ask if he has eaten.                 |                      |
+| ಆಹಾ! ಅವರಿಗೆ ಮನೆಗೆ ಹೋಗೋ ಆತುರ. ಈಗ ರೇಟು ಕಮ್ಮಿ ಮಾಡ್ಸು.          | Aha! He's in a hurry to get home. Now get the price down.              |                      |
+| ಶಭಾಷ್! ಇದಕ್ಕಿಂತ ಒಳ್ಳೆ ರೇಟು ಸಿಗಲ್ಲ. ತಗೋ.                     | Well done! You won't get a better price than this. Take it.            |                      |
+| ವಾವ್! ನನ್ನ ಬ್ಯಾಟರಿ ಇನ್ನೇನು ಹೋಗುತ್ತೆ.                        | Lovely! My battery is about to go.                                     |                      |
+| ಪರವಾಗಿಲ್ಲ. ನಿಧಾನವಾಗಿ ಇನ್ನೊಂದ್ಸಲ ಹೇಳು.                      | Never mind. Take your time and say it once more.                       |                      |
+| ಅಯ್ಯೋ, ಪ್ರೀತಿಯಿಂದ ಮಾತಾಡು! ಕೋಪ ಮಾಡ್ಕೊಂಡ್ರೆ ರೇಟು ಜಾಸ್ತಿ ಆಗುತ್ತೆ.  | Hey, speak kindly! Anger only pushes the price up.                     |                      |
+| ಕನ್ನಡ ಅಲ್ಲ, ಅವರ ಭಾಷೆಯಲ್ಲಿ ಮಾತಾಡು. ನಾನು ಹೇಳಿದ ಹಾಗೆ ಹೇಳು.     | Not in English, in their language. Repeat after me.                    |                      |
+| ಕೇಳು, ತುಂಬಾ ಮುಖ್ಯವಾದ ವಿಷಯ, ಯಾವತ್ತೂ ಅವರಿಗೆ ಇದನ್ನ...         | Listen, the most important thing is, never ever tell them...           |                      |
+| ನಿನ್ನ ಹೆಸರು ಬರೆಸು. ನಾಳೆ ಇಲ್ಲಿಂದಲೇ ಶುರು ಮಾಡೋಣ!               | Get your name written down. Tomorrow we start from right here!         |                      |
 
 ## What a seller means when you speak the wrong language
 

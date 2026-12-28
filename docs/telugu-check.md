@@ -111,17 +111,20 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 
 ## Aunty, whispering advice in your ear
 
-| Telugu                                      | English meaning                                                | Better way to say it |
-| ------------------------------------------- | -------------------------------------------------------------- | -------------------- |
-| ఇప్పుడే డబ్బు మాట వద్దు. ముందు అడుగు, భోజనం అయిందా? | Don't talk about money yet. First ask if he has eaten.         |                      |
-| ఆహా! ఆయనకి ఇంటికి వెళ్ళే తొందర. ఇప్పుడు ధర తగ్గించమను. | Aha! He's in a hurry to get home. Now get the price down.      |                      |
-| శభాష్! ఇంతకంటే మంచి ధర దొరకదు. తీసుకో.             | Well done! You won't get a better price than this. Take it.    |                      |
-| భలే! నా బ్యాటరీ అయిపోబోతోంది.                         | Lovely! My battery is about to go.                             |                      |
-| పర్వాలేదు. నిదానంగా ఇంకోసారి చెప్పు.                   | Never mind. Take your time and say it once more.               |                      |
-| అయ్యో, ప్రేమగా మాట్లాడు! కోపంతో ధర పెరుగుతుంది.         | Hey, speak kindly! Anger only pushes the price up.             |                      |
-| తెలుగు కాదు, వాళ్ళ భాషలో మాట్లాడు. నేను చెప్పినట్టు చెప్పు. | Not in English, in their language. Repeat after me.            |                      |
-| విను, అన్నిటికంటే ముఖ్యమైన విషయం, ఎప్పుడూ వాళ్ళకి ఇది... | Listen, the most important thing is, never ever tell them...   |                      |
-| నీ పేరు రాయించుకో. రేపు ఇక్కడి నుంచే మొదలుపెడదాం!       | Get your name written down. Tomorrow we start from right here! |                      |
+| Telugu                                         | English meaning                                                        | Better way to say it |
+| ---------------------------------------------- | ---------------------------------------------------------------------- | -------------------- |
+| హలో! నేను సునీత ఆంటీని. మార్కెట్‌లో ఫోన్‌లో నీతోనే ఉంటాను.      | Hello! It's Sunita aunty. I'll be on the phone with you at the market. |                      |
+| మంజు అన్న ఎనభై అడుగుతాడు. యాభై ఐదు కంటే ఎక్కువ ఇవ్వకు! | Manju anna will ask for eighty. Don't pay more than fifty-five!        |                      |
+| భలే, నీ గొంతు వినిపిస్తోంది! పద, మార్కెట్‌కి వెళ్దాం.           | Good, I can hear you! Come on, let's go to the market.                 |                      |
+| ఇప్పుడే డబ్బు మాట వద్దు. ముందు అడుగు, భోజనం అయిందా?    | Don't talk about money yet. First ask if he has eaten.                 |                      |
+| ఆహా! ఆయనకి ఇంటికి వెళ్ళే తొందర. ఇప్పుడు ధర తగ్గించమను.    | Aha! He's in a hurry to get home. Now get the price down.              |                      |
+| శభాష్! ఇంతకంటే మంచి ధర దొరకదు. తీసుకో.                | Well done! You won't get a better price than this. Take it.            |                      |
+| భలే! నా బ్యాటరీ అయిపోబోతోంది.                            | Lovely! My battery is about to go.                                     |                      |
+| పర్వాలేదు. నిదానంగా ఇంకోసారి చెప్పు.                      | Never mind. Take your time and say it once more.                       |                      |
+| అయ్యో, ప్రేమగా మాట్లాడు! కోపంతో ధర పెరుగుతుంది.            | Hey, speak kindly! Anger only pushes the price up.                     |                      |
+| తెలుగు కాదు, వాళ్ళ భాషలో మాట్లాడు. నేను చెప్పినట్టు చెప్పు.    | Not in English, in their language. Repeat after me.                    |                      |
+| విను, అన్నిటికంటే ముఖ్యమైన విషయం, ఎప్పుడూ వాళ్ళకి ఇది...    | Listen, the most important thing is, never ever tell them...           |                      |
+| నీ పేరు రాయించుకో. రేపు ఇక్కడి నుంచే మొదలుపెడదాం!          | Get your name written down. Tomorrow we start from right here!         |                      |
 
 ## What a seller means when you speak the wrong language
 

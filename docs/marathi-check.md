@@ -111,17 +111,20 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 
 ## Aunty, whispering advice in your ear
 
-| Marathi                                         | English meaning                                                | Better way to say it |
-| ----------------------------------------------- | -------------------------------------------------------------- | -------------------- |
-| आत्ताच पैशांचं बोलू नकोस. आधी विचार, जेवलात का?       | Don't talk about money yet. First ask if he has eaten.         |                      |
-| अहा! त्यांना घरी जायची घाई आहे. आता भाव कमी करून घे. | Aha! He's in a hurry to get home. Now get the price down.      |                      |
-| शाब्बास! यापेक्षा चांगला भाव मिळणार नाही. घेऊन टाक.  | Well done! You won't get a better price than this. Take it.    |                      |
-| वा! माझी बॅटरी आता संपणारच आहे.                    | Lovely! My battery is about to go.                             |                      |
-| काही हरकत नाही. सावकाश, पुन्हा एकदा बोल.          | Never mind. Take your time and say it once more.               |                      |
-| अरे, प्रेमाने बोल! रागावलं की भाव वाढतो.             | Hey, speak kindly! Anger only pushes the price up.             |                      |
-| मराठी नाही, त्यांच्या भाषेत बोल. माझ्यामागे म्हण.      | Not in English, in their language. Repeat after me.            |                      |
-| ऐक, सगळ्यात महत्त्वाची गोष्ट, त्यांना कधीच हे...       | Listen, the most important thing is, never ever tell them...   |                      |
-| तुझं नाव लिहून ठेव. उद्या इथूनच सुरुवात करू!             | Get your name written down. Tomorrow we start from right here! |                      |
+| Marathi                                           | English meaning                                                        | Better way to say it |
+| ------------------------------------------------- | ---------------------------------------------------------------------- | -------------------- |
+| हॅलो! मी सुनीता आंटी. बाजारात मी फोनवर तुझ्यासोबत असेन. | Hello! It's Sunita aunty. I'll be on the phone with you at the market. |                      |
+| मंजू दादा ऐंशी मागतील. पंचावन्नपेक्षा जास्त देऊ नकोस!      | Manju anna will ask for eighty. Don't pay more than fifty-five!        |                      |
+| छान, तुझा आवाज येतोय! चल, आता बाजारात जाऊ.          | Good, I can hear you! Come on, let's go to the market.                 |                      |
+| आत्ताच पैशांचं बोलू नकोस. आधी विचार, जेवलात का?         | Don't talk about money yet. First ask if he has eaten.                 |                      |
+| अहा! त्यांना घरी जायची घाई आहे. आता भाव कमी करून घे.   | Aha! He's in a hurry to get home. Now get the price down.              |                      |
+| शाब्बास! यापेक्षा चांगला भाव मिळणार नाही. घेऊन टाक.    | Well done! You won't get a better price than this. Take it.            |                      |
+| वा! माझी बॅटरी आता संपणारच आहे.                      | Lovely! My battery is about to go.                                     |                      |
+| काही हरकत नाही. सावकाश, पुन्हा एकदा बोल.            | Never mind. Take your time and say it once more.                       |                      |
+| अरे, प्रेमाने बोल! रागावलं की भाव वाढतो.               | Hey, speak kindly! Anger only pushes the price up.                     |                      |
+| मराठी नाही, त्यांच्या भाषेत बोल. माझ्यामागे म्हण.        | Not in English, in their language. Repeat after me.                    |                      |
+| ऐक, सगळ्यात महत्त्वाची गोष्ट, त्यांना कधीच हे...         | Listen, the most important thing is, never ever tell them...           |                      |
+| तुझं नाव लिहून ठेव. उद्या इथूनच सुरुवात करू!               | Get your name written down. Tomorrow we start from right here!         |                      |
 
 ## What a seller means when you speak the wrong language
 

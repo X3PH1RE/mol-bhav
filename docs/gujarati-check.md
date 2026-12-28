@@ -111,17 +111,20 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 
 ## Aunty, whispering advice in your ear
 
-| Gujarati                                    | English meaning                                                | Better way to say it |
-| ------------------------------------------- | -------------------------------------------------------------- | -------------------- |
-| હમણાં પૈસાની વાત ન કર. પહેલાં પૂછ, જમી લીધું?      | Don't talk about money yet. First ask if he has eaten.         |                      |
-| અહા! એમને ઘરે જવાની ઉતાવળ છે. હવે ભાવ ઓછો કરાવ. | Aha! He's in a hurry to get home. Now get the price down.      |                      |
-| શાબાશ! આનાથી સારો ભાવ નહીં મળે. લઈ લે.         | Well done! You won't get a better price than this. Take it.    |                      |
-| વાહ! મારી બેટરી હવે જવાની જ છે.                | Lovely! My battery is about to go.                             |                      |
-| કંઈ વાંધો નહીં. શાંતિથી ફરી એક વાર બોલ.         | Never mind. Take your time and say it once more.               |                      |
-| અરે, પ્રેમથી વાત કર! ગુસ્સાથી ભાવ વધે.            | Hey, speak kindly! Anger only pushes the price up.             |                      |
-| ગુજરાતી નહીં, એમની ભાષામાં બોલ. મારી પાછળ બોલ. | Not in English, in their language. Repeat after me.            |                      |
-| સાંભળ, સૌથી જરૂરી વાત, ક્યારેય એમને આ...         | Listen, the most important thing is, never ever tell them...   |                      |
-| તારું નામ લખાવી દે. કાલે અહીંથી જ શરૂ કરીશું!       | Get your name written down. Tomorrow we start from right here! |                      |
+| Gujarati                                         | English meaning                                                        | Better way to say it |
+| ------------------------------------------------ | ---------------------------------------------------------------------- | -------------------- |
+| હેલો! હું સુનીતા આંટી. બજારમાં હું ફોન પર તારી સાથે રહીશ. | Hello! It's Sunita aunty. I'll be on the phone with you at the market. |                      |
+| મંજુભાઈ એંસી માગશે. પંચાવનથી વધારે ન આપીશ!             | Manju anna will ask for eighty. Don't pay more than fifty-five!        |                      |
+| સરસ, તારો અવાજ આવે છે! ચાલ, હવે બજાર જઈએ.           | Good, I can hear you! Come on, let's go to the market.                 |                      |
+| હમણાં પૈસાની વાત ન કર. પહેલાં પૂછ, જમી લીધું?           | Don't talk about money yet. First ask if he has eaten.                 |                      |
+| અહા! એમને ઘરે જવાની ઉતાવળ છે. હવે ભાવ ઓછો કરાવ.      | Aha! He's in a hurry to get home. Now get the price down.              |                      |
+| શાબાશ! આનાથી સારો ભાવ નહીં મળે. લઈ લે.              | Well done! You won't get a better price than this. Take it.            |                      |
+| વાહ! મારી બેટરી હવે જવાની જ છે.                     | Lovely! My battery is about to go.                                     |                      |
+| કંઈ વાંધો નહીં. શાંતિથી ફરી એક વાર બોલ.              | Never mind. Take your time and say it once more.                       |                      |
+| અરે, પ્રેમથી વાત કર! ગુસ્સાથી ભાવ વધે.                 | Hey, speak kindly! Anger only pushes the price up.                     |                      |
+| ગુજરાતી નહીં, એમની ભાષામાં બોલ. મારી પાછળ બોલ.      | Not in English, in their language. Repeat after me.                    |                      |
+| સાંભળ, સૌથી જરૂરી વાત, ક્યારેય એમને આ...              | Listen, the most important thing is, never ever tell them...           |                      |
+| તારું નામ લખાવી દે. કાલે અહીંથી જ શરૂ કરીશું!            | Get your name written down. Tomorrow we start from right here!         |                      |
 
 ## What a seller means when you speak the wrong language
 
