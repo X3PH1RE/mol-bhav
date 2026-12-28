@@ -9,6 +9,8 @@ import { startRival } from '../src/engine/rival'
 import { startSell } from '../src/engine/sell'
 import { STALLS } from '../src/engine/stalls'
 import type { GameState, Move, PlaceId } from '../src/engine/types'
+import type { Lang } from '../src/voice/lang'
+import { NAMES } from '../src/voice/names'
 
 const GAME = '11111111-1111-4111-8111-111111111111'
 const b64 = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url')
@@ -165,4 +167,28 @@ export async function openMarket(page: Page, says: Said[] = []) {
     })
   })
   return { requests, failures, day, khata, account }
+}
+
+/** From the welcome page to aunty's call. */
+export async function chooseLanguages(page: Page, { home, learn }: Pair = DEFAULT_PAIR) {
+  await page.getByRole('link', { name: 'Start' }).click()
+  const pick = (question: string, lang: Lang) =>
+    page.getByRole('region', { name: question }).getByRole('button', { name: NAMES[lang].name, exact: true })
+  await pick('I speak', home).click()
+  await pick('Teach me', learn).click()
+  await page.getByRole('button', { name: 'Go to the market' }).click()
+  await page.waitForURL('**/call')
+}
+
+/** Picks up and listens to this many steps of the call. */
+export async function auntyCalls(page: Page, steps: number) {
+  await page.getByRole('button', { name: 'Pick up' }).click()
+  for (let i = 1; i < steps; i++) await page.getByRole('button', { name: 'Next' }).click()
+}
+
+/** The quickest way from the welcome page to the first stall. */
+export async function reachFirstStall(page: Page, pair?: Pair) {
+  await page.goto('/')
+  await chooseLanguages(page, pair)
+  await page.getByRole('link', { name: 'Skip the call' }).click()
 }

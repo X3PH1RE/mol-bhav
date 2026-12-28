@@ -121,7 +121,8 @@ test('the khata shows what has been earned', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
 })
 
-test('deleting a khata asks first', async ({ page }) => {
+test('deleting a khata asks first, and then starts from the welcome', async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: 'pair', value: 'hi.kn', url: baseURL! }])
   const market = await openMarket(page)
   market.account.guest = false
   await page.goto('/khata')
@@ -130,7 +131,7 @@ test('deleting a khata asks first', async ({ page }) => {
   expect(market.account.deleted).toBe(false)
   await page.getByRole('button', { name: 'Delete my khata' }).click()
   await page.getByRole('button', { name: 'Delete everything' }).click()
-  await expect(page).toHaveURL('/')
+  await expect(page.getByRole('link', { name: 'Start' })).toBeVisible()
   expect(market.account.deleted).toBe(true)
 })
 
@@ -138,8 +139,7 @@ test('signing in on a new device opens the language they were learning', async (
   const market = await openMarket(page)
   market.account.pair = { home: 'en', learn: 'ta' }
   await page.goto('/')
-  await page.getByRole('button', { name: 'Next' }).waitFor()
-  await page.getByRole('link', { name: 'Open my khata' }).click()
+  await page.getByRole('link', { name: 'I already have an account' }).click()
   await expect(page).toHaveURL(/signup/)
   await signUp(page, OLD_FRIEND)
   await expect(page.getByText('Learning தமிழ்')).toBeVisible()

@@ -10,7 +10,7 @@ import { fetchKhata, type OpenKhata } from '@/data/api'
 import { totals } from '@/data/khata'
 import type { Pair } from '@/data/languages'
 import { htmlLang } from '@/voice/lang'
-import { SaveForm } from './SaveForm'
+import { emailCodes, SaveForm } from './SaveForm'
 import styles from './Signup.module.css'
 
 const count = (n: number, thing: string) => `${n} ${thing}${n === 1 ? '' : 's'}`
@@ -69,9 +69,13 @@ export function Signup({ pair, fromGoogle }: { pair: Pair; fromGoogle: boolean }
               </div>
             )}
             <SaveForm
-              problem={fromGoogle ? 'Google did not finish signing you in. Try again, or use your email.' : undefined}
+              problem={
+                fromGoogle
+                  ? `Google did not finish signing you in. Try again${emailCodes() ? ', or use your email' : ''}.`
+                  : undefined
+              }
             />
-            <Link href="/market" className={styles.later}>
+            <Link href="/" className={styles.later}>
               Not now
             </Link>
           </>

@@ -12,6 +12,8 @@ async function problems(page: Page) {
 /** Every page, and something on it that shows it has finished loading. */
 const PAGES = [
   ['/', '', 'heading'],
+  ['/languages', '', 'heading'],
+  ['/call', '', 'heading'],
   ['/market', 'Haggle again', 'link'],
   ['/stall/morning', 'Tap and say it', 'button'],
   ['/stall/noon', 'Tap and say it', 'button'],
@@ -61,9 +63,12 @@ test('a whole round can be played with only the keyboard', async ({ page }) => {
     throw new Error(`Tab never reached ${name}`)
   }
   await page.goto('/')
+  await press('Start')
+  await press('Go to the market')
+  await press('Pick up')
   await press('Next')
-  await press('Enter the market')
-  await press('Start haggling')
+  await press('Next')
+  await press('Skip the call')
   for (const price of [70, 55]) {
     await press("Can't talk now? Say it for me")
     await expect(page.getByRole('img', { name: `${price} rupees on the other` })).toBeVisible()

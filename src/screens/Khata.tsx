@@ -9,7 +9,7 @@ import { learnPack } from '@/content'
 import { signOut } from '@/data/account'
 import { collectGuest, deleteKhata, fetchKhata, type OpenKhata } from '@/data/api'
 import { phraseStatus, streak, totals, week } from '@/data/khata'
-import type { Pair } from '@/data/languages'
+import { NO_PAIR_COOKIE, type Pair } from '@/data/languages'
 import { NAMES } from '@/voice/names'
 import { htmlLang } from '@/voice/lang'
 import styles from './Khata.module.css'
@@ -113,6 +113,7 @@ function Leave() {
     try {
       if (remove) await deleteKhata()
       await signOut()
+      document.cookie = NO_PAIR_COOKIE
       router.push('/')
     } catch {
       setFailed(true)

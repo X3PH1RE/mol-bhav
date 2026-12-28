@@ -23,6 +23,9 @@ export function choose(pair: Pair, side: keyof Pair, lang: Lang): Pair {
   return { ...pair, [other]: pair[other] === lang ? pair[side] : pair[other], [side]: lang }
 }
 
+/** For someone who has left, so the next visit starts from the welcome. */
+export const NO_PAIR_COOKIE = `${PAIR_COOKIE}=; path=/; max-age=0`
+
 const A_YEAR = 60 * 60 * 24 * 365
 export const pairCookie = ({ home, learn }: Pair) =>
   `${PAIR_COOKIE}=${home}.${learn}; path=/; max-age=${A_YEAR}; samesite=lax`

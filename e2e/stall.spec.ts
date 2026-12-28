@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { learnPack } from '../src/content'
-import { openMarket } from './market'
+import { chooseLanguages, openMarket, reachFirstStall } from './market'
 
 const ROUND = [
   { kind: 'warmth', phraseId: 'ate' },
@@ -20,10 +20,7 @@ async function speak(page: Page) {
 test.describe('with a microphone', () => {
   test('from the first screen to tomatoes for 55', async ({ page }) => {
     const { requests } = await openMarket(page, [...ROUND])
-    await page.goto('/')
-    await page.getByRole('button', { name: 'Next' }).click()
-    await page.getByRole('button', { name: 'Enter the market' }).click()
-    await page.getByRole('link', { name: 'Start haggling' }).click()
+    await reachFirstStall(page)
 
     await expect(price(page, 80)).toBeVisible()
     await speak(page)
@@ -130,6 +127,8 @@ test('if the stall cannot open, the player can try again', async ({ page }) => {
 
 for (const path of [
   '/',
+  '/languages',
+  '/call',
   '/market',
   '/stall/morning',
   '/battery',
@@ -147,7 +146,7 @@ for (const path of [
   })
 }
 
-test('the tap that enters the market switches the sound on, so the first greeting can be heard', async ({ page }) => {
+test('the first tap switches the sound on, so aunty can be heard', async ({ page }) => {
   await openMarket(page)
   await page.addInitScript(() => {
     const played: string[] = []
@@ -157,9 +156,8 @@ test('the tap that enters the market switches the sound on, so the first greetin
     }
   })
   await page.goto('/')
-  await page.getByRole('button', { name: 'Next' }).click()
-  await page.getByRole('button', { name: 'Enter the market' }).click()
-  await page.getByRole('link', { name: 'Start haggling' }).waitFor()
+  await chooseLanguages(page)
+  await page.getByRole('button', { name: 'Pick up' }).waitFor()
   const played = await page.evaluate(() => (window as unknown as { played: string[] }).played)
   expect(played[0]).toContain('data:audio/wav')
 })
