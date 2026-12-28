@@ -208,6 +208,13 @@ export function Stall({ stall, pair, resumeId, challenge }: Props) {
       </div>
 
       <section className={styles.panel}>
+        {s.you && (
+          <div className={`pop ${styles.you}`} role="status">
+            <span className={styles.hidden}>You said: </span>
+            <p lang={htmlLang(pair.learn)}>{s.you.words}</p>
+            {s.you.meaning && <p lang={htmlLang(pair.home)}>{s.you.meaning}</p>}
+          </div>
+        )}
         {rival ? (
           <div className={styles.alone}>
             <Tomato className={styles.dead} />
@@ -316,12 +323,7 @@ export function Stall({ stall, pair, resumeId, challenge }: Props) {
               </ul>
             )}
             <p role="status" className={styles.notice}>
-              {s.notice ??
-                (s.heard && (
-                  <>
-                    You said: <span lang={htmlLang(pair.learn)}>{s.heard}</span>
-                  </>
-                ))}
+              {s.notice}
             </p>
             {s.canSpeak ? (
               <>

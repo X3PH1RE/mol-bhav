@@ -28,7 +28,7 @@ export const CHALLENGE = { code: 'abcdefgh', stall: 'noon', lang: 'kn', ask: 90,
 export const CODE = '123456'
 export const OLD_FRIEND = 'old@example.com'
 
-type Said = Move & { phraseId?: string }
+type Said = Move & { phraseId?: string; heard?: string; meaning?: string }
 
 /** Stands in for Supabase and our two routes. The haggling itself is the real engine. */
 export async function openMarket(page: Page, says: Said[] = []) {
@@ -154,7 +154,14 @@ export async function openMarket(page: Page, says: Said[] = []) {
     helped ||= usedHelp
     if (state.status === 'deal') day[state.stall] = { asked: state.ask, paid: state.paid!, helped }
     await route.fulfill({
-      json: { heard: '...', state, line: next.line, phraseId: move.phraseId, wrongLanguage: false },
+      json: {
+        heard: move.heard ?? '...',
+        meaning: move.meaning,
+        state,
+        line: next.line,
+        phraseId: move.phraseId,
+        wrongLanguage: false,
+      },
     })
   })
   return { requests, failures, day, khata, account }

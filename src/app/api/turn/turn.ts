@@ -4,6 +4,7 @@ import type { GameStore, TurnResult } from '@/data/games'
 import { play } from '@/engine/game'
 import type { GameState, PlaceId, StallId } from '@/engine/types'
 import { judge } from '@/voice/judge'
+import type { Lang } from '@/voice/lang'
 import type { Sarvam } from '@/voice/sarvam'
 import { sellerVoice } from '@/voice/voices'
 
@@ -19,6 +20,8 @@ export type TurnInput = {
   clip?: Blob
   clipMs?: number
   phraseId?: string
+  /** The language the player knows. */
+  home: Lang
   /** True if the phrase was on screen or whispered. */
   helped: boolean
 }
@@ -26,7 +29,7 @@ export type TurnInput = {
 type Deps = { store: GameStore; sarvam: Pick<Sarvam, 'transcribe' | 'askJson' | 'speak'> }
 export type TurnError = 'silent' | 'limit' | 'slow' | 'busy' | 'missing' | 'bad_request'
 /** `reply` is a freshly spoken answer (base64 MP3). Without it, play the recording for `line`. */
-export type TurnBody = TurnResult & { reply?: { text: string; audio: string } }
+export type TurnBody = TurnResult & { reply?: { text: string; meaning?: string; audio: string } }
 type Response = { status: number; body: TurnBody | { error: TurnError } }
 
 const refuse = (status: number, error: TurnError): Response => ({ status, body: { error } })
@@ -79,7 +82,7 @@ export async function playTurn({ store, sarvam }: Deps, user: string, input: Tur
   if (clip) {
     const listen = async (before: GameState) => {
       const words = await sarvam.transcribe(clip, pack.lang, keyterms(pack, before.stall))
-      return { words, verdict: words.trim() ? await judge(words, pack, before, sarvam.askJson) : null }
+      return { words, verdict: words.trim() ? await judge(words, pack, before, input.home, sarvam.askJson) : null }
     }
     try {
       const result = await within(PATIENCE_MS, listen(state))
@@ -102,6 +105,7 @@ export async function playTurn({ store, sarvam }: Deps, user: string, input: Tur
   const next = play(state, verdict.move)
   const result: TurnResult = {
     heard,
+    ...(verdict.meaning && { meaning: verdict.meaning }),
     state: next.state,
     line: verdict.wrongLanguage ? 'nudge' : next.line,
     ...(verdict.phraseId && { phraseId: verdict.phraseId }),
@@ -113,5 +117,5 @@ export async function playTurn({ store, sarvam }: Deps, user: string, input: Tur
   const chatty = state.stall === 'morning' || state.stall === 'noon'
   if (result.line !== 'small_talk' || !verdict.reply || !chatty) return { status: 200, body: result }
   const reply = await speakReply(sarvam, verdict.reply, pack, state.stall)
-  return { status: 200, body: reply ? { ...result, reply } : result }
+  return { status: 200, body: reply ? { ...result, reply: { ...reply, meaning: verdict.replyMeaning } } : result }
 }
