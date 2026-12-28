@@ -111,17 +111,20 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 
 ## Aunty, whispering advice in your ear
 
-| Odia                                       | English meaning                                                | Better way to say it |
-| ------------------------------------------ | -------------------------------------------------------------- | -------------------- |
-| ଏବେ ପଇସା କଥା କୁହ ନାହିଁ। ଆଗେ ପଚାର, ଖାଇଲେଣି?     | Don't talk about money yet. First ask if he has eaten.         |                      |
-| ଆହା! ତାଙ୍କର ଘରକୁ ଯିବାର ତରତର ଅଛି। ଏବେ ଦାମ କମାଅ। | Aha! He's in a hurry to get home. Now get the price down.      |                      |
-| ସାବାସ! ଏହାଠାରୁ ଭଲ ଦାମ ମିଳିବ ନାହିଁ। ନେଇ ନିଅ।      | Well done! You won't get a better price than this. Take it.    |                      |
-| ବାଃ! ମୋ ବ୍ୟାଟେରୀ ଏବେ ସରିଯିବ।                  | Lovely! My battery is about to go.                             |                      |
-| କିଛି ନାହିଁ। ଧୀରେ ଧୀରେ ଆଉ ଥରେ କୁହ।               | Never mind. Take your time and say it once more.               |                      |
-| ଆରେ, ସ୍ନେହରେ କଥା ହୁଅ! ରାଗିଲେ ଦାମ ବଢ଼େ।         | Hey, speak kindly! Anger only pushes the price up.             |                      |
-| ଓଡ଼ିଆ ନୁହେଁ, ତାଙ୍କ ଭାଷାରେ କୁହ। ମୋ ପଛେ ପଛେ କୁହ।    | Not in English, in their language. Repeat after me.            |                      |
-| ଶୁଣ, ସବୁଠାରୁ ଜରୁରୀ କଥା, କେବେ ବି ତାଙ୍କୁ ଏହା...     | Listen, the most important thing is, never ever tell them...   |                      |
-| ତୁମ ନାଁ ଲେଖାଇ ଦିଅ। କାଲି ଏଇଠାରୁ ଆରମ୍ଭ କରିବା!       | Get your name written down. Tomorrow we start from right here! |                      |
+| Odia                                             | English meaning                                                        | Better way to say it |
+| ------------------------------------------------ | ---------------------------------------------------------------------- | -------------------- |
+| ହେଲୋ! ମୁଁ ସୁନୀତା ଆଣ୍ଟି। ବଜାରରେ ମୁଁ ଫୋନରେ ତୁମ ସାଙ୍ଗରେ ରହିବି। | Hello! It's Sunita aunty. I'll be on the phone with you at the market. |                      |
+| ମଞ୍ଜୁ ଭାଇ ଅଶୀ ମାଗିବେ। ପଞ୍ଚାବନରୁ ଅଧିକ ଦିଅ ନାହିଁ!           | Manju anna will ask for eighty. Don't pay more than fifty-five!        |                      |
+| ବଢ଼ିଆ, ତୁମ ସ୍ୱର ଶୁଭୁଛି! ଚାଲ, ଏବେ ବଜାରକୁ ଯିବା।             | Good, I can hear you! Come on, let's go to the market.                 |                      |
+| ଏବେ ପଇସା କଥା କୁହ ନାହିଁ। ଆଗେ ପଚାର, ଖାଇଲେଣି?           | Don't talk about money yet. First ask if he has eaten.                 |                      |
+| ଆହା! ତାଙ୍କର ଘରକୁ ଯିବାର ତରତର ଅଛି। ଏବେ ଦାମ କମାଅ।       | Aha! He's in a hurry to get home. Now get the price down.              |                      |
+| ସାବାସ! ଏହାଠାରୁ ଭଲ ଦାମ ମିଳିବ ନାହିଁ। ନେଇ ନିଅ।            | Well done! You won't get a better price than this. Take it.            |                      |
+| ବାଃ! ମୋ ବ୍ୟାଟେରୀ ଏବେ ସରିଯିବ।                        | Lovely! My battery is about to go.                                     |                      |
+| କିଛି ନାହିଁ। ଧୀରେ ଧୀରେ ଆଉ ଥରେ କୁହ।                     | Never mind. Take your time and say it once more.                       |                      |
+| ଆରେ, ସ୍ନେହରେ କଥା ହୁଅ! ରାଗିଲେ ଦାମ ବଢ଼େ।               | Hey, speak kindly! Anger only pushes the price up.                     |                      |
+| ଓଡ଼ିଆ ନୁହେଁ, ତାଙ୍କ ଭାଷାରେ କୁହ। ମୋ ପଛେ ପଛେ କୁହ।          | Not in English, in their language. Repeat after me.                    |                      |
+| ଶୁଣ, ସବୁଠାରୁ ଜରୁରୀ କଥା, କେବେ ବି ତାଙ୍କୁ ଏହା...           | Listen, the most important thing is, never ever tell them...           |                      |
+| ତୁମ ନାଁ ଲେଖାଇ ଦିଅ। କାଲି ଏଇଠାରୁ ଆରମ୍ଭ କରିବା!             | Get your name written down. Tomorrow we start from right here!         |                      |
 
 ## What a seller means when you speak the wrong language
 

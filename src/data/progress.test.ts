@@ -6,7 +6,7 @@ import { play } from '@/engine/game'
 import { COST } from '@/engine/sell'
 import type { Move, PlaceId } from '@/engine/types'
 import { gameStore, type GameStore } from './games'
-import { saved, verdict, type Day } from './progress'
+import { nextStop, saved, verdict, type Day } from './progress'
 import { testDb } from './testDb'
 
 let database: Awaited<ReturnType<typeof testDb>>
@@ -154,4 +154,16 @@ test("Manju anna's note is enough to sell for 55", async () => {
   expect(POCKETS.afternoon).toEqual(['cooking', 'very_fresh', 'not_less', 'take_it'])
   const moves = ['not_less', 'not_less', 'cooking', 'very_fresh', 'not_less', 'take_it'].map(say)
   expect((await round('afternoon', moves)).paid).toBe(55)
+})
+
+test('the next stop is the first one not played today', () => {
+  const deal = { asked: 80, paid: 55, helped: false }
+  const day: Day = { morning: null, noon: null, afternoon: null, evening: null, stickers: [] }
+  expect(nextStop(day)).toBe('morning')
+  expect(nextStop({ ...day, morning: deal })).toBe('noon')
+  // A friend's challenge can open the second stall first.
+  expect(nextStop({ ...day, noon: deal })).toBe('morning')
+  expect(nextStop({ ...day, morning: deal, noon: deal })).toBe('afternoon')
+  expect(nextStop({ ...day, morning: deal, noon: deal, afternoon: deal })).toBe('evening')
+  expect(nextStop({ ...day, morning: deal, noon: deal, afternoon: deal, evening: deal })).toBeUndefined()
 })

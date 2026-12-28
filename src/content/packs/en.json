@@ -187,6 +187,9 @@
     "nudge": "Speak in English!"
   },
   "aunty": {
+    "hello": "Hello! It's Sunita aunty. I'll be on the phone with you at the market.",
+    "mission": "Manju anna will ask for eighty. Don't pay more than fifty-five!",
+    "ready": "Good, I can hear you! Come on, let's go to the market.",
     "ask_food": "Don't talk about money yet. First ask if he has eaten.",
     "ask_less": "Aha! He's in a hurry to get home. Now get the price down.",
     "take_it": "Well done! You won't get a better price than this. Take it.",

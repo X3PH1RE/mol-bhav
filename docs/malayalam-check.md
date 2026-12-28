@@ -111,17 +111,20 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 
 ## Aunty, whispering advice in your ear
 
-| Malayalam                                             | English meaning                                                | Better way to say it |
-| ----------------------------------------------------- | -------------------------------------------------------------- | -------------------- |
-| ഇപ്പോഴേ കാശിന്റെ കാര്യം പറയണ്ട. ആദ്യം ചോദിക്ക്, ഊണ് കഴിച്ചോ?   | Don't talk about money yet. First ask if he has eaten.         |                      |
-| ആഹാ! അയാൾക്ക് വീട്ടിൽ പോകാൻ തിടുക്കമാ. ഇനി വില കുറയ്ക്കാൻ പറ. | Aha! He's in a hurry to get home. Now get the price down.      |                      |
-| ഉഗ്രൻ! ഇതിലും നല്ല വില കിട്ടില്ല. വാങ്ങിക്കോ.                | Well done! You won't get a better price than this. Take it.    |                      |
-| കൊള്ളാം! എന്റെ ബാറ്ററി ഇപ്പോൾ തീരും.                       | Lovely! My battery is about to go.                             |                      |
-| സാരമില്ല. പതുക്കെ ഒന്നുകൂടി പറ.                             | Never mind. Take your time and say it once more.               |                      |
-| അയ്യോ, സ്നേഹത്തോടെ സംസാരിക്ക്! ദേഷ്യപ്പെട്ടാൽ വില കൂടും.        | Hey, speak kindly! Anger only pushes the price up.             |                      |
-| മലയാളമല്ല, അവരുടെ ഭാഷയിൽ പറ. ഞാൻ പറയുന്നത് ഏറ്റുപറ.          | Not in English, in their language. Repeat after me.            |                      |
-| കേൾക്ക്, ഏറ്റവും പ്രധാനപ്പെട്ട കാര്യം, ഒരിക്കലും അവരോട് ഇത്...    | Listen, the most important thing is, never ever tell them...   |                      |
-| പേര് എഴുതിക്ക്. നാളെ ഇവിടെ നിന്ന് തുടങ്ങാം!                   | Get your name written down. Tomorrow we start from right here! |                      |
+| Malayalam                                             | English meaning                                                        | Better way to say it |
+| ----------------------------------------------------- | ---------------------------------------------------------------------- | -------------------- |
+| ഹലോ! ഞാൻ സുനിത ആന്റിയാ. ചന്തയിൽ ഞാൻ ഫോണിൽ കൂടെയുണ്ടാകും.     | Hello! It's Sunita aunty. I'll be on the phone with you at the market. |                      |
+| മഞ്ജു ചേട്ടൻ എൺപത് ചോദിക്കും. അമ്പത്തിയഞ്ചിൽ കൂടുതൽ കൊടുക്കരുത്!     | Manju anna will ask for eighty. Don't pay more than fifty-five!        |                      |
+| കൊള്ളാം, നിന്റെ ശബ്ദം കേൾക്കാം! വാ, ചന്തയിലേക്ക് പോകാം.      | Good, I can hear you! Come on, let's go to the market.                 |                      |
+| ഇപ്പോഴേ കാശിന്റെ കാര്യം പറയണ്ട. ആദ്യം ചോദിക്ക്, ഊണ് കഴിച്ചോ?   | Don't talk about money yet. First ask if he has eaten.                 |                      |
+| ആഹാ! അയാൾക്ക് വീട്ടിൽ പോകാൻ തിടുക്കമാ. ഇനി വില കുറയ്ക്കാൻ പറ. | Aha! He's in a hurry to get home. Now get the price down.              |                      |
+| ഉഗ്രൻ! ഇതിലും നല്ല വില കിട്ടില്ല. വാങ്ങിക്കോ.                | Well done! You won't get a better price than this. Take it.            |                      |
+| കൊള്ളാം! എന്റെ ബാറ്ററി ഇപ്പോൾ തീരും.                       | Lovely! My battery is about to go.                                     |                      |
+| സാരമില്ല. പതുക്കെ ഒന്നുകൂടി പറ.                             | Never mind. Take your time and say it once more.                       |                      |
+| അയ്യോ, സ്നേഹത്തോടെ സംസാരിക്ക്! ദേഷ്യപ്പെട്ടാൽ വില കൂടും.        | Hey, speak kindly! Anger only pushes the price up.                     |                      |
+| മലയാളമല്ല, അവരുടെ ഭാഷയിൽ പറ. ഞാൻ പറയുന്നത് ഏറ്റുപറ.          | Not in English, in their language. Repeat after me.                    |                      |
+| കേൾക്ക്, ഏറ്റവും പ്രധാനപ്പെട്ട കാര്യം, ഒരിക്കലും അവരോട് ഇത്...    | Listen, the most important thing is, never ever tell them...           |                      |
+| പേര് എഴുതിക്ക്. നാളെ ഇവിടെ നിന്ന് തുടങ്ങാം!                   | Get your name written down. Tomorrow we start from right here!         |                      |
 
 ## What a seller means when you speak the wrong language
 

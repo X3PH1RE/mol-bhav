@@ -1,29 +1,32 @@
 import { expect, test } from '@playwright/test'
 import { homePack, learnPack } from '../src/content'
-import { LANGS } from '../src/voice/lang'
+import { LANGS, type Lang } from '../src/voice/lang'
 import { NAMES } from '../src/voice/names'
-import { openMarket } from './market'
+import { openMarket, reachFirstStall } from './market'
 
 const ROUND = [{ kind: 'warmth', phraseId: 'ate' }, { kind: 'counter', phraseId: 'less' }, { kind: 'accept' }] as const
 
 test('any language can be picked on either side, and the same one swaps them', async ({ page }) => {
   await openMarket(page)
-  await page.goto('/')
-  const tile = (name: string) => page.getByRole('button', { name, exact: true })
-  for (const lang of LANGS) await expect(tile(NAMES[lang].name)).toBeEnabled()
-  await tile(NAMES.kn.name).click()
-  await page.getByRole('button', { name: 'Next' }).click()
-  await expect(tile(NAMES.hi.name)).toHaveAttribute('aria-pressed', 'true')
-  for (const lang of LANGS) await expect(tile(NAMES[lang].name)).toBeEnabled()
+  await page.goto('/languages')
+  const tile = (question: string, lang: Lang) =>
+    page.getByRole('region', { name: question }).getByRole('button', { name: NAMES[lang].name, exact: true })
+  for (const lang of LANGS) await expect(tile('I speak', lang)).toBeEnabled()
+  await tile('I speak', 'kn').click()
+  await expect(tile('Teach me', 'hi')).toHaveAttribute('aria-pressed', 'true')
+  for (const lang of LANGS) await expect(tile('Teach me', lang)).toBeEnabled()
+  // The first answer can still be changed.
+  await page.getByRole('button', { name: `Change ${NAMES.kn.name}` }).click()
+  await expect(tile('I speak', 'kn')).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('a language nobody has checked says so', async ({ page }) => {
   await openMarket(page)
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Next' }).click()
+  await page.goto('/languages')
+  await page.getByRole('button', { name: NAMES.hi.name, exact: true }).click()
   await page.getByRole('button', { name: NAMES.ta.name, exact: true }).click()
   await expect(page.getByText('Tamil is in beta. A native speaker is yet to check it.')).toBeInViewport({ ratio: 1 })
-  await expect(page.getByRole('button', { name: 'Enter the market' })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('button', { name: 'Go to the market' })).toBeInViewport({ ratio: 1 })
 })
 
 for (const { home, learn } of [
@@ -32,12 +35,7 @@ for (const { home, learn } of [
 ] as const) {
   test(`a full round in ${learn} for someone who speaks ${home}`, async ({ page }) => {
     await openMarket(page, [...ROUND])
-    await page.goto('/')
-    await page.getByRole('button', { name: NAMES[home].name, exact: true }).click()
-    await page.getByRole('button', { name: 'Next' }).click()
-    await page.getByRole('button', { name: NAMES[learn].name, exact: true }).click()
-    await page.getByRole('button', { name: 'Enter the market' }).click()
-    await page.getByRole('link', { name: 'Start haggling' }).click()
+    await reachFirstStall(page, { home, learn })
 
     await expect(page.getByText(homePack(home).aunty.ask_food)).toBeVisible()
     for (const id of ['ate', 'less', 'ok_give']) {

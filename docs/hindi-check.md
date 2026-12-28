@@ -111,17 +111,20 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 
 ## Aunty, whispering advice in your ear
 
-| Hindi                                       | English meaning                                                | Better way to say it |
-| ------------------------------------------- | -------------------------------------------------------------- | -------------------- |
-| अभी पैसे की बात मत करो। पहले पूछो, खाना खाया?   | Don't talk about money yet. First ask if he has eaten.         |                      |
-| अहा! इन्हें घर जाने की जल्दी है। अब दाम कम करवाओ। | Aha! He's in a hurry to get home. Now get the price down.      |                      |
-| शाबाश! इससे अच्छा दाम नहीं मिलेगा। ले लो।        | Well done! You won't get a better price than this. Take it.    |                      |
-| वाह! मेरी बैटरी तो बस जाने वाली है।             | Lovely! My battery is about to go.                             |                      |
-| कोई बात नहीं। आराम से, एक बार फिर बोलो।       | Never mind. Take your time and say it once more.               |                      |
-| अरे, प्यार से बात करो! गुस्से से दाम बढ़ता है।       | Hey, speak kindly! Anger only pushes the price up.             |                      |
-| हिंदी नहीं, उनकी भाषा में बोलो। मेरे पीछे बोलो।    | Not in English, in their language. Repeat after me.            |                      |
-| सुनो, सबसे ज़रूरी बात, कभी भी उनको ये मत...      | Listen, the most important thing is, never ever tell them...   |                      |
-| अपना नाम लिखवा दो। कल यहीं से शुरू करेंगे!         | Get your name written down. Tomorrow we start from right here! |                      |
+| Hindi                                              | English meaning                                                        | Better way to say it |
+| -------------------------------------------------- | ---------------------------------------------------------------------- | -------------------- |
+| हैलो! मैं सुनीता आंटी। बाज़ार में मैं फ़ोन पर तुम्हारे साथ रहूँगी। | Hello! It's Sunita aunty. I'll be on the phone with you at the market. |                      |
+| मंजु भैया अस्सी माँगेंगे। पचपन से ज़्यादा मत देना!             | Manju anna will ask for eighty. Don't pay more than fifty-five!        |                      |
+| बढ़िया, तुम्हारी आवाज़ आ रही है! चलो, अब बाज़ार चलते हैं।   | Good, I can hear you! Come on, let's go to the market.                 |                      |
+| अभी पैसे की बात मत करो। पहले पूछो, खाना खाया?          | Don't talk about money yet. First ask if he has eaten.                 |                      |
+| अहा! इन्हें घर जाने की जल्दी है। अब दाम कम करवाओ।        | Aha! He's in a hurry to get home. Now get the price down.              |                      |
+| शाबाश! इससे अच्छा दाम नहीं मिलेगा। ले लो।               | Well done! You won't get a better price than this. Take it.            |                      |
+| वाह! मेरी बैटरी तो बस जाने वाली है।                    | Lovely! My battery is about to go.                                     |                      |
+| कोई बात नहीं। आराम से, एक बार फिर बोलो।              | Never mind. Take your time and say it once more.                       |                      |
+| अरे, प्यार से बात करो! गुस्से से दाम बढ़ता है।              | Hey, speak kindly! Anger only pushes the price up.                     |                      |
+| हिंदी नहीं, उनकी भाषा में बोलो। मेरे पीछे बोलो।           | Not in English, in their language. Repeat after me.                    |                      |
+| सुनो, सबसे ज़रूरी बात, कभी भी उनको ये मत...             | Listen, the most important thing is, never ever tell them...           |                      |
+| अपना नाम लिखवा दो। कल यहीं से शुरू करेंगे!                | Get your name written down. Tomorrow we start from right here!         |                      |
 
 ## What a seller means when you speak the wrong language
 

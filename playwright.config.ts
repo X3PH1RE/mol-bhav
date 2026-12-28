@@ -25,6 +25,7 @@ export default defineConfig({
         NEXT_PUBLIC_SUPABASE_URL: 'http://localhost:3201',
         NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'test',
         SUPABASE_SECRET_KEY: 'test',
+        NEXT_PUBLIC_EMAIL_CODES: 'on',
       },
     },
   ],

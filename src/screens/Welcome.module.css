@@ -1,0 +1,101 @@
+.panel {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  padding: 40px 48px;
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.logo {
+  width: 124px;
+  padding: 10px;
+  border-radius: 28px;
+  background: var(--marigold);
+}
+
+.name h1 {
+  font-size: 76px;
+  font-weight: 800;
+  line-height: 0.95;
+}
+
+.about {
+  max-width: 420px;
+  font-size: 25px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.account {
+  align-self: center;
+  padding: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* The player's side of the demo, in the dark bubble their words get at a stall, coming from this side of the counter. */
+.you.you {
+  bottom: calc(44 * var(--u));
+  background: var(--ink);
+  color: #fff;
+}
+
+.you.you::after {
+  border-top-color: var(--ink);
+}
+
+.you.you p + p {
+  color: var(--lilac);
+}
+
+@media (max-width: 899px) {
+  .panel {
+    flex: none;
+    gap: 12px;
+    padding: 18px 22px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .name {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo {
+    width: 66px;
+    padding: 5px;
+    border-radius: 16px;
+  }
+
+  .name h1 {
+    font-size: 46px;
+  }
+
+  .about {
+    font-size: 19px;
+  }
+
+  .actions {
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .you.you {
+    bottom: 22px;
+  }
+}

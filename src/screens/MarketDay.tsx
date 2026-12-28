@@ -2,9 +2,13 @@
 
 import Link from 'next/link'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { Aunty } from '@/art/Aunty'
 import { fetchDay, type Today as TodayInfo } from '@/data/api'
+import { nextStop } from '@/data/progress'
 import type { PlaceId } from '@/engine/types'
-import type { Lang } from '@/voice/lang'
+import { htmlLang, type Lang } from '@/voice/lang'
+import { NAMES } from '@/voice/names'
+import styles from './Market.module.css'
 
 const Today = createContext<TodayInfo | undefined>(undefined)
 
@@ -21,6 +25,34 @@ export function MarketDay({ learn, children }: { learn: Lang; children: ReactNod
     }
   }, [learn])
   return <Today value={day}>{children}</Today>
+}
+
+const NEXT_UP: Record<PlaceId, { why: string; href: string; label: string }> = {
+  morning: { why: 'Manju anna has fresh tomatoes.', href: '/stall/morning', label: 'Continue: tomatoes' },
+  noon: { why: "Bananas next. My phone won't last, though.", href: '/battery', label: 'Continue: bananas' },
+  afternoon: { why: 'Manju anna needs his tea.', href: '/stall/afternoon', label: 'Continue: mind the stall' },
+  evening: { why: 'One kilo left, and two of you want it.', href: '/stall/evening', label: 'Continue: closing time' },
+}
+const ALL_DONE = { why: 'You played the whole day. Tell your friends!', href: '/share', label: 'Show off my sticker' }
+
+/** One obvious thing to do for a player who is back. */
+export function NextUp({ home }: { home: Lang }) {
+  const day = useContext(Today)
+  const stop = day && nextStop(day)
+  const next = stop ? NEXT_UP[stop] : ALL_DONE
+  return (
+    <div className={styles.next}>
+      <Aunty className={styles.aunty} />
+      <p>
+        <b lang={htmlLang(home)}>{NAMES[home].hello}</b> {day && next.why}
+      </p>
+      {day && (
+        <Link className="button yellow" href={next.href}>
+          {next.label}
+        </Link>
+      )}
+    </div>
+  )
 }
 
 export function StallStatus({ id, about }: { id: PlaceId; about: string }) {

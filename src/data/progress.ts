@@ -1,5 +1,5 @@
 import { usualPrice } from '@/engine/stalls'
-import type { BuyPlace } from '@/engine/types'
+import type { BuyPlace, PlaceId } from '@/engine/types'
 
 export type StickerId = 'first_bargain' | 'solo' | 'stall' | 'rival'
 type Deal = { asked: number; paid: number; helped: boolean }
@@ -13,6 +13,10 @@ export type Day = {
   evening: Deal | null
   stickers: StickerId[]
 }
+
+const ORDER: PlaceId[] = ['morning', 'noon', 'afternoon', 'evening']
+/** Where to go next. Undefined once the whole market day has been played. */
+export const nextStop = (day: Day) => ORDER.find((place) => !day[place])
 
 /** Measured from the usual price. Otherwise overpaying first, which raises the next price, would look like saving. */
 export function saved(day: Day) {

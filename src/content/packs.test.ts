@@ -25,7 +25,20 @@ const written = (lang: Lang) =>
 
 const CORE = ['ate', 'regular', 'less', 'too_much', 'fresh', 'tomorrow', 'ok_give']
 const SELLING = ['cooking', 'very_fresh', 'not_less', 'take_it']
-const AUNTY = ['ask_food', 'ask_less', 'take_it', 'saved', 'again', 'be_nice', 'nudge', 'battery', 'signup']
+const AUNTY = [
+  'hello',
+  'mission',
+  'ready',
+  'ask_food',
+  'ask_less',
+  'take_it',
+  'saved',
+  'again',
+  'be_nice',
+  'nudge',
+  'battery',
+  'signup',
+]
 const PRICED: LineId[] = ['open', 'lower', 'halfway', 'rude', 'final']
 const STALLS = ['morning', 'noon'] as const
 

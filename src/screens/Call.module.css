@@ -1,0 +1,211 @@
+.screen .title {
+  min-height: 0;
+}
+
+.title h1 {
+  text-wrap: balance;
+}
+
+.side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Her words sit over the bottom of the phone, where they are big enough to read. */
+.bubble {
+  position: relative;
+  z-index: 1;
+  width: 360px;
+  min-height: 84px;
+  margin-top: -84px;
+  padding: 16px 22px 12px;
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.bubble:empty {
+  visibility: hidden;
+}
+
+.bubble::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 50%;
+  border: 14px solid transparent;
+  border-top: 0;
+  border-bottom-color: #fff;
+  transform: translateX(-50%);
+}
+
+/* The phone shakes in short bursts, like one on a table. */
+.ringing {
+  animation: buzz 2.2s linear infinite;
+}
+
+@keyframes buzz {
+  0%,
+  36%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  4%,
+  12%,
+  20%,
+  28% {
+    transform: rotate(-7deg);
+  }
+  8%,
+  16%,
+  24%,
+  32% {
+    transform: rotate(-1deg);
+  }
+}
+
+.scale {
+  align-self: center;
+  width: 300px;
+  overflow: visible;
+}
+
+.phrase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px 12px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.phrase p:first-child {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.phrase p + p {
+  color: var(--ink-soft);
+  font-size: 19px;
+}
+
+.hear {
+  flex: none;
+  width: 52px;
+  min-height: 52px;
+  padding: 0;
+  box-shadow:
+    0 5px 0 var(--lilac),
+    inset 0 0 0 2px var(--lilac);
+}
+
+.notice {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pickUp {
+  --face: var(--leaf);
+  --edge: #0c4d2f;
+  color: #fff;
+}
+
+.skip {
+  align-self: center;
+  padding: 8px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+@media (max-width: 799px) {
+  .screen .side {
+    --phone: min(220px, 27dvh);
+    width: 100%;
+  }
+
+  .side > div {
+    --w: var(--phone);
+  }
+
+  .side > div p {
+    font-size: 16px;
+  }
+
+  .bubble {
+    width: min(100%, 340px);
+    min-height: 0;
+    margin-top: -40px;
+    padding: 12px 16px 9px;
+    font-size: 18px;
+  }
+
+  /* These two steps have more to show, so her words move beside a smaller phone. */
+  .screen:is([data-step='mission'], [data-step='practice']) .side {
+    --phone: min(120px, 15dvh);
+    flex-direction: row;
+    gap: 18px;
+    padding-left: 6px;
+  }
+
+  .screen:is([data-step='mission'], [data-step='practice']) .bubble {
+    flex: 1;
+    width: auto;
+    margin: 0;
+    text-align: left;
+  }
+
+  .screen:is([data-step='mission'], [data-step='practice']) .bubble::before {
+    top: 50%;
+    bottom: auto;
+    left: -12px;
+    border: 11px solid transparent;
+    border-right: 13px solid #fff;
+    border-left: 0;
+    transform: translateY(-50%);
+  }
+
+  .screen:is([data-step='mission'], [data-step='practice']) .side > div p {
+    display: none;
+  }
+
+  .scale {
+    width: min(230px, 30dvh);
+  }
+
+  .phrase {
+    padding: 10px 14px 7px;
+  }
+
+  .phrase p:first-child {
+    font-size: 29px;
+  }
+
+  .phrase p + p {
+    font-size: 16px;
+  }
+
+  .notice {
+    font-size: 16px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+}

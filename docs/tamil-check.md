@@ -111,17 +111,20 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 
 ## Aunty, whispering advice in your ear
 
-| Tamil                                                      | English meaning                                                | Better way to say it |
-| ---------------------------------------------------------- | -------------------------------------------------------------- | -------------------- |
-| இப்பவே காசு பத்தி பேசாத. முதல்ல கேளு, சாப்பிட்டீங்களா?            | Don't talk about money yet. First ask if he has eaten.         |                      |
-| ஆஹா! அவருக்கு வீட்டுக்குப் போற அவசரம். இப்ப விலையக் குறைக்கச் சொல்லு. | Aha! He's in a hurry to get home. Now get the price down.      |                      |
-| சபாஷ்! இதவிட நல்ல விலை கிடைக்காது. வாங்கிக்கோ.                  | Well done! You won't get a better price than this. Take it.    |                      |
-| அடடா, சூப்பர்! என் பேட்டரி போகப் போகுது.                        | Lovely! My battery is about to go.                             |                      |
-| பரவாயில்ல. நிதானமா இன்னொரு தடவ சொல்லு.                        | Never mind. Take your time and say it once more.               |                      |
-| அய்யோ, அன்பா பேசு! கோபப்பட்டா விலை ஏறும்.                       | Hey, speak kindly! Anger only pushes the price up.             |                      |
-| தமிழ் இல்ல, அவங்க மொழியில பேசு. நான் சொல்றத திரும்பச் சொல்லு.      | Not in English, in their language. Repeat after me.            |                      |
-| கேளு, ரொம்ப முக்கியமான விஷயம், எப்பவுமே அவங்ககிட்ட இத...         | Listen, the most important thing is, never ever tell them...   |                      |
-| உன் பேர எழுதி வை. நாளைக்கு இங்கிருந்தே ஆரம்பிக்கலாம்!             | Get your name written down. Tomorrow we start from right here! |                      |
+| Tamil                                                      | English meaning                                                        | Better way to say it |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------- | -------------------- |
+| ஹலோ! நான் சுனிதா ஆன்ட்டி. சந்தையில போன்ல உன் கூடவே இருப்பேன்.      | Hello! It's Sunita aunty. I'll be on the phone with you at the market. |                      |
+| மஞ்சு அண்ணா எண்பது கேப்பாரு. ஐம்பத்தஞ்சுக்கு மேல குடுக்காத!         | Manju anna will ask for eighty. Don't pay more than fifty-five!        |                      |
+| சூப்பர், உன் குரல் கேக்குது! வா, சந்தைக்குப் போகலாம்.               | Good, I can hear you! Come on, let's go to the market.                 |                      |
+| இப்பவே காசு பத்தி பேசாத. முதல்ல கேளு, சாப்பிட்டீங்களா?            | Don't talk about money yet. First ask if he has eaten.                 |                      |
+| ஆஹா! அவருக்கு வீட்டுக்குப் போற அவசரம். இப்ப விலையக் குறைக்கச் சொல்லு. | Aha! He's in a hurry to get home. Now get the price down.              |                      |
+| சபாஷ்! இதவிட நல்ல விலை கிடைக்காது. வாங்கிக்கோ.                  | Well done! You won't get a better price than this. Take it.            |                      |
+| அடடா, சூப்பர்! என் பேட்டரி போகப் போகுது.                        | Lovely! My battery is about to go.                                     |                      |
+| பரவாயில்ல. நிதானமா இன்னொரு தடவ சொல்லு.                        | Never mind. Take your time and say it once more.                       |                      |
+| அய்யோ, அன்பா பேசு! கோபப்பட்டா விலை ஏறும்.                       | Hey, speak kindly! Anger only pushes the price up.                     |                      |
+| தமிழ் இல்ல, அவங்க மொழியில பேசு. நான் சொல்றத திரும்பச் சொல்லு.      | Not in English, in their language. Repeat after me.                    |                      |
+| கேளு, ரொம்ப முக்கியமான விஷயம், எப்பவுமே அவங்ககிட்ட இத...         | Listen, the most important thing is, never ever tell them...           |                      |
+| உன் பேர எழுதி வை. நாளைக்கு இங்கிருந்தே ஆரம்பிக்கலாம்!             | Get your name written down. Tomorrow we start from right here!         |                      |
 
 ## What a seller means when you speak the wrong language
 

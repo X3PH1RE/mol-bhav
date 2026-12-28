@@ -1,7 +1,10 @@
-import { pack } from '@/content'
-import { Languages } from '@/screens/Languages'
-import { LANGS } from '@/voice/lang'
+import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
+import { PAIR_COOKIE } from '@/data/languages'
+import { Welcome } from '@/screens/Welcome'
 
-export default function Page() {
-  return <Languages drafts={LANGS.filter((lang) => !pack(lang).checked)} />
+/** The languages are only remembered once someone has been through the welcome. */
+export default async function Page() {
+  if ((await cookies()).get(PAIR_COOKIE)?.value) redirect('/market')
+  return <Welcome />
 }

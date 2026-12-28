@@ -111,17 +111,20 @@ Leave the last column empty if a line sounds right. `{price}` is replaced by a n
 
 ## Aunty, whispering advice in your ear
 
-| Bangla                                            | English meaning                                                | Better way to say it |
-| ------------------------------------------------- | -------------------------------------------------------------- | -------------------- |
-| এখনই টাকার কথা বোলো না। আগে জিজ্ঞেস করো, খেয়েছেন?  | Don't talk about money yet. First ask if he has eaten.         |                      |
-| আহা! ওঁর বাড়ি যাওয়ার তাড়া আছে। এবার দাম কমাতে বলো। | Aha! He's in a hurry to get home. Now get the price down.      |                      |
-| শাবাশ! এর চেয়ে ভালো দাম পাবে না। নিয়ে নাও।        | Well done! You won't get a better price than this. Take it.    |                      |
-| বাহ! আমার ব্যাটারি তো প্রায় শেষ।                    | Lovely! My battery is about to go.                             |                      |
-| কিছু হবে না। ধীরে ধীরে আরেকবার বলো।                | Never mind. Take your time and say it once more.               |                      |
-| আরে, মিষ্টি করে কথা বলো! রাগ করলে দাম বাড়ে।        | Hey, speak kindly! Anger only pushes the price up.             |                      |
-| বাংলায় নয়, ওঁদের ভাষায় বলো। আমার সঙ্গে সঙ্গে বলো।    | Not in English, in their language. Repeat after me.            |                      |
-| শোনো, সবচেয়ে জরুরি কথা, কখনও ওঁদের এটা...           | Listen, the most important thing is, never ever tell them...   |                      |
-| নামটা লিখিয়ে রাখো। কাল এখান থেকেই শুরু করব!         | Get your name written down. Tomorrow we start from right here! |                      |
+| Bangla                                                  | English meaning                                                        | Better way to say it |
+| ------------------------------------------------------- | ---------------------------------------------------------------------- | -------------------- |
+| হ্যালো! আমি সুনীতা আন্টি। বাজারে আমি ফোনে তোমার সঙ্গে থাকব। | Hello! It's Sunita aunty. I'll be on the phone with you at the market. |                      |
+| মঞ্জুদা আশি চাইবে। পঞ্চান্নর বেশি দিও না!                   | Manju anna will ask for eighty. Don't pay more than fifty-five!        |                      |
+| বাহ, তোমার গলা শোনা যাচ্ছে! চলো, বাজারে যাই।             | Good, I can hear you! Come on, let's go to the market.                 |                      |
+| এখনই টাকার কথা বোলো না। আগে জিজ্ঞেস করো, খেয়েছেন?        | Don't talk about money yet. First ask if he has eaten.                 |                      |
+| আহা! ওঁর বাড়ি যাওয়ার তাড়া আছে। এবার দাম কমাতে বলো।       | Aha! He's in a hurry to get home. Now get the price down.              |                      |
+| শাবাশ! এর চেয়ে ভালো দাম পাবে না। নিয়ে নাও।              | Well done! You won't get a better price than this. Take it.            |                      |
+| বাহ! আমার ব্যাটারি তো প্রায় শেষ।                          | Lovely! My battery is about to go.                                     |                      |
+| কিছু হবে না। ধীরে ধীরে আরেকবার বলো।                      | Never mind. Take your time and say it once more.                       |                      |
+| আরে, মিষ্টি করে কথা বলো! রাগ করলে দাম বাড়ে।              | Hey, speak kindly! Anger only pushes the price up.                     |                      |
+| বাংলায় নয়, ওঁদের ভাষায় বলো। আমার সঙ্গে সঙ্গে বলো।          | Not in English, in their language. Repeat after me.                    |                      |
+| শোনো, সবচেয়ে জরুরি কথা, কখনও ওঁদের এটা...                 | Listen, the most important thing is, never ever tell them...           |                      |
+| নামটা লিখিয়ে রাখো। কাল এখান থেকেই শুরু করব!               | Get your name written down. Tomorrow we start from right here!         |                      |
 
 ## What a seller means when you speak the wrong language
 
