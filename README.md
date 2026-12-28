@@ -61,7 +61,7 @@ Open http://localhost:3000.
 
 - **Addresses:** add `http://localhost:3000/auth/callback`, and the same path on the live site, to the redirect URLs.
 - **Google:** create an OAuth client in the Google Cloud console with the callback address Supabase shows you, then turn on the Google provider with its id and secret.
-- **Email codes:** put `{{ .Token }}` in both the "Change email address" and "Magic link" templates. Supabase's built-in email only reaches members of your own team, so add an SMTP service for anyone else.
+- **Email codes:** put `{{ .Token }}` in both the "Change email address" and "Magic link" templates. Supabase's built-in email only reaches members of your own team, so add an SMTP service for anyone else, then set `NEXT_PUBLIC_EMAIL_CODES=on` to offer it. Until then only Google is shown.
 
 **Sarvam:** `npm run speed` times a real turn, for about 3 credits. `npm run record` records the voices of all 11 languages, for about 80. To record only some, use `npm run record -- --lang=kn,hi`, for about 14.
 
