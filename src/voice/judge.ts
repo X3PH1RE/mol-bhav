@@ -67,7 +67,7 @@ const schema = (meanings: Meanings) => ({
 const scene = (language: string, s: GameState) =>
   s.stall === 'afternoon'
     ? `A learner is practising ${language} by selling tomatoes to a customer. She now offers ${s.price} rupees a kilo.`
-    : `A learner is practising ${language} by haggling with a vegetable seller. The price now is ${s.price} rupees a kilo.`
+    : `A learner is practising ${language} by haggling with a vegetable seller called ${s.stall === 'noon' ? 'Lakshmi' : 'Manju'}. The price now is ${s.price} rupees a kilo.`
 
 /** What a learner falls back on: their own language, or English. */
 const slips = (language: string, home: string) =>

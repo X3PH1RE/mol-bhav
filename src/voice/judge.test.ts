@@ -43,6 +43,14 @@ describe('judge', () => {
       expect(ask.mock.calls[0][0]).toContain(slip)
     },
   )
+  test.each([
+    ['morning', 'Manju'],
+    ['noon', 'Lakshmi'],
+  ] as const)('the seller at the %s stall knows their own name', async (stall, name) => {
+    const ask = fake({ kind: 'offtopic' })
+    await judge('ನಿಮ್ಮ ಹೆಸರೇನು', kn, startHaggle(STALLS[stall]), 'hi', ask)
+    expect(ask.mock.calls[0][0]).toContain(`seller called ${name}`)
+  })
   test('the model can read an offer we have no phrase for', async () =>
     expect((await judge('47ಕ್ಕೆ ಕೊಡಿ', kn, s, 'hi', fake({ kind: 'offer', amount: 47 }))).move).toEqual({
       kind: 'offer',
