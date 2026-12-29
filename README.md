@@ -2,13 +2,21 @@
 
 Learn a new Indian language by haggling for vegetables, out loud.
 
+**Play it now: [molbhav.ashwinmenon.me](https://molbhav.ashwinmenon.me).** It is free, needs no account, and works on a phone or a laptop.
+
 ![Haggling for tomatoes with Manju anna, while aunty whispers what to say](docs/images/stall.png)
 
 An aunty on the phone whispers what to say in a language you know. You say it out loud to the seller, in the language you are learning. The price falls with how well you haggle.
 
 Then her battery dies.
 
+| Welcome | Aunty calls | At the stall | The market |
+|---|---|---|---|
+| ![The welcome page, with a short haggle playing](docs/images/phone-welcome.png) | ![Sunita aunty telling the player not to pay more than ₹55](docs/images/phone-call.png) | ![Haggling with Manju anna on a phone](docs/images/phone-stall.png) | ![The market, with its four stalls](docs/images/phone-market.png) |
+
 ## One day at the market
+
+Aunty rings first. She tells you what tomatoes should cost, and you try one phrase with her before you meet a seller.
 
 | Stall | What happens | What it asks of you |
 |---|---|---|
