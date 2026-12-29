@@ -14,11 +14,11 @@ const follow = (state: HaggleState) => {
 }
 
 describe('coach', () => {
-  test('doing what aunty says gets the tomatoes for 55 in three goes', () => {
+  test('doing what aunty says gets the tomatoes for his lowest price in four goes', () => {
     const prices = [start]
     while (prices.at(-1)!.status === 'open') prices.push(follow(prices.at(-1)!))
-    expect(prices.map((s) => s.price)).toEqual([80, 70, 55, 55])
-    expect(prices.at(-1)).toMatchObject({ status: 'deal', paid: 55 })
+    expect(prices.map((s) => s.price)).toEqual([80, 70, 55, 50, 50])
+    expect(prices.at(-1)).toMatchObject({ status: 'deal', paid: STALLS.morning.floor })
   })
   test('after rudeness she says to be nice', () =>
     expect(coach(applyMove(start, { kind: 'rude' }).state)).toEqual({ aunty: 'be_nice', phraseId: 'ate' }))

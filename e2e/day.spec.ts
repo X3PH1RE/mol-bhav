@@ -23,7 +23,7 @@ test('the whole day: tomatoes with aunty, bananas alone, and the sticker', async
   await page.goto('/market')
   await expect(page.getByText('Opens at noon')).toBeAttached()
   await page.getByRole('link', { name: 'Start haggling' }).click()
-  for (const amount of [70, 55]) {
+  for (const amount of [70, 55, 50]) {
     await page.getByRole('button', { name: 'Say it for me' }).click()
     await expect(price(page, amount)).toBeVisible()
   }
@@ -43,11 +43,11 @@ test('the whole day: tomatoes with aunty, bananas alone, and the sticker', async
   await speak(page)
   await page.getByRole('link', { name: 'See how you did' }).click()
 
-  await expect(page.getByRole('heading', { name: 'You saved ₹60' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'You saved ₹65' })).toBeVisible()
   await expect(page.getByText('Your better price came without aunty.')).toBeVisible()
   await expect(page.getByText('Bananas, on your own')).toBeVisible()
-  await expect(page.getByRole('img', { name: '60 rupees saved in ಕನ್ನಡ' })).toBeVisible()
-  expect(requests.slice(3).every((r) => r.spoken && !r.helped)).toBe(true)
+  await expect(page.getByRole('img', { name: '65 rupees saved in ಕನ್ನಡ' })).toBeVisible()
+  expect(requests.slice(4).every((r) => r.spoken && !r.helped)).toBe(true)
 
   await page.getByRole('link', { name: 'Keep playing' }).click()
   await expect(page.getByText('You paid ₹45 of ₹80')).toBeVisible()

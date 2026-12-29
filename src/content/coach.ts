@@ -1,8 +1,6 @@
+import { STALLS } from '@/engine/stalls'
 import type { HaggleState } from '@/engine/types'
 import type { Line } from '.'
-
-/** A price aunty is happy with. Below this she says to stop pushing. */
-const GOOD_PRICE = 55
 
 type Advice = { aunty: string; phraseId: string }
 
@@ -10,7 +8,8 @@ function bestMove(s: HaggleState): Advice {
   if (s.status === 'deal') return { aunty: 'saved', phraseId: 'ok_give' }
   if (s.status === 'final') return { aunty: 'take_it', phraseId: 'ok_give' }
   if (!s.secretFound) return { aunty: s.mood === 'annoyed' ? 'be_nice' : 'ask_food', phraseId: 'ate' }
-  if (s.price > GOOD_PRICE) return { aunty: 'ask_less', phraseId: 'less' }
+  // She knows his lowest price, and keeps the player asking until he gets there.
+  if (s.price > STALLS.morning.floor) return { aunty: 'ask_less', phraseId: 'less' }
   return { aunty: 'take_it', phraseId: 'ok_give' }
 }
 

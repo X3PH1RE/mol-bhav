@@ -107,7 +107,7 @@ export function Results({ pair }: { pair: Pair }) {
                       : 'You minded the stall'}
               </h1>
               <p>
-                {outcome === 'half_day' && day.noon
+                {outcome === 'half_day' && !day.morning
                   ? 'Manju anna has tomatoes too, and aunty whispers every line at his stall.'
                   : VERDICTS[outcome]}
               </p>
@@ -144,7 +144,7 @@ export function Results({ pair }: { pair: Pair }) {
             )}
             <div className={styles.actions}>
               {halfway && (
-                <Link href="/battery" className="button red">
+                <Link href={day.morning ? '/battery' : '/stall/morning'} className="button red">
                   Next stall
                 </Link>
               )}

@@ -92,3 +92,12 @@ test('a saving at closing time alone has no sticker to show off', async ({ page 
   await expect(page.getByRole('heading', { name: 'You saved ₹5' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Show off my sticker' })).toHaveCount(0)
 })
+
+test('with nothing to show off, the page still lines up on a laptop', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 650 })
+  await openMarket(page)
+  await page.goto('/share')
+  const left = async (role: 'heading' | 'link', name: string) => (await page.getByRole(role, { name }).boundingBox())!.x
+  await expect(page.getByRole('heading', { name: 'Nothing to show off yet' })).toBeVisible()
+  expect(await left('heading', 'Nothing to show off yet')).toBe(await left('link', 'To the market'))
+})

@@ -31,6 +31,26 @@ describe('judge', () => {
       move: { kind: 'unclear' },
       wrongLanguage: true,
     }))
+  test.each([
+    ['kn', 'hi', 'in Hindi or English by mistake'],
+    ['kn', 'en', 'in English by mistake'],
+    ['en', 'hi', 'in Hindi by mistake'],
+  ] as const)(
+    'someone learning %s who speaks %s is only caught speaking another language',
+    async (learn, home, slip) => {
+      const ask = fake({ kind: 'offtopic' })
+      await judge(learn === 'en' ? 'nice weather today' : 'ಅಣ್ಣ', learnPack(learn), s, home, ask)
+      expect(ask.mock.calls[0][0]).toContain(slip)
+    },
+  )
+  test.each([
+    ['morning', 'Manju'],
+    ['noon', 'Lakshmi'],
+  ] as const)('the seller at the %s stall knows their own name', async (stall, name) => {
+    const ask = fake({ kind: 'offtopic' })
+    await judge('ನಿಮ್ಮ ಹೆಸರೇನು', kn, startHaggle(STALLS[stall]), 'hi', ask)
+    expect(ask.mock.calls[0][0]).toContain(`seller called ${name}`)
+  })
   test('the model can read an offer we have no phrase for', async () =>
     expect((await judge('47ಕ್ಕೆ ಕೊಡಿ', kn, s, 'hi', fake({ kind: 'offer', amount: 47 }))).move).toEqual({
       kind: 'offer',

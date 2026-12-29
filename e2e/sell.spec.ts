@@ -89,6 +89,10 @@ test('taking the first offer is shown as a loss', async ({ page }) => {
   await page.goto('/results')
   await expect(page.getByRole('heading', { name: 'You minded the stall' })).toBeVisible()
   await expect(page.getByText('Cost ₹35, so you lost ₹5')).toBeVisible()
+  // Manju anna comes first, and aunty is still there to help.
+  await expect(page.getByText('Manju anna has tomatoes too')).toBeVisible()
+  await page.getByRole('link', { name: 'Next stall' }).click()
+  await expect(page).toHaveURL(/stall\/morning/)
 })
 
 test('saying no three times in a row sends her away', async ({ page }) => {

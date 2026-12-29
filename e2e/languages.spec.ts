@@ -4,7 +4,12 @@ import { LANGS, type Lang } from '../src/voice/lang'
 import { NAMES } from '../src/voice/names'
 import { openMarket, reachFirstStall } from './market'
 
-const ROUND = [{ kind: 'warmth', phraseId: 'ate' }, { kind: 'counter', phraseId: 'less' }, { kind: 'accept' }] as const
+const ROUND = [
+  { kind: 'warmth', phraseId: 'ate' },
+  { kind: 'counter', phraseId: 'less' },
+  { kind: 'counter', phraseId: 'less' },
+  { kind: 'accept' },
+] as const
 
 test('any language can be picked on either side, and the same one swaps them', async ({ page }) => {
   await openMarket(page)
@@ -38,13 +43,13 @@ for (const { home, learn } of [
     await reachFirstStall(page, { home, learn })
 
     await expect(page.getByText(homePack(home).aunty.ask_food)).toBeVisible()
-    for (const id of ['ate', 'less', 'ok_give']) {
+    for (const id of ['ate', 'less', 'less', 'ok_give']) {
       await expect(page.getByText(learnPack(learn).phrases.find((p) => p.id === id)!.text).first()).toBeVisible()
       await page.getByRole('button', { name: 'Tap and say it' }).click()
       await page.waitForTimeout(600)
       await page.getByRole('button', { name: 'Listening' }).click()
     }
-    await expect(page.getByText('You paid ₹55')).toBeVisible()
+    await expect(page.getByText('You paid ₹50')).toBeVisible()
   })
 }
 
