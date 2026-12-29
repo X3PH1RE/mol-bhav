@@ -30,7 +30,7 @@ Everyone at the market has a secret, and being kind or curious brings it out. Ma
 - **It shows whether you learned.** The results compare the price you got with aunty to the price you got alone. A phrase counts as known once you have said it without help on two different days.
 - **You can play at once.** No account is needed. Sign up later and your stickers, phrases and savings come with you.
 - **You can challenge a friend.** They get the same stall at the same asking price, and the lower price wins.
-- **11 languages, 110 pairs.** Learn any of Hindi, English, Kannada, Tamil, Telugu, Malayalam, Bangla, Marathi, Gujarati, Punjabi and Odia from any other. Each is marked beta until a native speaker has checked it.
+- **11 languages, 110 pairs.** Learn any of Hindi, English, Kannada, Tamil, Telugu, Malayalam, Bangla, Marathi, Gujarati, Punjabi and Odia from any other. A native speaker has checked the Kannada. The others are marked beta until one has.
 
 Built for the Sarvam year-end hackathon, 25 to 30 December 2026.
 
@@ -73,7 +73,7 @@ Open http://localhost:3000.
 
 **Sarvam:** `npm run speed` times a real turn, for about 3 credits. `npm run record` records the voices of all 11 languages, for about 80. To record only some, use `npm run record -- --lang=kn,hi`, for about 14.
 
-**Languages:** any of the 11 can be learned from any other. Each one is a file in `src/content/packs`. They are drafts until a native speaker has read them: `npm run sheets` writes a sheet for each in `docs` (such as `docs/tamil-check.md`) to send to one.
+**Languages:** any of the 11 can be learned from any other. Each one is a file in `src/content/packs`. All but Kannada are drafts until a native speaker has read them: `npm run sheets` writes a sheet for each in `docs` (such as `docs/tamil-check.md`) to send to one.
 
 ## Put it online
 

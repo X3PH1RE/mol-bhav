@@ -58,7 +58,7 @@ describe.each(LANGS)('the %s pack', (lang) => {
     expect(it.selling.map((p) => p.id).toSorted()).toEqual([...SELLING, ...prices].toSorted())
     expect(SELLING.map(kinds)).toEqual(['warmth', 'praise', 'hold', 'accept'])
   })
-  test('waits for a native speaker to check it', () => expect(it.checked).toBe(false))
+  test('is only marked checked once a native speaker has read it', () => expect(it.checked).toBe(lang === 'kn'))
   test("is written in the language's own script", () => {
     const lines = [
       ...everyPhrase.map((p) => p.text),
