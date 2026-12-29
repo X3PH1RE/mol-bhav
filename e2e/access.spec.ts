@@ -69,12 +69,12 @@ test('a whole round can be played with only the keyboard', async ({ page }) => {
   await press('Next')
   await press('Next')
   await press('Skip the call')
-  for (const price of [70, 55]) {
+  for (const price of [70, 55, 50]) {
     await press("Can't talk now? Say it for me")
     await expect(page.getByRole('img', { name: `${price} rupees on the other` })).toBeVisible()
   }
   await press("Can't talk now? Say it for me")
-  await expect(page.getByRole('heading', { name: 'You paid ₹55' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'You paid ₹50' })).toBeVisible()
   await press('Next stall')
   await expect(page).toHaveURL(/battery/)
 })

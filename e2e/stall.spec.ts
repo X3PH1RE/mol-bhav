@@ -5,6 +5,7 @@ import { chooseLanguages, openMarket, reachFirstStall } from './market'
 const ROUND = [
   { kind: 'warmth', phraseId: 'ate' },
   { kind: 'counter', phraseId: 'less' },
+  { kind: 'counter', phraseId: 'less' },
   { kind: 'accept', phraseId: 'ok_give' },
 ] as const
 
@@ -18,7 +19,7 @@ async function speak(page: Page) {
 }
 
 test.describe('with a microphone', () => {
-  test('from the first screen to tomatoes for 55', async ({ page }) => {
+  test('from the first screen to tomatoes for 50', async ({ page }) => {
     const { requests } = await openMarket(page, [...ROUND])
     await reachFirstStall(page)
 
@@ -29,8 +30,10 @@ test.describe('with a microphone', () => {
     await speak(page)
     await expect(price(page, 55)).toBeVisible()
     await speak(page)
-    await expect(page.getByText('You paid ₹55')).toBeVisible()
-    expect(requests.map((r) => r.spoken)).toEqual([true, true, true])
+    await expect(price(page, 50)).toBeVisible()
+    await speak(page)
+    await expect(page.getByText('You paid ₹50')).toBeVisible()
+    expect(requests.map((r) => r.spoken)).toEqual([true, true, true, true])
   })
 
   test('shows what you said, and what it means', async ({ page }) => {
@@ -105,13 +108,13 @@ test('without a microphone the round can still be won', async ({ page }) => {
   await page.goto('/stall/morning')
   await page.getByRole('button', { name: 'Tap and say it' }).click()
   await expect(page.getByText("can't use the microphone")).toBeVisible()
-  for (const amount of [70, 55]) {
+  for (const amount of [70, 55, 50]) {
     await page.getByRole('button', { name: 'Say it for me' }).click()
     await expect(price(page, amount)).toBeVisible()
   }
   await page.getByRole('button', { name: 'Say it for me' }).click()
-  await expect(page.getByText('You paid ₹55')).toBeVisible()
-  expect(requests.map((r) => r.phraseId)).toEqual(['ate', 'less', 'ok_give'])
+  await expect(page.getByText('You paid ₹50')).toBeVisible()
+  expect(requests.map((r) => r.phraseId)).toEqual(['ate', 'less', 'less', 'ok_give'])
 })
 
 test('if the stall cannot open, the player can try again', async ({ page }) => {
